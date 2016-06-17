@@ -6,14 +6,12 @@
 package hprose.tcphelloexam;
 
 import hprose.server.HproseTcpServer;
-import java.io.IOException;
-import java.net.URISyntaxException;
 
 public class TCPHelloServer {
     public static String hello(String name) {
         return "Hello " + name + "!";
     }
-    public static void main(String[] args) throws IOException, URISyntaxException, InterruptedException {
+    public static void main(String[] args) throws Exception {
         HproseTcpServer server = new HproseTcpServer("tcp://localhost:4321");
         server.add("hello", TCPHelloServer.class);
         server.start();
