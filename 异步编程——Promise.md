@@ -11,31 +11,31 @@ Java 提供了一套 `Future` 异步模型，但是在 Java 8 之前只能通过
 
 Hprose 为了更好的实现异步服务和异步调用，也提供了一套 `Promise` 异步模型实现。它基本上是参照 [Promise/A+](https://promisesaplus.com/)([中文版](http://www.ituring.com.cn/article/66566)) 规范实现的，不过也有略微不同之处：
 
-在 [Promise/A+](https://promisesaplus.com/) 规范中，then 方法的 onFulfilled 和 onRejected 回调方法是异步执行的，且在 then 方法被调用的那一轮事件循环之后的新执行栈中执行。而在 Hprose for Java 的实现中，为了减少线程切换引起的不必要的性能损失，这部分并未严格遵守该规范。当执行 then 方法时，如果任务尚未完成，onFulfilled 和 onRejected 回调方法会在结束任务的线程中执行，如果任务已完成，则在执行 then 方法时，立即执行。
+在 [Promise/A+](https://promisesaplus.com/) 规范中，`then` 方法的 `onFulfilled` 和 `onRejected` 回调方法是异步执行的，且在 `then` 方法被调用的那一轮事件循环之后的新执行栈中执行。而在 Hprose for Java 的实现中，为了减少线程切换引起的不必要的性能损失，这部分并未严格遵守该规范。当执行 `then` 方法时，如果任务尚未完成，`onFulfilled` 和 `onRejected` 回调方法会在结束任务的线程中执行，如果任务已完成，则在执行 `then` 方法时，立即执行。
 
 Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包中包含有以下接口：
 
-* Callback
-* Action
-* Func
-* Thenable
-* Rejector
-* Resolver
-* Executor
-* Handler
-* Reducer
+* `Callback`
+* `Action`
+* `Func`
+* `Thenable`
+* `Rejector`
+* `Resolver`
+* `Executor`
+* `Handler`
+* `Reducer`
 
 类：
 
-* Promise
-* PromiseFuture
-* Threads
-* Timer
-* TypeException
+* `Promise`
+* `PromiseFuture`
+* `Threads`
+* `Timer`
+* `TypeException`
 
 另外还有一个枚举类型：
 
-* State
+* `State`
 
 其中，`Callback` 是一个空接口，它是 `Action` 和 `Func` 的父接口，`Action` 表示一个有参数无返回值的回调函数，`Func` 表示一个有参数有返回值的回调函数。
 
@@ -57,4 +57,4 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 
 `TypeException` 是一个异常类，当 `Promise` 对象以它自己作为任务结束结果时，抛出该异常。
 
-`State` 表示 `Promise` 对象的状态，包含有结果待定（PENDING），已接受（FULFILLED），已拒绝（REJECTED）三种状态。
+`State` 表示 `Promise` 对象的状态，包含有结果待定（`PENDING`），已接受（`FULFILLED`），已拒绝（`REJECTED`）三种状态。
