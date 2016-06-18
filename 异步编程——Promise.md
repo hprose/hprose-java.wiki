@@ -79,5 +79,52 @@ hprose 中提供了多种方法来创建 `Promise` 对象。除了可以使用�
 Promise<T> promise = new Promise<T>();
 ```
 
-无参构造函数创建一个结果待定的 `Promise` 对象，其泛型参数表示其能够接受的结果类型，可以将来通过 `resolve` 方法来设定其成功值，或通过 `reject` 方法来设定其失败原因。
+无参构造函数创建一个结果待定的 `Promise` 对象，其泛型参数表示其能够接受的结果类型，其泛型参数可以省略。可以将来通过 `resolve` 方法来设定其成功值，或通过 `reject` 方法来设定其失败原因。
 
+#### 创建一个成功（fulfilled）状态的 promise 对象
+
+```java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Action;
+import hprose.util.concurrent.Promise;
+import java.util.concurrent.Callable;
+
+public class Exam1 {
+    public static void main(String[] args) {
+        Promise<String> promise = new Promise<String>(new Callable<String>() {
+            public String call() throws Exception {
+                return "hprose";
+            }
+        });
+        promise.then(new Action<String>() {
+            public void call(String value) throws Exception {
+                System.out.println(value);
+            }
+        });
+    }
+}
+```
+
+运行结果为：
+
+>
+```
+hprose
+```
+>
+
+该代码在 Java 8 下，可以简写为：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam1 {
+    public static void main(String[] args) {
+        Promise<String> promise = new Promise<>(() -> "hprose");
+        promise.then((String value) -> System.out.println(value));
+    }
+}
+```
