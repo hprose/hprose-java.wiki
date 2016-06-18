@@ -57,4 +57,4 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 
 `TypeException` 是一个异常类，当 `Promise` 对象以它自己作为任务结束结果时，抛出该异常。
 
-`State` 表示 `Promise` 对象的状态，包含有结果待定，已接受，已拒绝三种状态。
+`State` 表示 `Promise` 对象的状态，包含有结果待定（PENDING），已接受（FULFILLED），已拒绝（REJECTED）三种状态。
