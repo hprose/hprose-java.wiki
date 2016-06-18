@@ -51,3 +51,10 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 
 `PromiseFuture` 类是对 `Promise` 类的一个 `Future` 接口包装。
 
+`Threads` 是一个静态类，提供了一些关于线程管理的静态帮助方法，比如：获取所有线程，获取主线程，获取根线程组，注册 JVM 退出时回调函数并在主线程推出时结束整个程序。该类主要用于 Hprose 内部使用，用户可以不用关心该类，所以本文不对该类做详细介绍。
+
+`Timer` 是一个计时器类，也是用于 Hprose 内部使用，本文也不对该类做详细介绍。
+
+`TypeException` 是一个异常类，当 `Promise` 对象以它自己作为任务结束结果时，抛出该异常。
+
+`State` 表示 `Promise` 对象的状态，包含有结果待定，已接受，已拒绝三种状态。
