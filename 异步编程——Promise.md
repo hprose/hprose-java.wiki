@@ -98,7 +98,7 @@ public class Exam1 {
             }
         });
         promise.then(new Action<String>() {
-            public void call(String value) throws Exception {
+            public void call(String value) throws Throwable {
                 System.out.println(value);
             }
         });
@@ -106,7 +106,7 @@ public class Exam1 {
 }
 ```
 
-运行结果为：
+该 `promise` 对象中已经包含了成功值，可以使用 `then` 方法来得到它。运行结果为：
 
 >
 ```
@@ -125,6 +125,58 @@ public class Exam1 {
     public static void main(String[] args) {
         Promise<String> promise = new Promise<>(() -> "hprose");
         promise.then((String value) -> System.out.println(value));
+    }
+}
+```
+
+#### 创建一个失败（rejected）状态的 promise 对象
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Action;
+import hprose.util.concurrent.Promise;
+import java.util.concurrent.Callable;
+
+public class Exam2 {
+    public static void main(String[] args) {
+        Promise<?> promise = new Promise(new Callable() {
+            public Object call() throws Exception {
+                throw new Exception("hprose");
+            }
+        });
+        promise.catchError(new Action<Throwable>() {
+            public void call(Throwable value) throws Throwable {
+                System.out.println(value);
+            }
+        });
+    }
+}
+```
+
+该 `promise` 对象中已经包含了失败值，可以使用 `catchError` 方法来得到它。该程序运行结果为：
+
+>
+```
+java.lang.Exception: hprose
+```
+>
+
+该代码在 Java 8 下，可以简写为：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam2 {
+    public static void main(String[] args) {
+        Promise<?> promise = new Promise(() -> {
+            throw new Exception("hprose");
+        });
+        promise.catchError((Throwable value) -> {
+            System.out.println(value);
+        });
     }
 }
 ```
