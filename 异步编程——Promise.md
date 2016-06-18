@@ -36,3 +36,18 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 另外还有一个枚举类型：
 
 * State
+
+其中，`Callback` 是一个空接口，它是 `Action` 和 `Func` 的父接口，`Action` 表示一个有参数无返回值的回调函数，`Func` 表示一个有参数有返回值的回调函数。
+
+`Thenable` 接口包含有一个 `then` 方法，`Promise` 类是 `Thenable` 接口的一个实现。
+
+`Resolver` 接口包含有一个 `resolve` 方法，`Rejector` 接口包含有一个 `reject` 方法，`Executor` 接口包含有一个 `exec` 方法，该方法的两个参数分别是 `Resolver` 和 `Rejector` 接口的对象，`Promise` 类是 `Resolver` 和 `Rejector` 接口的一个实现，并且包含有一个 `Executor` 参数的构造器。在介绍 `Promise` 构造器时会举例介绍该接口的使用方法。
+
+`Handler` 接口是 `Promise` 类中的 `forEach`，`every`，`some`，`filter`，`map` 方法的回调参数类型。
+
+`Reducer` 接口是 `Promise` 类中的 `reduce` 和 `reduceRight` 方法的回调参数类型。
+
+`Promise` 类是 `Promise` 异步模型的主要实现类，后面将对该类进行详细的介绍。
+
+`PromiseFuture` 类是对 `Promise` 类的一个 `Future` 接口包装。
+
