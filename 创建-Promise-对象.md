@@ -380,3 +380,81 @@ public class Exam6 {
 ```
 
 从结果我们可以看出，`Promise.sync` 方法中的 `computation` 是同步执行的，而 `Promise` 构造器中的 `computation` 是异步执行的。另外，我们还可以看出这里的 `then` 跟 JavaScript 的不一样，JavaScript 的 `then` 是异步的，而 Java 版本的 `then` 是同步的。
+
+## 创建一个延迟 promise 对象
+
+虽然通过 Promise 构造器来创建一个 promise 对象跟使用 Promise.sync 方法来比是异步的，但只是在执行顺序上能看出差别来，但是它并不会让你感到有明显的延时。如果你需要创建一个 promise 对象并且延迟一段时间后再执行 computation 函数，那么你可以使用
+
+```Java
+Promise.delayed(long duration, TimeUnit timeunit, final Object value)
+Promise.delayed(long duration, final Object value)
+```
+
+方法。
+
+`delayed` 方法的第一个参数 `duration` 是一个延时时长，第二个参数 `timeunit` 是延时单位，如果省略默认为毫秒。最后一个参数 `value` 既可以是一个 `Callable` 的回调，也可以是一个其它类型的值（包括 `promise` 对象）。当 `value` 不是函数时，在延时之后，直接将 `value` 设置为 `promise` 对象的值。
+
+例如：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+import java.util.concurrent.Callable;
+
+public class Exam7 {
+    public static void normal() {
+        System.out.println("before Promise constructor");
+        Promise<String> promise = new Promise<>(() -> {
+            System.out.println("running Promise constructor");
+            return "promise from Promise constructor";
+        });
+        promise.then((String value) -> {
+            System.out.println(value);
+        });
+        System.out.println("after Promise constructor");
+    }
+    public static void delayed() {
+        System.out.println("before Promise.delayed");
+        Promise<String> promise = (Promise<String>)Promise.delayed(300, (Callable<String>)(() -> {
+            System.out.println("running Promise.delayed");
+            return "promise from Promise.delayed";
+        }));
+        promise.then((String value) -> {
+            System.out.println(value);
+        });
+        System.out.println("after Promise.delayed");
+    }
+    public static void main(String[] args) throws InterruptedException {
+        delayed();
+        normal();
+        Thread.sleep(400);
+    }
+}
+```
+
+该程序运行结果为：
+
+>
+```
+before Promise.delayed
+after Promise.delayed
+before Promise constructor
+running Promise constructor
+promise from Promise constructor
+after Promise constructor
+running Promise.delayed
+promise from Promise.delayed
+```
+>
+
+注意，该程序最后加了 400 毫秒延时是为了能够显示最后的结果，否则还等不到输出：
+
+>
+```
+running Promise.delayed
+promise from Promise.delayed
+```
+>
+
+程序就结束了。
