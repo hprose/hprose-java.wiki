@@ -400,7 +400,6 @@ Promise.delayed(long duration, final Object value)
 package hprose.example.promise;
 
 import hprose.util.concurrent.Promise;
-import java.util.concurrent.Callable;
 
 public class Exam7 {
     public static void normal() {
@@ -416,10 +415,10 @@ public class Exam7 {
     }
     public static void delayed() {
         System.out.println("before Promise.delayed");
-        Promise<String> promise = (Promise<String>)Promise.delayed(300, (Callable<String>)(() -> {
+        Promise<String> promise = (Promise<String>)Promise.delayed(300, () -> {
             System.out.println("running Promise.delayed");
             return "promise from Promise.delayed";
-        }));
+        });
         promise.then((String value) -> {
             System.out.println(value);
         });
