@@ -190,7 +190,7 @@ public class Exam3 {
 
 ## 创建一个成功（fulfilled）状态的 promise 对象
 
-```javascript
+```Java
 package hprose.example.promise;
 
 import hprose.util.concurrent.Action;
