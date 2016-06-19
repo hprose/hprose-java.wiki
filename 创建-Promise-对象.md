@@ -226,3 +226,42 @@ public class Exam4 {
     }
 }
 ```
+
+## 创建一个失败（rejected）状态的 promise 对象
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Action;
+import hprose.util.concurrent.Promise;
+
+public class Exam5 {
+    public static void main(String[] args) {
+        Promise<?> promise = Promise.error(new Exception("hprose"));
+        promise.catchError(new Action<Throwable>() {
+            public void call(Throwable value) throws Throwable {
+                System.out.println(value);
+            }
+        });
+    }
+}
+```
+
+使用 `error`来创建一个失败（rejected）状态的 `promise` 对象效果跟前面用 `Promise` 构造器创建的效果也一样，但是写起来也更加简单，不再需要把失败原因放入一个函数中作为异常抛出了。
+
+该代码在 Java 8 下，可以简写为：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam5 {
+    public static void main(String[] args) {
+        Promise<?> promise = Promise.error(new Exception("hprose"));
+        promise.catchError((Throwable value) -> {
+            System.out.println(value);
+        });
+    }
+}
+```
