@@ -10,3 +10,59 @@
 
 当 `promise` 的成功值被设置为另一个 `promise` 对象（为了区分，将其命名为 `promise2`)时，`then` 方法中的两个回调函数得到的参数是 `promise2` 对象的最终展开值，而不是 `promise2` 对象本身。当 `promise2` 的最终展开值为成功值时，`onfulfill` 会被调用，当 `promise2` 的最终展开值为失败原因时，`onreject` 会被调用。
 
+## done 方法
+
+跟 `then` 方法类似，但 `done` 方法没有返回值，不支持链式调用，因此在 `done` 方法的回调函数中，通常不会返回值。如果在 `done` 方法的回调中发生异常，会直接抛出，并且无法被捕获。
+
+## catchError 方法
+
+```Java
+promise.catchError(final Action<Throwable> onreject);
+promise.catchError(final Func<?, Throwable> onreject);
+```
+
+该方法是 `then(null, onreject)` 的简化写法。
+
+
+```Java
+promise.catchError(final Action<Throwable> onreject, final Func<Boolean, Throwable> test);
+promise.catchError(final Func<U, Throwable> onreject, final Func<Boolean, Throwable> test);
+```
+
+两个参数的 `catchError` 是一个参数的 `catchError` 的增强版，第一个参数 `onreject` 跟一个参数版本的 `onreject` 参数相同，第二个参数是一个测试函数。例如：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+import hprose.util.concurrent.TypeException;
+import java.util.concurrent.TimeoutException;
+
+public class Exam8 {
+    public static void main(String[] args) {
+        Promise<?> promise = new Promise(() -> {
+            throw new TypeException("typeException");
+        });
+        promise.catchError((Throwable reason) -> {
+            return "this is a TimeoutException";
+        }, (Throwable reason) -> reason instanceof TimeoutException)
+                .catchError((Throwable reason) -> {
+            return "this is a TypeException";
+        }, (Throwable reason) -> reason instanceof TypeException)
+                .then((String value) -> System.out.println(value));
+    }
+}
+```
+
+该程序运行结果为：
+
+>
+```
+this is a TypeException
+```
+>
+
+## fail 方法
+
+该方法是 `done(null, onreject)` 的简化方法。
+
