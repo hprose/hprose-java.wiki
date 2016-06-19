@@ -6,3 +6,6 @@
 
 除了规范中的 `then` 方法以外，`Promise` 类还提供了许多方法，下面将详细介绍。
 
+* [[创建 Promise 对象]]
+  * [[使用 Promise 构造器|创建 Promise 对象#使用 promise 构造器]]
+  * [[使用 Promise 上的工厂方法|创建 Promise 对象#使用 Promise 上的工厂方法]]
