@@ -18,7 +18,7 @@
 
 ```Java
 promise.catchError(final Action<Throwable> onreject);
-promise.catchError(final Func<?, Throwable> onreject);
+promise.catchError(final Func<U, Throwable> onreject);
 ```
 
 该方法是 `then(null, onreject)` 的简化写法。
