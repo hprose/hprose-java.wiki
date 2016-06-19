@@ -69,7 +69,7 @@ true100
 
 ## any 方法
 
-```javascript
+```java
 Promise.any(array[, type])
 ```
 
