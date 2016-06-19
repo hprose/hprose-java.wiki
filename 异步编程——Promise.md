@@ -180,3 +180,72 @@ public class Exam2 {
     }
 }
 ```
+
+#### 通过 executor 回调来创建 promise 对象
+
+```java
+new Promise(executor);
+new Promise((Resolver resolver, Rejector rejector) -> { ... });
+```
+
+`executor` 是一个 `Executor` 接口的实现，它只有一个 `exec` 方法，该方法有两个参数：
+
+* `Resolver resolver`: 当接受结果时，调用该对象上的 resolve 方法。
+* `Rejector rejector`: 当拒绝结果时，调用该对象上的 rejector 方法。
+
+例如：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Action;
+import hprose.util.concurrent.Executor;
+import hprose.util.concurrent.Promise;
+import hprose.util.concurrent.Rejector;
+import hprose.util.concurrent.Resolver;
+
+public class Exam3 {
+    public static void main(String[] args) {
+        Promise<Integer> promise = new Promise<Integer>(new Executor() {
+            @Override
+            public void exec(Resolver resolver, Rejector rejector) {
+                resolver.resolve(100);
+            }
+        });
+        promise.then(new Action<Integer>() {
+            public void call(Integer value) throws Throwable {
+                System.out.println(value);
+            }
+        });
+    }
+}
+```
+
+该程序运行结果为：
+
+>
+```
+100
+```
+>
+
+该代码在 Java 8 下，可以简写为：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+import hprose.util.concurrent.Rejector;
+import hprose.util.concurrent.Resolver;
+
+public class Exam3 {
+    public static void main(String[] args) {
+        Promise<Integer> promise = new Promise<>((Resolver resolver, Rejector rejector) -> {
+            resolver.resolve(100);
+        });
+        promise.then((Integer value) -> {
+            System.out.println(value);
+        });
+    }
+}
+```
