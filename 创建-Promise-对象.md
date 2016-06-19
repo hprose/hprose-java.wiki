@@ -339,3 +339,44 @@ promise from Promise.sync
 after Promise.sync
 ```
 >
+
+该代码在 Java 8 下，可以简写为：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam6 {
+    public static void async() {
+        System.out.println("before Promise constructor");
+        Promise<String> promise = new Promise<>(() -> {
+            Thread.sleep(100);
+            System.out.println("running Promise constructor");
+            return "promise from Promise constructor";
+        });
+        promise.then((String value) -> {
+            System.out.println(value);
+        });
+        System.out.println("after Promise constructor");
+    }
+    public static void sync() {
+        System.out.println("before Promise.sync");
+        Promise<String> promise = (Promise<String>)Promise.sync(() -> {
+            Thread.sleep(100);
+            System.out.println("running Promise.sync");
+            return "promise from Promise.sync";
+        });
+        promise.then((String value) -> {
+            System.out.println(value);
+        });
+        System.out.println("after Promise.sync");
+    }
+    public static void main(String[] args) {
+        async();
+        sync();
+    }
+}
+```
+
+从结果我们可以看出，`Promise.sync` 方法中的 `computation` 是同步执行的，而 `Promise` 构造器中的 `computation` 是异步执行的。另外，我们还可以看出这里的 `then` 跟 JavaScript 的不一样，JavaScript 的 `then` 是异步的，而 Java 版本的 `then` 是同步的。
