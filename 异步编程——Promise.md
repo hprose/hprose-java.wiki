@@ -57,3 +57,5 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 
 `State` 表示 `Promise` 对象的状态，包含有结果待定（`PENDING`），已接受（`FULFILLED`），已拒绝（`REJECTED`）三种状态。
 
+* [[Promise 类]]
+* [[PromiseFuture 类]]
