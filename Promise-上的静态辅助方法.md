@@ -32,7 +32,7 @@ Promise.race(array[, type])
 
 ## join 方法
 
-```javascript
+```java
 Promise.join([arg1[, arg2[, arg3...]]]);
 ```
 
