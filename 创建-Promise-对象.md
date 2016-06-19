@@ -265,3 +265,77 @@ public class Exam5 {
     }
 }
 ```
+
+## 同步创建一个 promise 对象
+
+`Promise` 上提供了一个：
+
+```Java
+Promise.sync(computation)
+```
+
+方法可以让我们同步的创建一个 `promise` 对象。
+
+这里“同步”的意思是指 `computation` 的执行是同步执行的。而通过 `Promise` 构造器创建 `promise` 对象时，`computation` 是异步执行的。为了可以更好地理解这一点，我们来看一个具体的例子：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Action;
+import hprose.util.concurrent.Promise;
+import java.util.concurrent.Callable;
+
+public class Exam6 {
+    public static void async() {
+        System.out.println("before Promise constructor");
+        Promise<String> promise = new Promise<String>(new Callable<String>() {
+            public String call() throws Exception {
+                Thread.sleep(100);
+                System.out.println("running Promise constructor");
+                return "promise from Promise constructor";
+            }
+        });
+        promise.then(new Action<String>() {
+            public void call(String value) throws Throwable {
+                System.out.println(value);
+            }
+        });
+        System.out.println("after Promise constructor");
+    }
+    public static void sync() {
+        System.out.println("before Promise.sync");
+        Promise<String> promise = (Promise<String>)Promise.sync(new Callable<String>() {
+            public String call() throws Exception {
+                Thread.sleep(100);
+                System.out.println("running Promise.sync");
+                return "promise from Promise.sync";
+            }
+        });
+        promise.then(new Action<String>() {
+            public void call(String value) throws Throwable {
+                System.out.println(value);
+            }
+        });
+        System.out.println("after Promise.sync");
+    }
+    public static void main(String[] args) {
+        async();
+        sync();
+    }
+}
+```
+
+运行结果如下：
+
+>
+```
+before Promise constructor
+after Promise constructor
+before Promise.sync
+running Promise constructor
+promise from Promise constructor
+running Promise.sync
+promise from Promise.sync
+after Promise.sync
+```
+>
