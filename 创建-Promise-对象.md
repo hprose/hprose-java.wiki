@@ -178,3 +178,51 @@ public class Exam3 {
     }
 }
 ```
+
+#使用 Promise 上的工厂方法
+
+`Promise` 上提供了 4 个工厂方法，它们分别是：
+
+* `value`
+* `error`
+* `sync`
+* `delayed`
+
+## 创建一个成功（fulfilled）状态的 promise 对象
+
+```javascript
+package hprose.example.promise;
+
+import hprose.util.concurrent.Action;
+import hprose.util.concurrent.Promise;
+
+public class Exam4 {
+    public static void main(String[] args) {
+        Promise<String> promise = (Promise<String>)Promise.value("hprose");
+        promise.then(new Action<String>() {
+            public void call(String value) throws Throwable {
+                System.out.println(value);
+            }
+        });
+    }
+}
+```
+
+使用 `value` 来创建一个成功（fulfilled）状态的 `promise` 对象效果跟前面用 `Promise` 构造器创建的效果一样，但是写起来更加简单，不再需要把结果放入一个函数中作为返回值返回了。
+
+该代码在 Java 8 下，可以简写为：
+
+```java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam4 {
+    public static void main(String[] args) {
+        Promise<String> promise = (Promise<String>)Promise.value("hprose");
+        promise.then((String value) -> {
+            System.out.println(value);
+        });
+    }
+}
+```
