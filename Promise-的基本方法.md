@@ -81,3 +81,20 @@ this is a TypeException
 该方法的参数值可以为任意类型。
 
 该方法已绑定到它所在的 `promise` 对象，因此可以安全的作为回调函数进行传递。
+
+## whenComplete 方法
+
+有时候，你不但想要在成功（fulfilled）时执行某段代码，而且在失败（rejected）时也想执行这段代码，那你可以使用 `whenComplete` 方法。该方法的参数为一个无参回调函数。该方法执行后会返回一个新的 `promise` 对象，除非在回调函数中抛出异常，否则返回的 `promise` 对象的值跟原 `promise` 对象的值相同。
+
+## complete 方法
+
+该方法的回调函数 `oncomplete` 在不论成功还是失败的情况下都会执行，并且支持链式调用。相当于：`then(oncomplete, oncomplete)` 的简化写法。
+
+## always 方法
+
+该方法的回调函数 `oncomplete` 在不论成功还是失败的情况下都会执行，但不支持链式调用。相当于：`done(oncomplete, oncomplete)` 的简化写法。
+
+## fill 方法
+
+将当前 `promise` 对象的值充填到参数所表示的 `promise` 对象中。
+
