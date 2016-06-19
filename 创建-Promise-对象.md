@@ -114,7 +114,7 @@ public class Exam2 {
 
 ```java
 new Promise(executor);
-new Promise((Resolver resolver, Rejector rejector) -> { ... });
+new Promise((Resolver<V> resolver, Rejector rejector) -> { ... });
 ```
 
 `executor` 是一个 `Executor` 接口的实现，它只有一个 `exec` 方法，该方法有两个参数：
@@ -135,9 +135,9 @@ import hprose.util.concurrent.Resolver;
 
 public class Exam3 {
     public static void main(String[] args) {
-        Promise<Integer> promise = new Promise<Integer>(new Executor() {
+        Promise<Integer> promise = new Promise<Integer>(new Executor<Integer>() {
             @Override
-            public void exec(Resolver resolver, Rejector rejector) {
+            public void exec(Resolver<Integer> resolver, Rejector rejector) {
                 resolver.resolve(100);
             }
         });
@@ -169,7 +169,7 @@ import hprose.util.concurrent.Resolver;
 
 public class Exam3 {
     public static void main(String[] args) {
-        Promise<Integer> promise = new Promise<>((Resolver resolver, Rejector rejector) -> {
+        Promise<Integer> promise = new Promise<>((Resolver<Integer> resolver, Rejector rejector) -> {
             resolver.resolve(100);
         });
         promise.then((Integer value) -> {
@@ -198,7 +198,7 @@ import hprose.util.concurrent.Promise;
 
 public class Exam4 {
     public static void main(String[] args) {
-        Promise<String> promise = (Promise<String>)Promise.value("hprose");
+        Promise<String> promise = Promise.value("hprose");
         promise.then(new Action<String>() {
             public void call(String value) throws Throwable {
                 System.out.println(value);
@@ -219,7 +219,7 @@ import hprose.util.concurrent.Promise;
 
 public class Exam4 {
     public static void main(String[] args) {
-        Promise<String> promise = (Promise<String>)Promise.value("hprose");
+        Promise<String> promise = Promise.value("hprose");
         promise.then((String value) -> {
             System.out.println(value);
         });
@@ -304,7 +304,7 @@ public class Exam6 {
     }
     public static void sync() {
         System.out.println("before Promise.sync");
-        Promise<String> promise = (Promise<String>)Promise.sync(new Callable<String>() {
+        Promise<String> promise = Promise.sync(new Callable<String>() {
             public String call() throws Exception {
                 Thread.sleep(100);
                 System.out.println("running Promise.sync");
@@ -362,7 +362,7 @@ public class Exam6 {
     }
     public static void sync() {
         System.out.println("before Promise.sync");
-        Promise<String> promise = (Promise<String>)Promise.sync(() -> {
+        Promise<String> promise = Promise.sync(() -> {
             Thread.sleep(100);
             System.out.println("running Promise.sync");
             return "promise from Promise.sync";
@@ -415,7 +415,7 @@ public class Exam7 {
     }
     public static void delayed() {
         System.out.println(System.currentTimeMillis() + ": before Promise.delayed");
-        Promise<String> promise = (Promise<String>)Promise.delayed(300, () -> {
+        Promise<String> promise = Promise.delayed(300, () -> {
             System.out.println(System.currentTimeMillis() + ": running Promise.delayed");
             return "promise from Promise.delayed";
         });
