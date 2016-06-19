@@ -66,3 +66,18 @@ this is a TypeException
 
 该方法是 `done(null, onreject)` 的简化方法。
 
+## resolve 方法
+
+该方法可以将状态为待定（pending）的 `promise` 对象变为成功（fulfilled）状态。
+
+该方法的参数值可以为任意类型。
+
+该方法已绑定到它所在的 `promise` 对象，因此可以安全的作为回调函数进行传递。
+
+## reject 方法
+
+该方法可以将状态为待定（pending）的 `promise` 对象变为失败（rejected）状态。
+
+该方法的参数值可以为任意类型。
+
+该方法已绑定到它所在的 `promise` 对象，因此可以安全的作为回调函数进行传递。
