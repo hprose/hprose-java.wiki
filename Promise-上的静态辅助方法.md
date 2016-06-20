@@ -125,7 +125,7 @@ Promise.forEach(callback[, arg1[, arg2[, arg3...]]])
 Promise.forEach(array, callback);
 ```
 
-该方法有两种形式，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+该方法有两种形式，功能是遍历数组(或参数）中的每一个元素并执行回调 `callback`。其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
 
 ```java
 package hprose.example.promise;
@@ -157,5 +157,40 @@ public class Exam11 {
 a[0] = 1
 a[1] = 2
 a[2] = 3
+```
+>
+
+## every 方法
+
+```javascript
+Promise.every(callback[, arg1[, arg2[, arg3...]]])
+Promise.every(array, callback);
+```
+
+该方法有两种形式，功能是遍历数组(或参数）中的每一个元素并执行回调 `callback`，当所有 `callback` 的返回值都为 `true` 时，结果为 `true`，否则为 `false`。其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam12 {
+    public static void main(String[] args) throws InterruptedException {
+        Promise.every((Integer element) -> element > 10,
+                12, Promise.value(5), 8, Promise.value(130), 44)
+                .then((Boolean element) -> System.out.println(element));
+        Promise.every(new Object[] {12, Promise.value(54), 18, Promise.value(130), 44},
+                (Integer element, int index) -> element > 10)
+                .then((Boolean element) -> System.out.println(element));
+    }
+}
+```
+
+运行结果为：
+
+>
+```
+false
+true
 ```
 >
