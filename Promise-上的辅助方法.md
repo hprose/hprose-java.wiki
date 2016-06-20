@@ -71,3 +71,22 @@ public class Exam19 {
 java.util.concurrent.TimeoutException: timeout
 ```
 >
+
+## tap 方法
+
+```javascript
+promise.tap(onfulfilledSideEffect)
+```
+
+以下两种写法是等价的：
+
+```javascript
+promise.then(new Func<V, V>() {
+    public V call(V value) throws Throwable {
+        onfulfilledSideEffect.call(value);
+        return value;
+    }
+});
+
+promise.tap(onfulfilledSideEffect);
+```
