@@ -320,3 +320,41 @@ public class Exam15 {
 [1, 4, 9, 16, 25]
 ```
 >
+
+## reduce 方法
+
+```javascript
+Promise.reduce(array, callback[, initialValue])
+```
+
+该方法的功能是遍历数组（或参数）中的每一个元素，并把前一次执行 `callback` 的结果（第一次是初始值）和此元素作为参数传入 `callback` 执行，最后一次执行 `callback` 的返回值作为 `reduce` 的返回结果的 `promise` 对象所包含的值。其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+`initialValue` 的值也可以是一个 `promise` 对象。
+
+例如：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam16 {
+    public static void main(String[] args) throws InterruptedException {
+        Promise.reduce(new Object[] {1, Promise.value(2), 3, Promise.value(4), 5},
+                (Integer prev, Integer element, int index) -> prev + element)
+                .then((Integer value) -> System.out.println(value));
+        Promise.reduce(new Object[] {1, Promise.value(2), 3, Promise.value(4), 5},
+                (Integer prev, Integer element, int index) -> prev * element, 10)
+                .then((Integer value) -> System.out.println(value));
+    }
+}
+```
+
+该程序运行结果为：
+
+>
+```
+15
+1200
+```
+>
