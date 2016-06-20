@@ -245,7 +245,6 @@ false
 ```java
 Promise.filter(callback[, arg1[, arg2[, arg3...]]])
 Promise.filter(array, callback[, type]);
-
 ```
 
 该方法有两种形式，功能是遍历数组（或参数）中的每一个元素并执行回调 `callback`，`callback` 的返回值为 `true` 的元素所组成的数组将作为 `filter` 返回结果的 `promise` 对象所包含的值。其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
@@ -280,5 +279,45 @@ public class Exam14 {
 [12, 130, 44]
 [12, 54, 18, 130, 44]
 []
+```
+>
+
+## map 方法
+
+```javascript
+Promise.map(callback[, arg1[, arg2[, arg3...]]])
+Promise.map(array, callback[, type]);
+```
+
+该方法有两种形式，功能是遍历数组（或参数）中的每一个元素并执行回调 `callback`，`callback` 的返回值所组成的数组将作为 `map` 返回结果的 `promise` 对象所包含的值。其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+import java.util.Arrays;
+
+public class Exam15 {
+    public static void main(String[] args) throws InterruptedException {
+        Promise.map((Double element) -> Math.sqrt(element),
+                1.0, Promise.value(4.0), Promise.value(9.0), 16.0)
+                .then((Object[] value) -> System.out.println(Arrays.toString(value)));
+        Promise.map(new Object[] {1, Promise.value(2), 3, Promise.value(4), 5},
+                (Integer element, int index) -> element * 2, Integer.class)
+                .then((Integer[] value) -> System.out.println(Arrays.toString(value)));
+        Promise.map(new Object[] {1, Promise.value(2), 3, Promise.value(4), 5},
+                (Integer element, int index) -> element * element)
+                .then((Object[] value) -> System.out.println(Arrays.toString(value)));
+    }
+}
+```
+
+执行结果为：
+
+>
+```
+[1.0, 2.0, 3.0, 4.0]
+[2, 4, 6, 8, 10]
+[1, 4, 9, 16, 25]
 ```
 >
