@@ -26,7 +26,7 @@ promise.catchError<T>(final Func<T, Throwable> onreject);
 
 ```Java
 promise.catchError(final Action<Throwable> onreject, final Func<Boolean, Throwable> test);
-promise.catchError<T>(final Func<U, Throwable> onreject, final Func<Boolean, Throwable> test);
+promise.catchError<T>(final Func<T, Throwable> onreject, final Func<Boolean, Throwable> test);
 ```
 
 两个参数的 `catchError` 是一个参数的 `catchError` 的增强版，第一个参数 `onreject` 跟一个参数版本的 `onreject` 参数相同，第二个参数是一个测试函数。例如：
