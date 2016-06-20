@@ -117,3 +117,43 @@ public class Exam10 {
 300
 ```
 >
+
+## forEach 方法
+
+```java
+Promise.forEach(callback[, arg1[, arg2[, arg3...]]])
+Promise.forEach(array, callback);
+```
+
+该方法有两种形式，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+```javascript
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam11 {
+    public static void main(String[] args) throws InterruptedException {
+        Promise.forEach((Integer element) -> {
+            System.out.println(element);
+        }, 1, Promise.value(2), 3);
+        Promise.forEach(new Object[] {1, Promise.value(2), 3}, (Integer element, int index) -> {
+            System.out.println("a[" + index + "] = " + element);
+            return null;
+        });
+    }
+}
+```
+
+输出结果为：
+
+>
+```
+1
+2
+3
+a[0] = 1
+a[1] = 2
+a[2] = 3
+```
+>
