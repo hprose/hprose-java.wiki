@@ -82,3 +82,38 @@ Promise.any(array[, type])
 对于 `race` 方法，数组参数中的任意一个 `promise` 被设置为成功（fulfilled）或失败（rejected）后，返回的 `promise` 对象就会被设定为成功（fulfilled）或失败（rejected）状态。
 
 而对于 `any` 方法，只有当数组参数中的所有 `promise` 被设置为失败状态时，返回的 `promise` 对象才会被设定为失败状态。否则，返回的 `promise` 对象被设置为第一个被设置为成功（fulfilled）状态的成功值。
+
+## run 方法
+
+```java
+Promise.run(handler[, arg1[, arg2[, arg3...]]]);
+```
+
+`run` 方法的作用是异步执行 `handler` 函数并返回一个包含执行结果的 `promise` 对象，`handler` 的参数分别为 `arg1`, `arg2`, `arg3` ...。参数可以是普通值，也可以是 `promise` 对象，如果是 `promise` 对象，则等待其变为成功（fulfilled）状态时再将其成功值代入 `handler` 函数。如果变为失败（rejected）状态，`run` 返回的 `promise` 对象被设置为该失败原因。如果参数中，有多个 `promise` 对象变为失败（rejected）状态，则第一个变为失败状态的 `promise` 对象的失败原因被设置为 `run` 返回的 `promise` 对象的失败原因。当参数中的 `promise` 对象都变为成功（fulfilled）状态时，`handler` 函数才会执行，如果在 `handler` 执行的过程中，抛出了异常，则该异常作为 `run` 返回的 `promise` 对象的失败原因。如果没有异常，则 `handler` 函数的返回值，作为 `run` 返回的 `promise` 对象的成功值。
+
+例如：
+
+```java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam10 {
+    public static void main(String[] args) throws InterruptedException {
+        Promise<Integer> promise = Promise.value(100);
+        Promise.run((Object[] values) -> {
+            return (Integer)values[0] + (Integer)values[1];
+        }, promise, 200).then((value) -> {
+            System.out.print(value);
+        });
+    }
+}
+```
+
+输出结果为：
+
+>
+```
+300
+```
+>
