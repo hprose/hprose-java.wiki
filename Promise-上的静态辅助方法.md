@@ -127,7 +127,7 @@ Promise.forEach(array, callback);
 
 该方法有两种形式，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
 
-```javascript
+```java
 package hprose.example.promise;
 
 import hprose.util.concurrent.Promise;
@@ -137,10 +137,12 @@ public class Exam11 {
         Promise.forEach((Integer element) -> {
             System.out.println(element);
         }, 1, Promise.value(2), 3);
-        Promise.forEach(new Object[] {1, Promise.value(2), 3}, (Integer element, int index) -> {
-            System.out.println("a[" + index + "] = " + element);
-            return null;
-        });
+        Promise.forEach(new Object[] {1, Promise.value(2), 3},
+                (Integer element, int index) -> {
+                    System.out.println("a[" + index + "] = " + element);
+                    return null;
+                }
+        );
     }
 }
 ```
