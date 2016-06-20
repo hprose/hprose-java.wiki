@@ -34,3 +34,40 @@ public class Exam18 {
 java.util.concurrent.TimeoutException: timeout
 ```
 >
+
+## delay 方法
+
+```javascript
+promise.delay(duration[, timeunit])
+```
+
+创建一个新的 `promise` 对象，当经过时间 `duration`（默认单位 `timeunit` 是毫秒）后，该 `promise` 对象的值将被设置为跟源 `promise` 对象相同的成功值。如果源 `promise` 对象被设置为失败（rejected）状态，新的 `promise` 对象将立即被设为相同的失败原因，而无等待。
+
+例如：
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam19 {
+    public static void main(String[] args) throws InterruptedException {
+        Promise<Integer> p1 = Promise.value(2).delay(200).timeout(300);
+        Promise<Integer> p2 = Promise.value(5).delay(500).timeout(300);
+        p1.then((Integer i) -> System.out.println(i),
+                (Throwable e) -> System.out.println(e));
+        p2.then((Integer i) -> System.out.println(i),
+                (Throwable e) -> System.out.println(e));
+        Thread.sleep(500);
+    }
+}
+```
+
+该程序运行结果为：
+
+>
+```
+2
+java.util.concurrent.TimeoutException: timeout
+```
+>
