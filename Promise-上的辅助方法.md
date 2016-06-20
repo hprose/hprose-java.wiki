@@ -37,7 +37,7 @@ java.util.concurrent.TimeoutException: timeout
 
 ## delay 方法
 
-```javascript
+```java
 promise.delay(duration[, timeunit])
 ```
 
@@ -74,13 +74,13 @@ java.util.concurrent.TimeoutException: timeout
 
 ## tap 方法
 
-```javascript
+```java
 promise.tap(onfulfilledSideEffect)
 ```
 
 以下两种写法是等价的：
 
-```javascript
+```java
 promise.then(new Func<V, V>() {
     public V call(V value) throws Throwable {
         onfulfilledSideEffect.call(value);
@@ -90,3 +90,11 @@ promise.then(new Func<V, V>() {
 
 promise.tap(onfulfilledSideEffect);
 ```
+
+## toFuture 方法
+
+```Java
+promise.toFuture();
+```
+
+将 `promise` 对象转换为 `Future` 对象，返回的是一个 `PromiseFuture` 实例。
