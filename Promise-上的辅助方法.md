@@ -1,0 +1,36 @@
+## timeout 方法
+
+```java
+promise.timeout(duration, timeunit, reason)
+promise.timeout(duration, reason)
+promise.timeout(duration)
+```
+
+创建一个新的 `promise` 对象，当超过设定的时间 `duration`（默认单位 `timeunit` 是毫秒），源 `promise` 对象如果还未被设置为成功（fulfilled）或失败（rejected），则新的 `promise` 对象被设置为一个 `TimeoutException` 或者自定义的 `reason`。否则，其值跟源 `promise` 相同。
+
+```Java
+package hprose.example.promise;
+
+import hprose.util.concurrent.Promise;
+
+public class Exam18 {
+    public static void main(String[] args) throws InterruptedException {
+        Promise<Integer> p1 = Promise.delayed(200, 2).timeout(300);
+        Promise<Integer> p2 = Promise.delayed(500, 5).timeout(300);
+        p1.then((Integer i) -> System.out.println(i),
+                (Throwable e) -> System.out.println(e));
+        p2.then((Integer i) -> System.out.println(i),
+                (Throwable e) -> System.out.println(e));
+        Thread.sleep(500);
+    }
+}
+```
+
+该程序运行结果为：
+
+>
+```
+2
+java.util.concurrent.TimeoutException: timeout
+```
+>
