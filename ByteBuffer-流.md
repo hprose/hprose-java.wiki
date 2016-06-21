@@ -8,7 +8,11 @@ Java NIO 中提供了一个可以进行高效 IO 操作 ByteBuffer 类，但是 
 * ByteBufferInputStream
 * ByteBufferOutputStream
 
-其中 `ByteBufferStream` 类是这部分的核心，它包含了输入输出流的实现。`ByteBufferInputStream` 是对 `ByteBufferStream` 的一个 `InputSteam` 包装。`ByteBufferOutputStream` 是对 `ByteBufferStream` 的一个 `OutputSteam` 包装。
+其中 `ByteBufferStream` 类是这部分的核心，它包含了输入输出流的实现。
+
+`ByteBufferInputStream` 是对 `ByteBufferStream` 的一个 `InputSteam` 包装。
+
+`ByteBufferOutputStream` 是对 `ByteBufferStream` 的一个 `OutputSteam` 包装。
 
 下面重点介绍 ByteBufferStream 类。
 
