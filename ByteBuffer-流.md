@@ -14,12 +14,22 @@ Java NIO 中提供了一个可以进行高效 IO 操作 ByteBuffer 类，但是 
 
 # ByteBufferStream 类
 
+## ByteBufferStream 构造器
+
+```Java
+public ByteBufferStream();
+public ByteBufferStream(int capacity);
+public ByteBufferStream(ByteBuffer buffer);
+```
+
+无参构造器创建一个容量大小为 1024 的 `ByteBufferStream` 对象。包含 `capacity` 参数的构造器创建一个容量大小为 `capacity` 的 `ByteBufferStream` 对象。通常，这两种构造器创建的 `ByteBufferStream` 对象用于写数据。包含 `buffer` 参数的构造器创建一个以 `buffer` 为底层操作对象的 `ByteBufferStream` 对象，通常，该构造器创建的 `ByteBufferStream` 对象用于读数据。
+
 ## 静态方法
 
 ### allocate 方法
 
 ```Java
-ByteBufferStream.allocate(capacity);
+public final static ByteBuffer allocate(int capacity);
 ```
 
 分配一个容量大小为 `capacity` 的直接内存的 `ByteBuffer` 对象。该方法功能 `ByteBuffer.allocateDirect` 类似，但是它会优先使用 ByteBufferStream 内存池中的已分配的空闲对象作为返回结果。
@@ -27,7 +37,7 @@ ByteBufferStream.allocate(capacity);
 ### free 方法
 
 ```Java
-ByteBufferStream.free(buffer);
+public final static void free(ByteBuffer buffer);
 ```
 
 将 `ByteBuffer` 对象放入 `ByteBufferStream` 内存池，这里的 `buffer` 应该是在直接内存上分配的 `ByteBuffer` 对象，并且容量不小于 1024 且为 2 的 n 次方，否则将直接释放。
@@ -35,20 +45,32 @@ ByteBufferStream.free(buffer);
 ### wrap 方法
 
 ```Java
-ByteBufferStream.wrap(array, offset, length);
-ByteBufferStream.wrap(array);
+public final static ByteBufferStream wrap(byte[] array, int offset, int length);
+public final static ByteBufferStream wrap(byte[] array);
 ```
 
 将字节数组 `array` 包装为一个 ByteBufferStream 对象并返回。
 
-## ByteBufferStream 构造器
+## 实例方法
+
+### close 方法
+
+关闭并回收该对象所包含的 `ByteBuffer` 对象。
+
+### getInputStream 方法
+
+返回该对象的 `InputStream` 包装。
+
+### getOutputStream 方法
+
+返回该对象的 `OutputStream` 包装。
+
+### read 方法
 
 ```Java
-new ByteBufferStream();
-new ByteBufferStream(capacity);
-new ByteBufferStream(buffer);
+public final int read();
+public final int read(byte b[]);
+public final int read(byte b[], int off, int len);
+public final int read(ByteBuffer b);
 ```
 
-无参构造器创建一个容量大小为 1024 的 `ByteBufferStream` 对象。包含 `capacity` 参数的构造器创建一个容量大小为 `capacity` 的 `ByteBufferStream` 对象。通常，这两种构造器创建的 `ByteBufferStream` 对象用于写数据。包含 `buffer` 参数的构造器创建一个以 `buffer` 为底层操作对象的 `ByteBufferStream` 对象，通常，该构造器创建的 `ByteBufferStream` 对象用于读数据。
-
-## 
