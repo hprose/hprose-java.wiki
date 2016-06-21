@@ -112,3 +112,53 @@ public final void mark(int readlimit);
 
 恢复 `mark` 方法标记的位置。
 
+### write 方法
+
+```Java
+public final void write(int b);
+public final void write(byte b[]);
+public final void write(byte b[], int off, int len);
+public final void write(ByteBuffer b);
+```
+
+将指定的字节，数组或 `ByteBuffer` 写入到 `ByteBufferStream` 对象中。
+
+### flip 方法
+
+如果当前读取位置不为 0，则执行底层 `ByteBuffer` 上的 `flip` 操作。否则，什么也不做。
+
+### rewind 方法
+
+执行底层 `ByteBuffer` 上的 `rewind` 方法。
+
+### toArray 方法
+
+将该对象中数据以字节数组形式返回。
+
+### readFrom 方法
+
+```Java
+public final void readFrom(InputStream istream) throws IOException;
+```
+
+从 `istream` 中读取数据到该 `ByteBufferStream` 对象。
+
+```Java
+public final void readFrom(ByteChannel channel, int length) throws IOException;
+```
+
+从 `channel` 中读取长度为 `length` 的数据到该 `ByteBufferStream` 对象。
+
+### writeTo 方法
+
+```Java
+public final void writeTo(OutputStream ostream) throws IOException;
+```
+
+将该 `ByteBufferStream` 对象中的数据写入到 `ostream` 中。
+
+```Java
+public final void writeTo(ByteChannel channel) throws IOException;
+```
+
+将该 `ByteBufferStream` 对象中的数据写入到 `channel` 中。
