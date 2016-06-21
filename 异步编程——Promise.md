@@ -69,11 +69,9 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 
 hprose 中提供了多种方法来创建 `Promise` 对象。除了可以使用构造器创建之外，还可以通过一些 `Promise` 类上的静态方法来创建。
 
-## 创建 Promise 对象
+## Promise 构造器
 
-### 使用 Promise 构造器
-
-#### 创建一个待定（pending）状态 promise 对象
+### 创建一个待定（pending）状态 promise 对象
 
 ```java
 Promise<T> promise = new Promise<T>();
@@ -81,7 +79,7 @@ Promise<T> promise = new Promise<T>();
 
 无参构造函数创建一个结果待定的 `Promise` 对象，其泛型参数表示其能够接受的结果类型，其泛型参数可以省略。可以将来通过 `resolve` 方法来设定其成功值，或通过 `reject` 方法来设定其失败原因。
 
-#### 创建一个成功（fulfilled）状态的 promise 对象
+### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```java
 package hprose.example.promise;
@@ -129,7 +127,7 @@ public class Exam1 {
 }
 ```
 
-#### 创建一个失败（rejected）状态的 promise 对象
+### 创建一个失败（rejected）状态的 promise 对象
 
 ```Java
 package hprose.example.promise;
@@ -181,7 +179,7 @@ public class Exam2 {
 }
 ```
 
-#### 通过 executor 回调来创建 promise 对象
+### 通过 executor 回调来创建 promise 对象
 
 ```java
 new Promise(executor);
@@ -250,7 +248,7 @@ public class Exam3 {
 }
 ```
 
-### 使用 Promise 上的工厂方法
+## Promise 上的工厂方法
 
 `Promise` 上提供了 4 个工厂方法，它们分别是：
 
@@ -259,7 +257,7 @@ public class Exam3 {
 * `sync`
 * `delayed`
 
-#### 创建一个成功（fulfilled）状态的 promise 对象
+### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```Java
 package hprose.example.promise;
@@ -298,7 +296,7 @@ public class Exam4 {
 }
 ```
 
-#### 创建一个失败（rejected）状态的 promise 对象
+### 创建一个失败（rejected）状态的 promise 对象
 
 ```Java
 package hprose.example.promise;
@@ -337,7 +335,7 @@ public class Exam5 {
 }
 ```
 
-#### 同步创建一个 promise 对象
+### 同步创建一个 promise 对象
 
 `Promise` 上提供了一个：
 
@@ -452,7 +450,7 @@ public class Exam6 {
 
 从结果我们可以看出，`Promise.sync` 方法中的 `computation` 是同步执行的，而 `Promise` 构造器中的 `computation` 是异步执行的。另外，我们还可以看出这里的 `then` 跟 JavaScript 的不一样，JavaScript 的 `then` 是异步的，而 Java 版本的 `then` 是同步的。
 
-#### 创建一个延迟 promise 对象
+### 创建一个延迟 promise 对象
 
 虽然通过 Promise 构造器来创建一个 promise 对象跟使用 Promise.sync 方法来比是异步的，但只是在执行顺序上能看出差别来，但是它并不会让你感到有明显的延时。如果你需要创建一个 promise 对象并且延迟一段时间后再执行 computation 函数，那么你可以使用
 
