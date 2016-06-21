@@ -1,12 +1,12 @@
 # 概述
 
-Java NIO 中提供了一个可以进行高效 IO 操作 ByteBuffer 类，但是 ByteBuffer 在使用上有一点不便，就是分配的空间大小是确定的。这就像数组，而不能像 List 一样自动扩容。Java 还提供了可以自动扩容的输入输出字节数组流（ByteArrayInputStream 和 ByteArrayOutputStream），但是它们底层是用数组实现的，而不能直接操作 ByteBuffer。
+Java NIO 中提供了一个可以进行高效 IO 操作 `ByteBuffer` 类，但是 `ByteBuffer` 在使用上有一点不便，就是分配的空间大小是确定的。这就像数组，而不能像 `List` 一样自动扩容。Java 还提供了可以自动扩容的输入输出字节数组流（`ByteArrayInputStream` 和 `ByteArrayOutputStream`），但是它们底层是用数组实现的，而不能直接操作 `ByteBuffer`。
 
-为了更方便的操作 ByteBuffer，Hprose 提供了基于 ByteBuffer 的输入输出流，可以在 ByteBuffer 上进行流式操作。这部分包括了三个类：
+为了更方便的操作 `ByteBuffer`，Hprose 提供了基于 `ByteBuffer` 的输入输出流，可以在 `ByteBuffer` 上进行流式操作。这部分包括了三个类：
 
-* ByteBufferStream
-* ByteBufferInputStream
-* ByteBufferOutputStream
+* `ByteBufferStream`
+* `ByteBufferInputStream`
+* `ByteBufferOutputStream`
 
 `ByteBufferStream` 类是这部分的核心，它包含了输入输出流的实现。
 
@@ -14,7 +14,7 @@ Java NIO 中提供了一个可以进行高效 IO 操作 ByteBuffer 类，但是 
 
 `ByteBufferOutputStream` 类是对 `ByteBufferStream` 类的一个 `OutputSteam` 包装。
 
-下面重点介绍 ByteBufferStream 类。
+下面重点介绍 `ByteBufferStream` 类。
 
 # ByteBufferStream 类
 
