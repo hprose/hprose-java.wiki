@@ -14,6 +14,8 @@ Java NIO 中提供了一个可以进行高效 IO 操作 `ByteBuffer` 类，但�
 
 `ByteBufferOutputStream` 类是对 `ByteBufferStream` 类的一个 `OutputSteam` 包装。
 
+这三个类包含在 `hprose.io` 包中。
+
 下面重点介绍 `ByteBufferStream` 类。
 
 # ByteBufferStream 类
