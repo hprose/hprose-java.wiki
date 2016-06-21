@@ -74,3 +74,41 @@ public final int read(byte b[], int off, int len);
 public final int read(ByteBuffer b);
 ```
 
+无参的 `read` 方法读取一个字节并返回。
+
+其它三种形式将结果读入到 `b` 中，并返回读入长度。
+
+如果已经读到结尾，则返回 -1。
+
+### skip 方法
+
+```Java
+public final long skip(long n);
+```
+
+针对读取操作，略过长度为 n 的字节。
+
+### available 方法
+
+```Java
+public final int available();
+```
+
+返回还可以读取的字节数。
+
+### markSupported 方法
+
+永远返回 `true`，表示是否支持 `mark` 操作。
+
+### mark 方法
+
+```Java
+public final void mark(int readlimit);
+```
+
+标记当前流的读取位置。该位置可以通过 `reset` 方法恢复。 `readlimit` 参数仅为兼容 `InputStream`，本方法在实际执行时，忽略该参数。
+
+### reset 方法
+
+恢复 `mark` 方法标记的位置。
+
