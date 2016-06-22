@@ -223,3 +223,87 @@ public final void writeFloat(float f) throws IOException;
 ```
 
 序列化 `float` 类型数据 `f`。
+
+## writeDouble 方法
+
+```Java
+public final void writeDouble(double d) throws IOException;
+```
+
+序列化 `double` 类型数据 `d`。
+
+## writeBigDecimal 方法
+
+```Java
+public final void writeBigDecimal(BigDecimal bd) throws IOException;
+```
+
+序列化 `BigDecimal` 类型数据 `bd`。
+
+## writeNaN 方法
+
+```Java
+public final void writeNaN() throws IOException;
+```
+
+序列化 `NaN`。
+
+## writeInfinity 方法
+
+```Java
+public final void writeInfinity(boolean positive) throws IOException;
+```
+
+序列化正负无穷大。
+
+## writeNull 方法
+
+```Java
+public final void writeNull() throws IOException;
+```
+
+序列化 `null`。
+
+## writeEmpty 方法
+
+```Java
+public final void writeEmpty() throws IOException;
+```
+
+序列化空串。
+
+## writeBoolean 方法
+
+```Java
+public final void writeBoolean(boolean b) throws IOException;
+```
+
+序列化 `boolean` 类型数据 `b`。
+
+## writeDate 方法
+
+```Java
+public final void writeDate(Date date) throws IOException;
+public final void writeDate(Time time) throws IOException;
+public final void writeDate(Timestamp time) throws IOException;
+public final void writeDate(java.util.Date date) throws IOException;
+public final void writeDate(Calendar calendar) throws IOException;
+```
+
+序列化日期时间类型数据。
+
+```Java
+public final void writeDateWithRef(Date date) throws IOException;
+public final void writeDateWithRef(Time time) throws IOException;
+public final void writeDateWithRef(Timestamp time) throws IOException;
+public final void writeDateWithRef(java.util.Date date) throws IOException;
+public final void writeDateWithRef(Calendar calendar) throws IOException;
+
+序列化日期时间类型数据。如果该值之前被序列化过，则作为引用序列化。
+
+```Java
+public final void writeTime(Time time) throws IOException;
+public final void writeTimeWithRef(Time time) throws IOException;
+```
+
+这俩方法仅仅是 `writeDate` 和 `writeDateWithRef` 方法的别名。
