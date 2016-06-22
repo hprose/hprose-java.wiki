@@ -33,7 +33,7 @@ Hprose 提供了一套自己的[序列化格式](https://github.com/hprose/hpros
 
 这些类都包含在 `hprose.io` 包中。下面我们将对这几个类进行详细的介绍。
 
-# HproseClassManager
+# HproseClassManager 类
 
 ## register 方法
 
@@ -119,7 +119,7 @@ false
 ```
 >
 
-# HproseWriter
+# HproseWriter 类
 
 ## 构造器
 
@@ -157,7 +157,7 @@ import hprose.io.HproseWriter;
 import hprose.util.StrUtil;
 import java.io.IOException;
 
-public class WriterSerializeExam {
+public class WriterExam {
     public static void main(String[] args) throws IOException {
         HproseClassManager.register(User.class, "my_package_User");
         ByteBufferStream stream = new ByteBufferStream();
@@ -488,3 +488,139 @@ public final void reset();
 ```
 
 将序列化的引用计数器重置。
+
+# HproseReader 类
+
+## 构造器
+
+```java
+public HproseReader(InputStream stream);
+public HproseReader(InputStream stream, boolean simple);
+public HproseReader(InputStream stream, HproseMode mode);
+public HproseReader(InputStream stream, HproseMode mode, boolean simple);
+public HproseReader(ByteBuffer buffer);
+public HproseReader(ByteBuffer buffer, boolean simple);
+public HproseReader(ByteBuffer buffer, HproseMode mode);
+public HproseReader(ByteBuffer buffer, HproseMode mode, boolean simple);
+public HproseReader(byte[] bytes);
+public HproseReader(byte[] bytes, boolean simple);
+public HproseReader(byte[] bytes, HproseMode mode);
+public HproseReader(byte[] bytes, HproseMode mode, boolean simple)
+```
+
+`stream`、`buffer` 或 `bytes` 是数据源，反序列化的数据将会从该对象中读取。
+
+`mode` 参数表示序列化对象的方式，三种方式在上面介绍 `HproseMode` 时大致上已经介绍过了。
+
+`simple` 如果为 `true`，则不使用引用方式反序列化，通常在反序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），否则会抛出异常。
+
+## stream 字段
+
+只读字段，返回当前用于读取反序列化数据的 `InputStream` 实例对象。
+
+## checkTag 方法
+
+```Java
+public final void checkTag(int tag, int expectTag) throws HproseException;
+public final void checkTag(int expectTag) throws IOException;
+```
+
+如果 `tag` 参数不存在，则自动读取当前流中的一个字符作为 `tag` 值。如果 `expectTag` 和 `tag` 不一致，则抛出异常。
+
+该方法没有返回值。
+
+## checkTags 方法
+
+```Java
+public final int checkTags(int tag, String expectTags) throws IOException;
+public final int checkTags(String expectTags) throws IOException;
+```
+
+如果 `tag` 参数不存在，则自动读取当前流中的一个字符作为 `tag` 值。如果 `expectTags` 中不包含 `tag`，则抛出异常。
+
+`expectTags` 是一个字符串，该字符串中包含一个或多个 `HproseTags` 中的枚举值，但通常不会用其它取值。
+
+如果该方法执行成功，返回 `tag` 值。
+
+## unserialize 方法
+
+```Java
+public final Object unserialize() throws IOException;
+public final Object unserialize(Type type) throws IOException;
+public final <T> T unserialize(Class<T> type) throws IOException;
+```
+
+从当前数据流中读取数据并返回反序列化结果。如果当前数据流中包含有多个序列化数据，则一次只返回一个结果。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+参数为要反序列化的数据类型，如果未指定，则按照数据的默认类型返回。
+
+下面我们来举一个例子：
+
+```Java
+package hprose.example.io;
+
+import hprose.io.ByteBufferStream;
+import hprose.io.HproseClassManager;
+import hprose.io.HproseReader;
+import hprose.io.HproseWriter;
+import java.io.IOException;
+import java.util.Arrays;
+
+public class ReaderExam {
+    public static void main(String[] args) throws IOException {
+        HproseClassManager.register(User.class, "my_package_User");
+        ByteBufferStream stream = new ByteBufferStream();
+        HproseWriter writer = new HproseWriter(stream.getOutputStream());
+        writer.serialize(0);
+        writer.serialize(1);
+        writer.serialize(2);
+        writer.serialize(3);
+        writer.serialize(123);
+        writer.serialize(3.14);
+        writer.serialize("hello");
+        writer.serialize("你好🇨🇳");
+        writer.serialize(new char[] {'x', 'y', 'z'});
+        writer.serialize(new Object[] {"x", "y", "z"});
+        User user = new User();
+        user.name = "Tom";
+        user.age = 18;
+        writer.serialize(user);
+        stream.flip();
+        HproseReader reader = new HproseReader(stream.getInputStream());
+        System.out.println(reader.unserialize());
+        System.out.println(reader.unserialize());
+        System.out.println(reader.unserialize());
+        System.out.println(reader.unserialize());
+        System.out.println(reader.unserialize());
+        System.out.println(reader.unserialize());
+        System.out.println(reader.unserialize());
+        System.out.println(reader.unserialize());
+        System.out.println(Arrays.toString(reader.unserialize(char[].class)));
+        System.out.println(reader.unserialize());
+        User user2 = reader.unserialize(User.class);
+        System.out.println(user2.name);
+        System.out.println(user2.age);
+    }
+}
+```
+
+该程序运行结果为：
+
+>
+```
+0
+1
+2
+3
+123
+3.14
+hello
+你好🇨🇳
+[x, y, z]
+[x, y, z]
+Tom
+18
+```
+>
