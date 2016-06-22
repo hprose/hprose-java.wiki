@@ -394,7 +394,7 @@ public final void writeArray(AtomicReferenceArray array) throws IOException;
 public final void writeArray(Object array) throws IOException;
 ```
 
-序列化数组类型数据。
+序列化各种数组类型数据。
 
 ```Java
 public final void writeArrayWithRef(short[] array) throws IOException;
@@ -423,4 +423,68 @@ public final void writeArrayWithRef(AtomicReferenceArray array) throws IOExcepti
 public final void writeArrayWithRef(Object array) throws IOException;
 ```
 
-序列化数组类型数据。如果该值之前被序列化过，则作为引用序列化。
+序列化各种数组类型数据。如果该值之前被序列化过，则作为引用序列化。
+
+## writeCollection 方法
+
+```Java
+public final void writeCollection(Collection<?> collection) throws IOException;
+```
+
+序列化各种 Collection 类型。
+
+```Java
+public final void writeCollectionWithRef(Collection<?> collection) throws IOException;
+```
+
+序列化各种 Collection 类型。如果该值之前被序列化过，则作为引用序列化。
+
+## writeList 方法
+
+```Java
+public final void writeList(List<?> list) throws IOException;
+```
+
+序列化各种 List 类型。
+
+```Java
+public final void writeListWithRef(List<?> list) throws IOException;
+```
+
+序列化各种 List 类型。如果该值之前被序列化过，则作为引用序列化。
+
+## writeMap 方法
+
+```Java
+public final void writeMap(Map<?, ?> map) throws IOException;
+```
+
+序列化各种 Map 类型。
+
+```Java
+public final void writeMapWithRef(Map<?, ?> map) throws IOException;
+```
+
+序列化各种 Map 类型。如果该值之前被序列化过，则作为引用序列化。
+
+## writeObject 方法
+
+```Java
+public final void writeObject(Object object) throws IOException;
+```
+
+序列化自定义类型对象类型。
+
+```Java
+public final void writeObjectWithRef(Object object) throws IOException;
+```
+
+序列化自定义类型对象类型。如果该值之前被序列化过，则作为引用序列化。
+
+## reset 方法
+
+```Java
+public final void reset();
+```
+
+将序列化的引用计数器重置。
