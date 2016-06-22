@@ -136,6 +136,9 @@ public HproseWriter(OutputStream stream, HproseMode mode, boolean simple);
 
 `simple` 参数如果为 `true`，则不使用引用方式序列化，通常在序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。
 
+## stream 字段
+
+只读字段，返回当前用于写入序列化数据的 `OutputStream` 实例对象。该字段的值即上面构造器中的第一个参数。
 
 ## serialize 方法
 
@@ -169,6 +172,8 @@ public class WriterSerializeExam {
         writer.serialize("你好🇨🇳");
         writer.serialize(new char[] {'x', 'y', 'z'});
         writer.serialize(new Object[] {"x", "y", "z"});
+        System.out.println(StrUtil.toString(stream));
+        stream.rewind();
         User user = new User();
         user.name = "Tom";
         user.age = 18;
@@ -182,6 +187,7 @@ public class WriterSerializeExam {
 
 >
 ```
-0123i123;d3.14;s5"hello"s6"你好🇨🇳"s3"xyz"a3{uxuyuz}c15"my_package_User"2{s4"name"s3"age"}o0{s3"Tom"i18;}
+0123i123;d3.14;s5"hello"s6"你好🇨🇳"s3"xyz"a3{uxuyuz}
+c15"my_package_User"2{s4"name"s3"age"}o0{s3"Tom"i18;}
 ```
 >
