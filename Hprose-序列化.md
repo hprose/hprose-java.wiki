@@ -298,6 +298,7 @@ public final void writeDateWithRef(Time time) throws IOException;
 public final void writeDateWithRef(Timestamp time) throws IOException;
 public final void writeDateWithRef(java.util.Date date) throws IOException;
 public final void writeDateWithRef(Calendar calendar) throws IOException;
+```
 
 序列化日期时间类型数据。如果该值之前被序列化过，则作为引用序列化。
 
