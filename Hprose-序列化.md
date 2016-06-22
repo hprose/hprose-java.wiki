@@ -624,3 +624,11 @@ Tom
 18
 ```
 >
+
+## reset 方法
+
+```Java
+public final void reset();
+```
+
+将反序列化的引用计数器重置。
