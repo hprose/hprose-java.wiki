@@ -70,7 +70,25 @@ HproseClassManager.register(User.class, "My_Model_User");
 HproseClassManager.getClassAlias(class);
 ```
 
-通过类来查找别名，例如：
+通过类来查找别名，
+
+## getClass 方法
+
+```javascript
+HproseClassManager.getClass(alias);
+```
+
+通过别名来查找注册的类。
+
+## containsClass 方法
+
+```javascript
+HproseClassManager.containsClass(alias);
+```
+
+返回别名是否已注册，已注册返回 `true`，否则返回 `false`。
+
+下面来举一个完整的例子，来看一下上面几个方法是如何工作的：
 
 ```java
 package hprose.example.io;
@@ -81,6 +99,10 @@ public class ClassManagerExam {
     public static void main(String[] args) {
         HproseClassManager.register(User.class, "my_package_User");
         System.out.println(HproseClassManager.getClassAlias(User.class));
+        System.out.println(HproseClassManager.getClass("my_package_User"));
+        System.out.println(HproseClassManager.getClass("User"));
+        System.out.println(HproseClassManager.containsClass("my_package_User"));
+        System.out.println(HproseClassManager.containsClass("User"));
     }
 }
 ```
@@ -90,5 +112,9 @@ public class ClassManagerExam {
 >
 ```
 my_package_User
+class hprose.example.io.User
+null
+true
+false
 ```
 >
