@@ -191,3 +191,35 @@ public class WriterSerializeExam {
 c15"my_package_User"2{s4"name"s3"age"}o0{s3"Tom"i18;}
 ```
 >
+
+## writeInteger 方法
+
+```java
+public final void writeInteger(int i) throws IOException;
+```
+
+序列化 `int` 类型数据 `i`。
+
+## writeLong 方法
+
+```Java
+public final void writeLong(long l) throws IOException;
+```
+
+序列化 `long` 类型数据 `l`。
+
+## writeBigInteger 方法
+
+```Java
+public final void writeBigInteger(BigInteger bi) throws IOException;
+```
+
+序列化 `BigInteger` 类型数据 `bi`。
+
+## writeFloat 方法
+
+```Java
+public final void writeFloat(float f) throws IOException;
+```
+
+序列化 `float` 类型数据 `f`。
