@@ -118,3 +118,70 @@ true
 false
 ```
 >
+
+# HproseWriter
+
+## 构造器
+
+```java
+public HproseWriter(OutputStream stream);
+public HproseWriter(OutputStream stream, boolean simple);
+public HproseWriter(OutputStream stream, HproseMode mode);
+public HproseWriter(OutputStream stream, HproseMode mode, boolean simple);
+```
+
+`stream` 参数是一个 `OutputStream` 的实例对象，序列化数据将会写入到该对象中。
+
+`mode` 参数表示序列化对象的方式，三种方式在上面介绍 `HproseMode` 时大致上已经介绍过了。待后面介绍序列化对象时，再举例说明。
+
+`simple` 参数如果为 `true`，则不使用引用方式序列化，通常在序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。
+
+
+## serialize 方法
+
+```Java
+public final void serialize(Object obj) throws IOException;
+```
+
+该方法是 `HproseWriter` 的核心方法，功能是将任意对象序列化到 `HproseWriter` 所写入的流中。这里来举几个例子：
+
+```Java
+package hprose.example.io;
+
+import hprose.io.ByteBufferStream;
+import hprose.io.HproseClassManager;
+import hprose.io.HproseWriter;
+import hprose.util.StrUtil;
+import java.io.IOException;
+
+public class WriterSerializeExam {
+    public static void main(String[] args) throws IOException {
+        HproseClassManager.register(User.class, "my_package_User");
+        ByteBufferStream stream = new ByteBufferStream();
+        HproseWriter writer = new HproseWriter(stream.getOutputStream());
+        writer.serialize(0);
+        writer.serialize(1);
+        writer.serialize(2);
+        writer.serialize(3);
+        writer.serialize(123);
+        writer.serialize(3.14);
+        writer.serialize("hello");
+        writer.serialize("你好🇨🇳");
+        writer.serialize(new char[] {'x', 'y', 'z'});
+        writer.serialize(new Object[] {"x", "y", "z"});
+        User user = new User();
+        user.name = "Tom";
+        user.age = 18;
+        writer.serialize(user);
+        System.out.println(StrUtil.toString(stream));
+    }
+}
+```
+
+输出结果如下：
+
+>
+```
+0123i123;d3.14;s5"hello"s6"你好🇨🇳"s3"xyz"a3{uxuyuz}c15"my_package_User"2{s4"name"s3"age"}o0{s3"Tom"i18;}
+```
+>
