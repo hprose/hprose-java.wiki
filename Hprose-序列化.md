@@ -308,3 +308,119 @@ public final void writeTimeWithRef(Time time) throws IOException;
 ```
 
 这俩方法仅仅是 `writeDate` 和 `writeDateWithRef` 方法的别名。
+
+## writeBytes 方法
+
+```Java
+public final void writeBytes(byte[] bytes) throws IOException;
+```
+
+序列化 byte[] 类型数据。
+
+```Java
+public final void writeBytesWithRef(byte[] bytes) throws IOException;
+```
+
+序列化 byte[] 类型数据。如果该值之前被序列化过，则作为引用序列化。
+
+## writeUTF8Char 方法
+
+```Java
+public final void writeUTF8Char(char c) throws IOException;
+```
+
+序列化字符类型 `c`。
+
+## writeString 方法
+
+```Java
+public final void writeString(String s) throws IOException;
+public final void writeString(StringBuilder s) throws IOException;
+public final void writeString(StringBuffer s) throws IOException;
+public final void writeString(char[] s) throws IOException;
+```
+
+序列化字符串类型数据。
+
+```Java
+public final void writeStringWithRef(String s) throws IOException;
+public final void writeStringWithRef(StringBuilder s) throws IOException;
+public final void writeStringWithRef(StringBuffer s) throws IOException;
+public final void writeStringWithRef(char[] s) throws IOException;
+```
+
+序列化字符串类型数据。如果该值之前被序列化过，则作为引用序列化。
+
+## writeUUID 方法
+
+```Java
+public final void writeUUID(UUID uuid) throws IOException;
+```
+
+序列化 UUID 类型数据。
+
+```Java
+public final void writeUUIDWithRef(UUID uuid) throws IOException;
+```
+
+序列化 UUID 类型数据。如果该值之前被序列化过，则作为引用序列化。
+
+## writeArray 方法
+
+```Java
+public final void writeArray(short[] array) throws IOException;
+public final void writeArray(int[] array) throws IOException;
+public final void writeArray(long[] array) throws IOException;
+public final void writeArray(float[] array) throws IOException;
+public final void writeArray(double[] array) throws IOException;
+public final void writeArray(boolean[] array) throws IOException;
+public final void writeArray(Date[] array) throws IOException;
+public final void writeArray(Time[] array) throws IOException;
+public final void writeArray(Timestamp[] array) throws IOException;
+public final void writeArray(java.util.Date[] array) throws IOException;
+public final void writeArray(Calendar[] array) throws IOException;
+public final void writeArray(String[] array) throws IOException;
+public final void writeArray(StringBuilder[] array) throws IOException;
+public final void writeArray(StringBuffer[] array) throws IOException;
+public final void writeArray(UUID[] array) throws IOException;
+public final void writeArray(char[][] array) throws IOException;
+public final void writeArray(byte[][] array) throws IOException;
+public final void writeArray(BigInteger[] array) throws IOException;
+public final void writeArray(BigDecimal[] array) throws IOException;
+public final void writeArray(Object[] array) throws IOException;
+public final void writeArray(AtomicIntegerArray array) throws IOException;
+public final void writeArray(AtomicLongArray array) throws IOException;
+public final void writeArray(AtomicReferenceArray array) throws IOException;
+public final void writeArray(Object array) throws IOException;
+```
+
+序列化数组类型数据。
+
+```Java
+public final void writeArrayWithRef(short[] array) throws IOException;
+public final void writeArrayWithRef(int[] array) throws IOException;
+public final void writeArrayWithRef(long[] array) throws IOException;
+public final void writeArrayWithRef(float[] array) throws IOException;
+public final void writeArrayWithRef(double[] array) throws IOException;
+public final void writeArrayWithRef(boolean[] array) throws IOException;
+public final void writeArrayWithRef(Date[] array) throws IOException;
+public final void writeArrayWithRef(Time[] array) throws IOException;
+public final void writeArrayWithRef(Timestamp[] array) throws IOException;
+public final void writeArrayWithRef(java.util.Date[] array) throws IOException;
+public final void writeArrayWithRef(Calendar[] array) throws IOException;
+public final void writeArrayWithRef(String[] array) throws IOException;
+public final void writeArrayWithRef(StringBuilder[] array) throws IOException;
+public final void writeArrayWithRef(StringBuffer[] array) throws IOException;
+public final void writeArrayWithRef(UUID[] array) throws IOException;
+public final void writeArrayWithRef(char[][] array) throws IOException;
+public final void writeArrayWithRef(byte[][] array) throws IOException;
+public final void writeArrayWithRef(BigInteger[] array) throws IOException;
+public final void writeArrayWithRef(BigDecimal[] array) throws IOException;
+public final void writeArrayWithRef(Object[] array) throws IOException;
+public final void writeArrayWithRef(AtomicIntegerArray array) throws IOException;
+public final void writeArrayWithRef(AtomicLongArray array) throws IOException;
+public final void writeArrayWithRef(AtomicReferenceArray array) throws IOException;
+public final void writeArrayWithRef(Object array) throws IOException;
+```
+
+序列化数组类型数据。如果该值之前被序列化过，则作为引用序列化。
