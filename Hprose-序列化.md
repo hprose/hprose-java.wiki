@@ -974,3 +974,382 @@ public final Double readDoubleObject() throws IOException
 
 如果反序列化过程中发生错误，则会抛出异常。
 
+## readEnum 方法
+
+```Java
+public final <T> T readEnum(Class<T> type) throws IOException;
+```
+
+从当前数据流中反序列化一个枚举类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readString 方法
+
+```Java
+public final String readString() throws IOException;
+```
+
+从当前数据流中反序列化一个 `String` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBigInteger 方法
+
+```Java
+public final BigInteger readBigInteger() throws IOException;
+```
+
+从当前数据流中反序列化一个 `BigInteger` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDate 方法
+
+```Java
+public final Date readDate() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Date` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readTime 方法
+
+```Java
+public final Time readTime() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Time` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDateTime 方法
+
+```Java
+public final java.util.Date readDateTime() throws IOException;
+```
+
+从当前数据流中反序列化一个 `java.util.Date` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readTimestamp 方法
+
+```Java
+public final Timestamp readTimestamp() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Timestamp` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readCalendar 方法
+
+```Java
+public final Calendar readCalendar() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Calendar` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBigDecimal 方法
+
+```Java
+public final BigDecimal readBigDecimal() throws IOException;
+```
+
+从当前数据流中反序列化一个 `BigDecimal` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readStringBuilder 方法
+
+```Java
+public final StringBuilder readStringBuilder() throws IOException;
+```
+
+从当前数据流中反序列化一个 `StringBuilder` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readStringBuffer 方法
+
+```Java
+public final StringBuffer readStringBuffer() throws IOException;
+```
+
+从当前数据流中反序列化一个 `StringBuffer` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readUUID 方法
+
+```Java
+public final UUID readUUID() throws IOException;
+```
+
+从当前数据流中反序列化一个 `UUID` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readArray 方法
+
+```Java
+public final void readArray(Type[] types, Object[] a, int count) throws IOException;
+public final Object[] readArray(int count) throws IOException;
+```
+
+从当前数据流中反序列化一个数组类型结果并返回。该数组的元素个数 `count` 部分已经读取，`types` 中存储的是每个元素的类型，`a` 为存储结果的数组。
+
+未指定类型的情况下，以默认类型反序列化数组元素。
+
+该方法在 Hprose 服务实现的内部被使用，用户通常不需要使用该方法。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readObjectArray 方法
+
+```Java
+public final Object[] readObjectArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Object[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBooleanArray 方法
+
+```Java
+public final boolean[] readBooleanArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `boolean[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readCharArray 方法
+
+```Java
+public final char[] readCharArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `char[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readByteArray 方法
+
+```Java
+public final byte[] readByteArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `byte[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readShortArray 方法
+
+```Java
+public final short[] readShortArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `short[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readShortArray 方法
+
+```Java
+public final short[] readShortArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `short[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readIntArray 方法
+
+```Java
+public final int[] readIntArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `int[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readLongArray 方法
+
+```Java
+public final long[] readLongArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `long[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readFloatArray 方法
+
+```Java
+public final float[] readFloatArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `float[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDoubleArray 方法
+
+```Java
+public final double[] readDoubleArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `double[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readStringArray 方法
+
+```Java
+public final String[] readStringArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `String[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBigIntegerArray 方法
+
+```Java
+public final BigInteger[] readBigIntegerArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `BigInteger[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDateArray 方法
+
+```Java
+public final Date[] readDateArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Date[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readTimeArray 方法
+
+```Java
+public final Time[] readTimeArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Time[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readTimestampArray 方法
+
+```Java
+public final Timestamp[] readTimestampArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Timestamp[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDateTimeArray 方法
+
+```Java
+public final java.util.Date[] readDateTimeArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `java.util.Date[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readCalendarArray 方法
+
+```Java
+public final Calendar[] readCalendarArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Calendar[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBigDecimalArray 方法
+
+```Java
+public final BigDecimal[] readBigDecimalArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `BigDecimal[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readStringBuilderArray 方法
+
+```Java
+public final StringBuilder[] readStringBuilderArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `StringBuilder[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readStringBufferArray 方法
+
+```Java
+public final StringBuffer[] readStringBufferArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `StringBuffer[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readUUIDArray 方法
+
+```Java
+public final UUID[] readUUIDArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `UUID[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readCharsArray 方法
+
+```Java
+public final char[][] readCharsArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `char[][]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBytesArray 方法
+
+```Java
+public final byte[][] readBytesArray() throws IOException;
+```
+
+从当前数据流中反序列化一个 `byte[][]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readOtherTypeArray 方法
+
+```Java
+public final <T> T[] readOtherTypeArray(Class<T> componentClass, Type componentType) throws IOException;
+```
+
+从当前数据流中反序列化一个 `T[]` 类型结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+
+
+
+
