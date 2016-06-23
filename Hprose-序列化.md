@@ -2,12 +2,12 @@
 
 Hprose 提供了一套自己的[序列化格式](https://github.com/hprose/hprose/blob/master/spec_zh_CN.mediawiki#序列化格式)用来实现高效的跨语言跨平台的数据存储和交换。该序列化格式，在 hprose for Java 中被实现为以下几个对象：
 
-* HproseTags
-* HproseMode
-* HproseClassManager
-* HproseWriter
-* HproseReader
-* HproseFormatter
+* `HproseTags`
+* `HproseMode`
+* `HproseClassManager`
+* `HproseWriter`
+* `HproseReader`
+* `HproseFormatter`
 
 `HproseTags` 对象中包含了所有的 Hprose 序列化和 RPC 标记定义。Hprose 的使用者通常不需要关心该对象，因此这里不对该对象做详细介绍。
 
