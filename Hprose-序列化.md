@@ -650,7 +650,7 @@ public final long readLong(int tag) throws IOException;
 public final int readIntWithoutTag() throws IOException
 ```
 
-从当前数据流中反序列化一个 `int` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInteger。
+从当前数据流中反序列化一个 `int` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagInteger`。
 
 如果反序列化过程中发生错误，则会抛出异常。
 
@@ -660,7 +660,7 @@ public final int readIntWithoutTag() throws IOException
 public final BigInteger readBigIntegerWithoutTag() throws IOException
 ```
 
-从当前数据流中反序列化一个 `BigInteger` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInteger 或 HproseTags.TagLong。
+从当前数据流中反序列化一个 `BigInteger` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagInteger` 或 `HproseTags.TagLong`。
 
 如果反序列化过程中发生错误，则会抛出异常。
 
@@ -670,7 +670,7 @@ public final BigInteger readBigIntegerWithoutTag() throws IOException
 public final long readLongWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个 `long` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInteger 或 HproseTags.TagLong。
+从当前数据流中反序列化一个 `long` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagInteger` 或 `HproseTags.TagLong`。
 
 如果反序列化过程中发生错误，则会抛出异常。
 
@@ -680,7 +680,7 @@ public final long readLongWithoutTag() throws IOException;
 public final double readDoubleWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个 `double` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInteger, HproseTags.TagLong 或 HproseTags.TagDouble。
+从当前数据流中反序列化一个 `double` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagInteger`, `HproseTags.TagLong` 或 `HproseTags.TagDouble`。
 
 ## readInfinityWithoutTag 方法
 
@@ -688,7 +688,7 @@ public final double readDoubleWithoutTag() throws IOException;
 public final double readInfinityWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个无穷大结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInfinity。
+从当前数据流中反序列化一个无穷大结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagInfinity`。
 
 ## readDateWithoutTag 方法
 
@@ -696,7 +696,7 @@ public final double readInfinityWithoutTag() throws IOException;
 public final Calendar readDateWithoutTag()throws IOException;
 ```
 
-从当前数据流中反序列化一个日期（日期时间）型数据并以 `Calendar` 类型返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagDate。
+从当前数据流中反序列化一个日期（日期时间）型数据并以 `Calendar` 类型返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagDate`。
 
 ## readTimeWithoutTag 方法
 
@@ -704,7 +704,7 @@ public final Calendar readDateWithoutTag()throws IOException;
 public final Calendar readTimeWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个时间型数据并以 `Calendar` 类型返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagTime。
+从当前数据流中反序列化一个时间型数据并以 `Calendar` 类型返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagTime`。
 
 ## readBytesWithoutTag 方法
 
@@ -712,7 +712,7 @@ public final Calendar readTimeWithoutTag() throws IOException;
 public final byte[] readBytesWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个 `byte[]` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagBytes。
+从当前数据流中反序列化一个 `byte[]` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagBytes`。
 
 ## readUTF8CharWithoutTag 方法
 
@@ -720,7 +720,7 @@ public final byte[] readBytesWithoutTag() throws IOException;
 public final String readUTF8CharWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个 `UTF8Char` 类型的数据，并以 `String` 结果返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagUTF8Char。
+从当前数据流中反序列化一个 `UTF8Char` 类型的数据，并以 `String` 结果返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagUTF8Char`。
 
 ## readStringWithoutTag 方法
 
@@ -728,7 +728,7 @@ public final String readUTF8CharWithoutTag() throws IOException;
 public final String readStringWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个 `String` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagString。
+从当前数据流中反序列化一个 `String` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagString`。
 
 ## readCharsWithoutTag 方法
 
@@ -736,7 +736,7 @@ public final String readStringWithoutTag() throws IOException;
 public final char[] readCharsWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个 `char[]` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagString。
+从当前数据流中反序列化一个 `char[]` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagString`。
 
 ## readUUIDWithoutTag 方法
 
@@ -744,7 +744,7 @@ public final char[] readCharsWithoutTag() throws IOException;
 public final UUID readUUIDWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个 `UUID` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagGuid。
+从当前数据流中反序列化一个 `UUID` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagGuid`。
 
 ## readListWithoutTag 方法
 
@@ -752,7 +752,7 @@ public final UUID readUUIDWithoutTag() throws IOException;
 public final ArrayList readListWithoutTag() throws IOException;
 ```
 
-从当前数据流中反序列化一个 `ArrayList` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagList。
+从当前数据流中反序列化一个 `ArrayList` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagList`。
 
 ## readMapWithoutTag 方法
 
@@ -760,7 +760,7 @@ public final ArrayList readListWithoutTag() throws IOException;
 public final HashMap readMapWithoutTag() throws IOException
 ```
 
-从当前数据流中反序列化一个 `HashMap` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagMap。
+从当前数据流中反序列化一个 `HashMap` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagMap`。
 
 ## readObjectWithoutTag 方法
 
@@ -768,4 +768,8 @@ public final HashMap readMapWithoutTag() throws IOException
 public final Object readObjectWithoutTag(Class<?> type) throws IOException;
 ```
 
-从当前数据流中反序列化一个 `Object` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagObject。
+从当前数据流中反序列化一个 `Object` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagObject`。
+
+参数 `type` 为反序列化的类，当 `type` 为 `null`，并且反序列化的类查找不到（即没有注册），则以 `HashMap<String, Object>` 返回结果。
+
+如果反序列化过程中发生错误，则会抛出异常。
