@@ -644,6 +644,8 @@ public final long readLong(int tag) throws IOException;
 
 从当前位置开始读取，直到遇到 `tag` 为止。并将读取的字符串转换为整数。该方法主要用于服务协议解析，用户通常用不到该方法。
 
+如果反序列化过程中发生错误，则会抛出异常。
+
 ## readIntWithoutTag 方法
 
 ```Java
@@ -682,6 +684,8 @@ public final double readDoubleWithoutTag() throws IOException;
 
 从当前数据流中反序列化一个 `double` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagInteger`, `HproseTags.TagLong` 或 `HproseTags.TagDouble`。
 
+如果反序列化过程中发生错误，则会抛出异常。
+
 ## readInfinityWithoutTag 方法
 
 ```Java
@@ -689,6 +693,8 @@ public final double readInfinityWithoutTag() throws IOException;
 ```
 
 从当前数据流中反序列化一个无穷大结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagInfinity`。
+
+如果反序列化过程中发生错误，则会抛出异常。
 
 ## readDateWithoutTag 方法
 
@@ -698,6 +704,8 @@ public final Calendar readDateWithoutTag()throws IOException;
 
 从当前数据流中反序列化一个日期（日期时间）型数据并以 `Calendar` 类型返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagDate`。
 
+如果反序列化过程中发生错误，则会抛出异常。
+
 ## readTimeWithoutTag 方法
 
 ```Java
@@ -705,6 +713,8 @@ public final Calendar readTimeWithoutTag() throws IOException;
 ```
 
 从当前数据流中反序列化一个时间型数据并以 `Calendar` 类型返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagTime`。
+
+如果反序列化过程中发生错误，则会抛出异常。
 
 ## readBytesWithoutTag 方法
 
@@ -714,6 +724,8 @@ public final byte[] readBytesWithoutTag() throws IOException;
 
 从当前数据流中反序列化一个 `byte[]` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagBytes`。
 
+如果反序列化过程中发生错误，则会抛出异常。
+
 ## readUTF8CharWithoutTag 方法
 
 ```Java
@@ -721,6 +733,8 @@ public final String readUTF8CharWithoutTag() throws IOException;
 ```
 
 从当前数据流中反序列化一个 `UTF8Char` 类型的数据，并以 `String` 结果返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagUTF8Char`。
+
+如果反序列化过程中发生错误，则会抛出异常。
 
 ## readStringWithoutTag 方法
 
@@ -730,6 +744,8 @@ public final String readStringWithoutTag() throws IOException;
 
 从当前数据流中反序列化一个 `String` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagString`。
 
+如果反序列化过程中发生错误，则会抛出异常。
+
 ## readCharsWithoutTag 方法
 
 ```Java
@@ -737,6 +753,8 @@ public final char[] readCharsWithoutTag() throws IOException;
 ```
 
 从当前数据流中反序列化一个 `char[]` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagString`。
+
+如果反序列化过程中发生错误，则会抛出异常。
 
 ## readUUIDWithoutTag 方法
 
@@ -746,6 +764,8 @@ public final UUID readUUIDWithoutTag() throws IOException;
 
 从当前数据流中反序列化一个 `UUID` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagGuid`。
 
+如果反序列化过程中发生错误，则会抛出异常。
+
 ## readListWithoutTag 方法
 
 ```Java
@@ -754,6 +774,8 @@ public final ArrayList readListWithoutTag() throws IOException;
 
 从当前数据流中反序列化一个 `ArrayList` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagList`。
 
+如果反序列化过程中发生错误，则会抛出异常。
+
 ## readMapWithoutTag 方法
 
 ```Java
@@ -761,6 +783,8 @@ public final HashMap readMapWithoutTag() throws IOException
 ```
 
 从当前数据流中反序列化一个 `HashMap` 结果并返回，该方法假设序列化标记已被读取，并且其值为 `HproseTags.TagMap`。
+
+如果反序列化过程中发生错误，则会抛出异常。
 
 ## readObjectWithoutTag 方法
 
@@ -773,3 +797,70 @@ public final Object readObjectWithoutTag(Class<?> type) throws IOException;
 参数 `type` 为反序列化的类，当 `type` 为 `null`，并且反序列化的类查找不到（即没有注册），则以 `HashMap<String, Object>` 返回结果。
 
 如果反序列化过程中发生错误，则会抛出异常。
+
+## readBoolean 方法
+
+```Java
+public final boolean readBoolean() throws IOException;
+```
+
+从当前数据流中反序列化一个布尔值结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBooleanObject 方法
+
+```Java
+public final Boolean readBooleanObject() throws IOException;
+```
+
+从当前数据流中反序列化一个布尔值结果并返回。
+
+跟 `readBoolean` 的区别在于，当反序列化 `null` 时，`readBoolean` 返回 `false`，而 `readBooleanObject` 返回 `null`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readChar 方法
+
+```Java
+public final char readChar() throws IOException;
+```
+
+从当前数据流中反序列化一个字符结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readCharObject 方法
+
+```Java
+public final Character readCharObject() throws IOException;
+```
+
+从当前数据流中反序列化一个字符结果并返回。
+
+跟 `readChar` 的区别在于，当反序列化 `null` 时，`readChar` 返回 `'\0'`，而 `readCharObject` 返回 `null`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readByte 方法
+
+```Java
+public final byte readByte() throws IOException;
+```
+
+从当前数据流中反序列化一个 `byte` 结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readByteObject 方法
+
+```Java
+public final Byte readByteObject() throws IOException
+```
+
+从当前数据流中反序列化一个 `Byte` 结果并返回。
+
+跟 `readByte` 的区别在于，当反序列化 `null` 时，`readByte` 返回 `0`，而 `readByteObject` 返回 `null`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
