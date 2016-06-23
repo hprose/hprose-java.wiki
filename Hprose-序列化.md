@@ -132,7 +132,7 @@ public HproseWriter(OutputStream stream, HproseMode mode, boolean simple);
 
 `stream` 参数是一个 `OutputStream` 的实例对象，序列化数据将会写入到该对象中。
 
-`mode` 参数表示序列化对象的方式，三种方式在上面介绍 `HproseMode` 时大致上已经介绍过了。
+`mode` 参数表示序列化对象的方式，三种方式在上面介绍 `HproseMode` 时大致上已经介绍过了。默认是 `MemberMode`。
 
 `simple` 参数如果为 `true`，则不使用引用方式序列化，通常在序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。
 
@@ -510,7 +510,7 @@ public HproseReader(byte[] bytes, HproseMode mode, boolean simple)
 
 `stream`、`buffer` 或 `bytes` 是数据源，反序列化的数据将会从该对象中读取。
 
-`mode` 参数表示序列化对象的方式，三种方式在上面介绍 `HproseMode` 时大致上已经介绍过了。
+`mode` 参数表示序列化对象的方式，三种方式在上面介绍 `HproseMode` 时大致上已经介绍过了。默认是 `MemberMode`。
 
 `simple` 如果为 `true`，则不使用引用方式反序列化，通常在反序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），否则会抛出异常。
 
