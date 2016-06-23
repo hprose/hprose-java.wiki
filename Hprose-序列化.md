@@ -1400,3 +1400,79 @@ public final Object readObject(Class<?> type) throws IOException;
 
 如果反序列化过程中发生错误，则会抛出异常。
 
+# HproseFormatter 类
+
+该类是个静态类，只有两个方法，序列化和反序列化。
+
+## serialize 方法
+
+```Java
+public final static OutputStream serialize(byte b, OutputStream stream) throws IOException;
+public final static OutputStream serialize(short s, OutputStream stream) throws IOException;
+public final static OutputStream serialize(int i, OutputStream stream) throws IOException;
+public final static OutputStream serialize(long l, OutputStream stream) throws IOException;
+public final static OutputStream serialize(float f, OutputStream stream) throws IOException;
+public final static OutputStream serialize(double d, OutputStream stream) throws IOException;
+public final static OutputStream serialize(boolean b, OutputStream stream) throws IOException;
+public final static OutputStream serialize(char c, OutputStream stream) throws IOException;
+public final static OutputStream serialize(BigInteger bi, OutputStream stream) throws IOException;
+public final static OutputStream serialize(BigDecimal bd, OutputStream stream) throws IOException;
+public final static OutputStream serialize(Object obj, OutputStream stream) throws IOException;
+public final static OutputStream serialize(Object obj, OutputStream stream, boolean simple) throws IOException;
+public final static OutputStream serialize(Object obj, OutputStream stream, HproseMode mode) throws IOException;
+public final static OutputStream serialize(Object obj, OutputStream stream, HproseMode mode, boolean simple) throws IOException;
+public final static ByteBufferStream serialize(byte b) throws IOException;
+public final static ByteBufferStream serialize(short s) throws IOException;
+public final static ByteBufferStream serialize(int i) throws IOException;
+public final static ByteBufferStream serialize(long l) throws IOException;
+public final static ByteBufferStream serialize(float f) throws IOException;
+public final static ByteBufferStream serialize(double d) throws IOException;
+public final static ByteBufferStream serialize(boolean b) throws IOException;
+public final static ByteBufferStream serialize(char c) throws IOException;
+public final static ByteBufferStream serialize(Object obj) throws IOException;
+public final static ByteBufferStream serialize(Object obj, HproseMode mode) throws IOException;
+public final static ByteBufferStream serialize(Object obj, boolean simple) throws IOException;
+public final static ByteBufferStream serialize(Object obj, HproseMode mode, boolean simple) throws IOException;
+```
+
+序列化数据到输出流，如果没有指定输出流参数，则返回一个新创建的包含序列化数据的 `ByteBufferStream` 对象。返回的对象已经切换到了读取状态，无需自己切换。之所以有这么多重载方法，是为了更高效的序列化。
+
+## unserialize 方法
+
+```Java
+public final static Object unserialize(ByteBufferStream stream) throws IOException;
+public final static Object unserialize(ByteBufferStream stream, HproseMode mode) throws IOException;
+public final static Object unserialize(ByteBufferStream stream, boolean simple) throws IOException;
+public final static Object unserialize(ByteBufferStream stream, HproseMode mode, boolean simple) throws IOException;
+public final static <T> T unserialize(ByteBufferStream stream, Class<T> type) throws IOException;
+public final static <T> T unserialize(ByteBufferStream stream, HproseMode mode, Class<T> type) throws IOException;
+public final static <T> T unserialize(ByteBufferStream stream, boolean simple, Class<T> type) throws IOException;
+public final static <T> T unserialize(ByteBufferStream stream, HproseMode mode, boolean simple, Class<T> type) throws IOException;
+public final static Object unserialize(ByteBuffer data) throws IOException;
+public final static Object unserialize(ByteBuffer data, HproseMode mode) throws IOException;
+public final static Object unserialize(ByteBuffer data, boolean simple) throws IOException;
+public final static Object unserialize(ByteBuffer data, HproseMode mode, boolean simple) throws IOException;
+public final static <T> T unserialize(ByteBuffer data, Class<T> type) throws IOException;
+public final static <T> T unserialize(ByteBuffer data, HproseMode mode, Class<T> type) throws IOException;
+public final static <T> T unserialize(ByteBuffer data, boolean simple, Class<T> type) throws IOException;
+public final static <T> T unserialize(ByteBuffer data, HproseMode mode, boolean simple, Class<T> type) throws IOException;
+public final static Object unserialize(byte[] data) throws IOException;
+public final static Object unserialize(byte[] data, HproseMode mode) throws IOException;
+public final static Object unserialize(byte[] data, boolean simple) throws IOException;
+public final static Object unserialize(byte[] data, HproseMode mode, boolean simple) throws IOException;
+public final static <T> T unserialize(byte[] data, Class<T> type) throws IOException;
+public final static <T> T unserialize(byte[] data, HproseMode mode, Class<T> type) throws IOException;
+public final static <T> T unserialize(byte[] data, boolean simple, Class<T> type) throws IOException;
+public final static <T> T unserialize(byte[] data, HproseMode mode, boolean simple, Class<T> type) throws IOException;
+public final static Object unserialize(InputStream stream) throws IOException;
+public final static Object unserialize(InputStream stream, HproseMode mode) throws IOException;
+public final static Object unserialize(InputStream stream, boolean simple) throws IOException;
+public final static Object unserialize(InputStream stream, HproseMode mode, boolean simple) throws IOException;
+public final static <T> T unserialize(InputStream stream, Class<T> type) throws IOException;
+public final static <T> T unserialize(InputStream stream, HproseMode mode, Class<T> type) throws IOException;
+public final static <T> T unserialize(InputStream stream, boolean simple, Class<T> type) throws IOException;
+public final static <T> T unserialize(InputStream stream, HproseMode mode, boolean simple, Class<T> type) throws IOException;
+```
+
+从数据源中读取数据并返回反序列化结果。如果当前数据源中包含有多个序列化数据，则只返回第一个结果。
+
