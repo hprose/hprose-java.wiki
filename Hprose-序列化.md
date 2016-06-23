@@ -632,3 +632,61 @@ public final void reset();
 ```
 
 将反序列化的引用计数器重置。
+
+## readInt 方法
+
+```Java
+public final byte readByte(int tag) throws IOException;
+public final short readShort(int tag) throws IOException;
+public final int readInt(int tag) throws IOException;
+public final long readLong(int tag) throws IOException;
+```
+
+从当前位置开始读取，直到遇到 `tag` 为止。并将读取的字符串转换为整数。该方法主要用于服务协议解析，用户通常用不到该方法。
+
+## readIntWithoutTag 方法
+
+```Java
+public final int readIntWithoutTag() throws IOException
+```
+
+从当前数据流中反序列化一个 `int` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInteger。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBigIntegerWithoutTag 方法
+
+```Java
+public final BigInteger readBigIntegerWithoutTag() throws IOException
+```
+
+从当前数据流中反序列化一个 `BigInteger` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInteger 或 HproseTags.TagLong。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readLongWithoutTag 方法
+
+```Java
+public final long readLongWithoutTag() throws IOException;
+```
+
+从当前数据流中反序列化一个 `long` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInteger 或 HproseTags.TagLong。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDoubleWithoutTag 方法
+
+```Java
+public final double readDoubleWithoutTag() throws IOException;
+```
+
+从当前数据流中反序列化一个 `double` 结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInteger, HproseTags.TagLong 或 HproseTags.TagDouble。
+
+## readInfinityWithoutTag 方法
+
+```Java
+public final double readInfinityWithoutTag() throws IOException;
+```
+
+从当前数据流中反序列化一个无穷大结果并返回，该方法假设序列化标记已被读取，并且其值为 HproseTags.TagInfinity。
+
