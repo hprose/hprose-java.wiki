@@ -855,12 +855,122 @@ public final byte readByte() throws IOException;
 ## readByteObject 方法
 
 ```Java
-public final Byte readByteObject() throws IOException
+public final Byte readByteObject() throws IOException;
 ```
 
 从当前数据流中反序列化一个 `Byte` 结果并返回。
 
 跟 `readByte` 的区别在于，当反序列化 `null` 时，`readByte` 返回 `0`，而 `readByteObject` 返回 `null`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readShort 方法
+
+```Java
+public final short readShort() throws IOException;
+```
+
+从当前数据流中反序列化一个 `short` 结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readShortObject 方法
+
+```Java
+public final Short readShortObject() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Short` 结果并返回。
+
+跟 `readShort` 的区别在于，当反序列化 `null` 时，`readShort` 返回 `0`，而 `readShortObject` 返回 `null`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readInt 方法
+
+```Java
+public final int readInt() throws IOException;
+```
+
+从当前数据流中反序列化一个 `int` 结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readIntObject 方法
+
+```Java
+public final Integer readIntObject() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Integer` 结果并返回。
+
+跟 `readInt` 的区别在于，当反序列化 `null` 时，`readInt` 返回 `0`，而 `readIntObject` 返回 `null`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readLong 方法
+
+```Java
+public final long readLong() throws IOException;
+```
+
+从当前数据流中反序列化一个 `long` 结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readLongObject 方法
+
+```Java
+public final Long readLongObject() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Long` 结果并返回。
+
+跟 `readLong` 的区别在于，当反序列化 `null` 时，`readLong` 返回 `0`，而 `readLongObject` 返回 `null`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readFloat 方法
+
+```Java
+public final float readFloat() throws IOException;
+```
+
+从当前数据流中反序列化一个 `float` 结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readFloatObject 方法
+
+```Java
+public final Float readFloatObject() throws IOException;
+```
+
+从当前数据流中反序列化一个 `Float` 结果并返回。
+
+跟 `readFloat` 的区别在于，当反序列化 `null` 时，`readFloat` 返回 `0.0f`，而 `readFloatObject` 返回 `null`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDouble 方法
+
+```Java
+public final double readDouble() throws IOException;
+```
+
+从当前数据流中反序列化一个 `double` 结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDoubleObject 方法
+
+```Java
+public final Double readDoubleObject() throws IOException
+```
+
+从当前数据流中反序列化一个 `Double` 结果并返回。
+
+跟 `readDouble` 的区别在于，当反序列化 `null` 时，`readDouble` 返回 `0.0`，而 `readDoubleObject` 返回 `null`。
 
 如果反序列化过程中发生错误，则会抛出异常。
 
