@@ -209,7 +209,7 @@ public interface IUserAccessor {
 现在我们假设远程服务器上也定义了一组这样的方法，但是方法名分别是：`user_add`, `user_delete`, `user_update` 和 `user_fetch`，那么我们可以这样来获取一个远程服务代理对象：
 
 ```Java
-IUserAccessor userAccessor = client.useService(IUserAccessor.class, 'user');
+IUserAccessor userAccessor = client.useService(IUserAccessor.class, "user");
 ```
 
 这样当我们后面要调用方法：
