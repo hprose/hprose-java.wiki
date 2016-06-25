@@ -49,6 +49,14 @@ public static HproseClient create(String[] uris, HproseMode mode) throws IOExcep
 
 # 客户端属性
 
+## id 属性
+
+```Java
+public Integer getId();
+```
+
+只读属性。该属性表示当前客户端在进行推送订阅时的唯一编号。在没有进行推送订阅或者使用自己指定 `id` 方式进行推送订阅时，该属性的值为 null。你也可以用 `invoke` 方法调用远程的 `'#'` 方法来手动从服务器端获取该 `id` 的值。
+
 ## timeout 属性
 
 ```Java
@@ -129,3 +137,86 @@ public final void setSimple(boolean simple);
 你也可以针对某个调用进行单独设置。
 
 因为不同调用的数据可能差别很大，因此，建议不要修改默认设置，而是针对某个调用进行单独设置。
+
+## filter 属性
+
+```Java
+public final HproseFilter getFilter();
+public final void setFilter(HproseFilter filter);
+```
+
+该属性默认值为 null。
+
+该属性的作用是可以设置一个 `Filter` 对象。关于 `Filter` 对象，我们将作为单独的章节进行介绍，这里暂且略过。
+
+因为通过该属性只能设置一个 `Filter` 当你需要设置多个 `Filter` 时，应使用 `addFilter` 方法代替该属性。
+
+## onError 字段
+
+当客户端调用发生错误时，如果没有为调用设置异常处理回调，则该字段将被回调。回调方法有两个参数，第一个参数是方法名（字符串类型），第二个参数是调用中发生的异常。
+
+# 客户端方法
+
+## addFilter 方法
+
+```java
+public final void addFilter(HproseFilter filter);
+```
+
+该方法同设置 `filter` 属性类似。该方法用于添加一个 `filter` 对象到 Filter 链的末尾，并可以连续添加多个 `filter`。
+
+## removeFilter 方法
+
+```java
+public final boolean removeFilter(HproseFilter filter);
+```
+
+该方法同设置 `filter` 属性类似。该方法用于从 Filter 链中删除指定的 `filter` 对象。
+
+## useService 方法
+
+```Java
+public final void useService(String uri);
+public final void useService(String[] uris);
+public final <T> T useService(Class<T> type);
+public final <T> T useService(Class<T> type, String ns);
+public final <T> T useService(String uri, Class<T> type);
+public final <T> T useService(String uri, Class<T> type, String ns);
+public final <T> T useService(String[] uris, Class<T> type);
+public final <T> T useService(String[] uris, Class<T> type, String ns);
+```
+
+该方法有两个用处：
+
+1. 设置服务器地址
+2. 获取远程服务代理对象
+
+当参数中包含有服务地址 `uri` 或 `uris` 时，会设置服务器地址。
+
+当参数中包含有远程服务代理接口类型时，会返回远程服务代理对象。另外，当获取远程服务代理对象时，还可以同时设置该对象的名称空间（`ns` 参数），当设置了该参数时，每次发起远程调用，都会自动在调用时，添加 `ns` + "_" 这样的前缀。例如：
+
+假设有这样一个典型的增删改查的接口：
+
+```Java
+public interface IUserAccessor {
+    long add(String name, int age, boolean male, Date birthday);
+    boolean delete(long userid);
+    void update(long userid, String name, int age, boolean male, Date birthday);
+    User fetch(long userid);
+}
+```
+
+现在我们假设远程服务器上也定义了一组这样的方法，但是方法名分别是：`user_add`, `user_delete`, `user_update` 和 `user_fetch`，那么我们可以这样来获取一个远程服务代理对象：
+
+```Java
+IUserAccessor userAccessor = client.useService(IUserAccessor.class, 'user');
+```
+
+这样当我们后面要调用方法：
+
+```Java
+userAccessor.add("张三", 18, true, new SimpleDateFormat("yyyy-MM-dd").parse("1998-05-23"));
+```
+
+会自动转为调用服务器端的 `user_add` 方法。
+
