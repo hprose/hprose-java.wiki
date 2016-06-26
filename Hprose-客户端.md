@@ -275,3 +275,27 @@ Hprose 不同于 RMI，远程服务代理接口可以只在客户端定义（当
 ```
 
 该方法是客户端的最核心方法，它的功能就是进行远程调用。
+
+`name` 参数是远程方法名。
+
+`args` 参数是远程调用的参数。
+
+`returnType` 参数是返回结果类型，比如要返回字符串结果可以写：`String.class`。
+
+`callback` 参数表示异步调用的回调方法。将调用成功时回调。
+
+`errorEvent` 参数表示异步调用的异常处理回调方法，将在调用失败时回调，如果不指定该参数，将默认执行 `client` 上的 `onError` 回调。
+
+`settings` 参数表示调用选项，其中包含以下一些属性：
+
+* `mode`
+* `async`
+* `byref`
+* `simple`
+* `failswitch`
+* `timeout`
+* `idempotent`
+* `retry`
+* `oneway`
+* `returnType`
+
