@@ -224,4 +224,54 @@ Hprose 不同于 RMI，远程服务代理接口可以只在客户端定义（当
 
 这大大增加了客户端和服务器端的独立性，让客户端和服务器接口的单独修改成为了可能，这是其它 RPC 技术所不具备的。
 
+## invoke 方法
 
+```Java
+    void invoke(String name, HproseCallback1<?> callback);
+    void invoke(String name, HproseCallback1<?> callback, HproseErrorEvent errorEvent);
+
+    void invoke(String name, HproseCallback1<?> callback, InvokeSettings settings);
+    void invoke(String name, HproseCallback1<?> callback, HproseErrorEvent errorEvent, InvokeSettings settings);
+
+    void invoke(String name, Object[] args, HproseCallback1<?> callback);
+    void invoke(String name, Object[] args, HproseCallback1<?> callback, HproseErrorEvent errorEvent);
+
+    void invoke(String name, Object[] args, HproseCallback1<?> callback, InvokeSettings settings);
+    void invoke(String name, Object[] args, HproseCallback1<?> callback, HproseErrorEvent errorEvent, InvokeSettings settings);
+
+    <T> void invoke(String name, HproseCallback1<T> callback, Class<T> returnType);
+    <T> void invoke(String name, HproseCallback1<T> callback, HproseErrorEvent errorEvent, Class<T> returnType);
+
+    <T> void invoke(String name, HproseCallback1<T> callback, Class<T> returnType, InvokeSettings settings);
+    <T> void invoke(String name, HproseCallback1<T> callback, HproseErrorEvent errorEvent, Class<T> returnType, InvokeSettings settings);
+
+    <T> void invoke(String name, Object[] args, HproseCallback1<T> callback, Class<T> returnType);
+    <T> void invoke(String name, Object[] args, HproseCallback1<T> callback, HproseErrorEvent errorEvent, Class<T> returnType);
+
+    <T> void invoke(String name, Object[] args, HproseCallback1<T> callback, Class<T> returnType, InvokeSettings settings);
+    <T> void invoke(String name, Object[] args, HproseCallback1<T> callback, HproseErrorEvent errorEvent, Class<T> returnType, InvokeSettings settings);
+
+    void invoke(String name, Object[] args, HproseCallback<?> callback);
+    void invoke(String name, Object[] args, HproseCallback<?> callback, HproseErrorEvent errorEvent);
+    void invoke(String name, Object[] args, HproseCallback<?> callback, InvokeSettings settings);
+    void invoke(String name, Object[] args, HproseCallback<?> callback, HproseErrorEvent errorEvent, InvokeSettings settings);
+
+    <T> void invoke(String name, Object[] args, HproseCallback<T> callback, Class<T> returnType);
+    <T> void invoke(String name, Object[] args, HproseCallback<T> callback, HproseErrorEvent errorEvent, Class<T> returnType);
+    <T> void invoke(String name, Object[] args, HproseCallback<T> callback, Class<T> returnType, InvokeSettings settings);
+    <T> void invoke(String name, Object[] args, HproseCallback<T> callback, HproseErrorEvent errorEvent, Class<T> returnType, InvokeSettings settings);
+
+    Object invoke(String name) throws Throwable;
+    Object invoke(String name, InvokeSettings settings) throws Throwable;
+
+    Object invoke(String name, Object[] args) throws Throwable;
+    Object invoke(String name, Object[] args, InvokeSettings settings) throws Throwable;
+
+    <T> T invoke(String name, Class<T> returnType) throws Throwable;
+    <T> T invoke(String name, Class<T> returnType, InvokeSettings settings) throws Throwable;
+
+    <T> T invoke(String name, Object[] args, Class<T> returnType) throws Throwable;
+    <T> T invoke(String name, Object[] args, Class<T> returnType, InvokeSettings settings) throws Throwable;
+```
+
+该方法是客户端的最核心方法，它的功能就是进行远程调用。
