@@ -592,4 +592,33 @@ public class Exam6 {
     }
 }
 ```
+### simple 属性
 
+```Java
+public boolean isSimple();
+public void setSimple(boolean simple);
+```
+
+该设置表示本次调用中所传输的参数是否为简单数据。前面在属性介绍中已经进行了说明，这里就不在重复。这里只举一个接口调用方式的例子：
+
+```Java
+package hprose.example.client;
+
+import hprose.client.HproseClient;
+import hprose.common.SimpleMode;
+
+interface IExam7 {
+    @SimpleMode(true)
+    String hello(String name);
+}
+
+public class Exam7 {
+    public static void main(String[] args) throws Throwable {
+        HproseClient client = HproseClient.create("http://www.hprose.com/example/");
+        IExam7 exam = client.useService(IExam7.class);
+        System.out.println(exam.hello("World"));
+    }
+}
+```
+
+在这里 `@SimpleMode` 注解不管加不加，运行结果都是一样的，加上速度可能会稍快一点。
