@@ -432,3 +432,66 @@ public class Exam2 {
 ```
 
 我们会发现，用接口方式调用远程方法，要简单方便的多。而且我们可以为同一个远程方法定义多个不同的本地方法，然后用 `@MethodName` 注解来指定实际的远程方法名，`mode` 属性也不需要用 `InvokeSettings` 来设置，只需要用 `@ResultMode` 注解来设置就可以了。返回值类型也可以直接声明，我们会发现，`Normal` 以外的三种模式，返回值除了可以是 `ByteBuffer` 类型，还可以指定为 `byte[]` 或 `ByteBufferStream` 类型，在实际应用中，你可以根据自己的需要来定义你需要的返回值类型。
+
+### async 属性
+
+```Java
+public boolean isAsync();
+public void setAsync(boolean async);
+```
+
+当设置该属性为 `true` 时，`invoke` 的返回结果为 `Promise` 对象。
+
+例如：
+
+```
+package hprose.example.client;
+
+import hprose.client.HproseClient;
+import hprose.common.InvokeSettings;
+import hprose.util.concurrent.Promise;
+
+public class Exam3 {
+    public static void main(String[] args) throws Throwable {
+        HproseClient client = HproseClient.create("http://www.hprose.com/example/");
+        InvokeSettings settings = new InvokeSettings();
+        settings.setAsync(true);
+        Promise<String> result = (Promise<String>)client.invoke("hello", new Object[] { "World" }, settings);
+        result.then((String value) -> System.out.println(value));
+        Thread.sleep(1000);
+    }
+}
+```
+
+运行结果为：
+
+>
+```
+Hello World
+```
+>
+
+因为是异步调用，所以后面加了 `Thread.sleep(1000)`，否则结果还未输出，程序就结束了。
+
+直接通过 `invoke` 设置 `async` 属性进行异步调用不太方便，如果使用接口方式的话，会方便很多。例如：
+
+```Java
+package hprose.example.client;
+
+import hprose.client.HproseClient;
+import hprose.util.concurrent.Promise;
+
+interface IExam4 {
+    Promise<String> hello(String name);
+}
+public class Exam4 {
+    public static void main(String[] args) throws Throwable {
+        HproseClient client = HproseClient.create("http://www.hprose.com/example/");
+        IExam4 exam = client.useService(IExam4.class);
+        exam.hello("World").then((String value) -> System.out.println(value));
+        Thread.sleep(1000);
+    }
+}
+```
+
+接口方式下，直接将返回值定义成 Promise<T> 就可以进行异步调用了，而且可以泛型表明实际的返回值类型，非常方便。
