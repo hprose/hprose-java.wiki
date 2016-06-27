@@ -637,11 +637,21 @@ public void setFailswitch(boolean failswitch);
 
 ### timeout 属性
 
+```Java
+public int getTimeout();
+public void setTimeout(int timeout);
+```
+
 该设置表示本次调用的超时时间，如果调用超过该时间后仍然没有返回，则会以超时错误返回。
 
 当使用接口调用时，可以在接口定义中用 `@Timeout` 来标记方法。
 
 ### idempotent 属性
+
+```Java
+public boolean isIdempotent();
+public void setIdempotent(boolean idempotent);
+```
 
 该设置表示本次调用是否为幂等性调用，幂等性调用在因网络原因调用失败时，会自动重试。
 
@@ -649,13 +659,38 @@ public void setFailswitch(boolean failswitch);
 
 ### retry 属性
 
+```Java
+public int getRetry();
+public void setRetry(int retry);
+```
+
 该设置表示幂等性调用在因网络原因调用失败后的重试次数。只有 `idempotent` 设置为 `true` 时，该设置才有作用。
 
 当使用接口调用时，可以在接口定义中用 `@Retry` 来标记方法。
 
 ### oneway 属性
 
+```Java
+public boolean isOneway();
+public void setOneway(boolean oneway);
+```
+
 该设置表示当前调用是否不等待返回值。当该设置为 `true` 时，请求发送之后，并不等待服务器返回结果而立即往下执行。
 
 当使用接口调用时，可以在接口定义中用 `@Oneway` 来标记方法，`oneway` 调用的返回值类型应设置为 `void`。
+
+### returnType 属性
+
+```Java
+public Type getReturnType();
+public void setReturnType(Type type);
+```
+
+该设置表示返回值的类型，这里使用 `Type` 类型而不是 `Class` 类型，因此可以接受泛型类型设置。
+
+当设置为异步调用时，该类型的值为 `Promise` 类型中的泛型参数的值，而不需要加上 `Promise` 类型。
+
+通过接口方式调用远程方法，直接在接口的方法定义中定义返回值类型就可以了，要比直接使用 `invoke` 方法加该设置要方便的多。
+
+通过上面的介绍，我们可以看出，通过接口方式调用可以实现直接使用 `invoke` 调用的全部功能，而且更加方便易用，因此，推荐使用接口方式来调用远程方法。`invoke` 方式通常仅用于调试阶段。
 
