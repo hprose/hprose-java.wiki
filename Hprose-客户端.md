@@ -299,3 +299,96 @@ Hprose 不同于 RMI，远程服务代理接口可以只在客户端定义（当
 * `oneway`
 * `returnType`
 
+### mode 属性
+
+```Java
+public HproseResultMode getMode();
+public void setMode(HproseResultMode mode);
+```
+
+该设置表示结果返回的类型，它有4个取值，分别是：
+
+* `HproseResultMode.Normal`
+* `HproseResultMode.Serialized`
+* `HproseResultMode.Raw`
+* `HproseResultMode.RawWithEndTag`
+
+`HproseResultMode.Normal` 是默认值，表示返回正常的已被反序列化的结果。
+
+`HproseResultMode.Serialized` 表示返回的结果保持序列化的格式。
+
+`HproseResultMode.Raw` 表示返回原始数据。
+
+`HproseResultMode.RawWithEndTag` 表示返回带有结束标记的原始数据。
+
+这样说明也许有些晦涩，让我们来看一个例子就清楚了：
+
+```java
+package hprose.example.client;
+
+import hprose.client.HproseClient;
+import hprose.common.HproseResultMode;
+import hprose.common.InvokeSettings;
+import hprose.util.StrUtil;
+import java.nio.ByteBuffer;
+
+public class Exam1 {
+    public static void main(String[] args) throws Throwable {
+        HproseClient client = HproseClient.create("http://www.hprose.com/example/");
+        InvokeSettings settings = new InvokeSettings();
+        settings.setMode(HproseResultMode.Normal);
+        System.out.println(
+            client.invoke(
+                "Hello",
+                new Object[] { "World" },
+                String.class,
+                settings
+            )
+        );
+        settings.setMode(HproseResultMode.Serialized);
+        System.out.println(
+            StrUtil.toString(
+                client.invoke(
+                    "Hello",
+                    new Object[] { "World" },
+                    ByteBuffer.class,
+                    settings
+                )
+            )
+        );
+        settings.setMode(HproseResultMode.Raw);
+        System.out.println(
+            StrUtil.toString(
+                client.invoke(
+                    "Hello",
+                    new Object[] { "World" },
+                    ByteBuffer.class,
+                    settings
+                )
+            )
+        );
+        settings.setMode(HproseResultMode.RawWithEndTag);
+        System.out.println(
+            StrUtil.toString(
+                client.invoke(
+                    "Hello",
+                    new Object[] { "World" },
+                    ByteBuffer.class,
+                    settings
+                )
+            )
+        );
+    }
+}
+```
+
+该程序执行结果如下：
+
+>
+```
+Hello World
+s11"Hello World"
+Rs11"Hello World"
+Rs11"Hello World"z
+```
+>
