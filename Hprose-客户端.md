@@ -298,6 +298,7 @@ Hprose 不同于 RMI，远程服务代理接口可以只在客户端定义（当
 * `retry`
 * `oneway`
 * `returnType`
+* `userData`
 
 ### mode 属性
 
@@ -694,3 +695,11 @@ public void setReturnType(Type type);
 
 通过上面的介绍，我们可以看出，通过接口方式调用可以实现直接使用 `invoke` 调用的全部功能，而且更加方便易用，因此，推荐使用接口方式来调用远程方法。`invoke` 方式通常仅用于调试阶段。
 
+### userData 属性
+
+```Java
+public Map<String, Object> getUserData();
+public void setUserData(Map<String, Object> userdata);
+```
+
+该属性是一个 `Map<String, Object>` 类型的对象，它用于存放一些用户自定义的数据。这些数据可以通过 `context` 对象在整个调用过程中进行传递。当你需要实现一些特殊功能的 `Filter` 或 `Handler` 时，可能会用到它。
