@@ -494,4 +494,58 @@ public class Exam4 {
 }
 ```
 
-接口方式下，直接将返回值定义成 Promise<T> 就可以进行异步调用了，而且可以泛型表明实际的返回值类型，非常方便。
+接口方式下，直接将返回值定义成 `Promise<T>` 就可以进行异步调用了，而且可以泛型表明实际的返回值类型，非常方便。
+
+### byref 属性
+
+```Java
+public boolean isByref();
+public void setByref(boolean byRef);
+```
+
+该设置表示调用是否为引用参数传递方式。例如：
+
+```Java
+package hprose.example.client;
+
+import hprose.client.HproseClient;
+import hprose.common.InvokeSettings;
+import java.util.HashMap;
+import java.util.Map;
+
+public class Exam5 {
+    public static void main(String[] args) throws Throwable {
+        HproseClient client = HproseClient.create("http://www.hprose.com/example/");
+        InvokeSettings settings = new InvokeSettings();
+        settings.setByref(true);
+        Map<String, String> map = new HashMap<>();
+        map.put("January", "Jan");
+        map.put("February", "Feb");
+        map.put("March", "Mar");
+        map.put("April", "Apr");
+        map.put("May", "May");
+        map.put("June", "Jun");
+        map.put("July", "Jul");
+        map.put("August", "Aug");
+        map.put("September", "Sep");
+        map.put("October", "Oct");
+        map.put("November", "Nov");
+        map.put("December", "Dec");
+        Object[] arguments = new Object[] {map};
+        client.invoke("swapKeyAndValue", arguments, settings);
+        System.out.println(map);
+        System.out.println(arguments[0]);
+    }
+}
+```
+
+注意，因为 Java 本身并不支持引用参数传递，因此，这个调用并不会实际修改 `map` 变量的值，而是修改的 `arguments` 的参数值。
+
+运行结果如下：
+
+>
+```
+{June=Jun, October=Oct, December=Dec, May=May, September=Sep, March=Mar, July=Jul, January=Jan, February=Feb, April=Apr, August=Aug, November=Nov}
+{Jul=July, Oct=October, Jun=June, Feb=February, Apr=April, Aug=August, Dec=December, May=May, Nov=November, Jan=January, Sep=September, Mar=March}
+```
+>
