@@ -703,3 +703,42 @@ public void setUserData(Map<String, Object> userdata);
 ```
 
 该属性是一个 `Map<String, Object>` 类型的对象，它用于存放一些用户自定义的数据。这些数据可以通过 `context` 对象在整个调用过程中进行传递。当你需要实现一些特殊功能的 `Filter` 或 `Handler` 时，可能会用到它。
+
+### 异步链式调用
+
+Hprose 2.0 for Java 新增了返回 `Promise` 对象的异步调用方式，因此它可以进行链式调用，例如：
+
+```Java
+package hprose.example.client;
+
+import hprose.client.HproseClient;
+import hprose.util.concurrent.Promise;
+
+interface IExam8 {
+    Promise<Integer> sum(int a, int b);
+}
+
+public class Exam8 {
+    public static void main(String[] args) throws Throwable {
+        HproseClient client = HproseClient.create("http://www.hprose.com/example/");
+        IExam8 exam = client.useService(IExam8.class);
+        exam.sum(1, 2)
+            .then((Integer result) -> {
+                return exam.sum(result, 3);
+            })
+            .then((Integer result) -> {
+                return exam.sum(result, 4);
+            })
+            .then((Integer result) -> System.out.println(result));
+        Thread.sleep(1000);
+    }
+}
+```
+
+输出结果为：
+
+>
+```
+10
+```
+>
