@@ -562,7 +562,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 interface IExam6 {
-    @ByRef(true)
+    @ByRef
     void swapKeyAndValue(Map<String, String> map, HproseCallback<Map<String, String>> callback);
 }
 
@@ -592,6 +592,7 @@ public class Exam6 {
     }
 }
 ```
+
 ### simple 属性
 
 ```Java
@@ -608,7 +609,7 @@ import hprose.client.HproseClient;
 import hprose.common.SimpleMode;
 
 interface IExam7 {
-    @SimpleMode(true)
+    @SimpleMode
     String hello(String name);
 }
 
@@ -622,3 +623,14 @@ public class Exam7 {
 ```
 
 在这里 `@SimpleMode` 注解不管加不加，运行结果都是一样的，加上速度可能会稍快一点。
+
+### failswitch 属性
+
+```Java
+public boolean isFailswitch();
+public void setFailswitch(boolean failswitch);
+```
+
+该设置表示当前调用在因网络原因失败时是否自动切换服务地址。
+
+当使用接口调用时，可以在接口定义中用 `@Failswitch` 来标记方法。
