@@ -444,7 +444,7 @@ public void setAsync(boolean async);
 
 例如：
 
-```
+```Java
 package hprose.example.client;
 
 import hprose.client.HproseClient;
