@@ -232,10 +232,12 @@ Hprose 支持 JavaScript、ActionScript 和 SilverLight 客户端的跨域调用
 
 当开启 `crossDomain` 配置项后，是运行所有位置发出的跨域请求的，如果你需要限制跨域请求的来源，你可以通过配置该选项来实现。多个来源可以用 `,` 分隔。例如：
 
+```xml
 <init-param>
     <param-name>origin</param-name>
     <param-value>http://hprose.org,http://hprose.com</param-value>
 </init-param>
+```
 
 就是只允许：
 
