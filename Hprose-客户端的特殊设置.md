@@ -11,7 +11,7 @@ public static boolean isDisableGlobalCookie();
 
 当把该属性设置为 `true` 时，每个 `HproseHttpClient` 将各自使用自己独立的 `Cookie` 管理器，即不同的 `HproseHttpClient` 之间不再共享 `Cookie`。
 
-## `setHeader` 方法
+## setHeader 方法
 
 ```java
 public void setHeader(String name, String value);
@@ -19,7 +19,7 @@ public void setHeader(String name, String value);
 
 这个方法专门用于设置 HTTP 的头信息。
 
-## `getHeader` 方法
+## getHeader 方法
 
 ```java
 public String getHeader(String name);
@@ -27,7 +27,7 @@ public String getHeader(String name);
 
 获取已设置 HTTP 的头信息。
 
-## `keepAlive` 属性
+## keepAlive 属性
 
 ```java
 public boolean isKeepAlive();
@@ -36,7 +36,7 @@ public void setKeepAlive(boolean keepAlive);
 
 用于设置 HTTP 连接的 `keepAlive` 状态。默认值为 `true`。通常在进行连续多次调用时，`keepAlive` 状态可以让调用更快，因为无需重新建立连接。但是当服务器不支持 `keepAlive` 时，应将该属性的值改为 `false`，否则在调用中会发生错误。
 
-## `keepAliveTimeout` 属性
+## keepAliveTimeout 属性
 
 ```java
 public int getKeepAliveTimeout();
