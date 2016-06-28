@@ -246,11 +246,11 @@ Hprose 支持 JavaScript、ActionScript 和 SilverLight 客户端的跨域调用
 
 这两个来源下的请求。
 
-注意，来源地址和请求页面地址并不一定相同，比如请求页面地址可能是：
+注意，来源地址和请求页面地址并不相同，比如假设请求页面地址是：
 
     http://hprose.com/test
 
-但是它的来源地址是：
+它的来源地址是：
 
     http://hprose.com
 
@@ -281,6 +281,69 @@ Hprose 支持 JavaScript、ActionScript 和 SilverLight 客户端的跨域调用
 但是有时候，您可能不希望用户直接通过浏览器就可以查看发布列表，这时只要将这个配置项设置为 `false` 就可以了。
 
 ## event 配置项
+
+```xml
+<init-param>
+    <param-name>event</param-name>
+    <param-value>实现 HproseHttpServiceEvent 接口的事件类</param-value>
+</init-param>
+```
+
+Hprose 服务器可以配置多个事件，对于 HTTP 服务器来说，这些事件定义在 `HproseHttpServiceEvent` 接口中，这些事件方法包括：
+
+```Java
+void onBeforeInvoke(String name, Object[] args, boolean byRef, HproseContext context) throws Throwable;
+void onAfterInvoke(String name, Object[] args, boolean byRef, Object result, HproseContext context) throws Throwable;
+Throwable onSendError(Throwable e, HproseContext context) throws Throwable;
+void onServerError(Throwable e, HproseContext context);
+void onSendHeader(HttpContext httpContext);
+```
+
+其中前 4 个继承自 `HproseServiceEvent` 接口，最后一个 `onSendHeader` 事件方法定义在 `HproseHttpServiceEvent` 接口中。
+
+### onBeforeInvoke 事件
+
+当服务器端发布的方法被调用前，`onBeforeInvoke` 事件被触发。
+
+`name` 为客户端所调用的方法名。
+
+`args` 为方法的参数。
+
+`byRef` 表示是否是引用参数传递的调用。
+
+`context` 为服务上下文，你可以将其转型为：`ServiceContext` 或 `HttpContext` 类型。通过该对象，你可以得到调用方法的更多信息，或者 HTTP 的各种上下文对象，例如：request，response, session 等。你还可以通过 `HproseContext` 上的方法来设置或获取一些你自己定义的一些数据。这些数据可以在各个事件，各个过滤器，各个中间件之间按执行顺序传递。
+
+您可以在该事件中做用户身份验证，例如基于 session 的用户名密码验证，IP 验证等。也可以作日志记录。如果在该事件中想终止调用，抛出异常即可。
+
+### onAfterInvoke 事件
+
+当服务器端发布的方法被成功调用后，`onAfterInvoke` 事件被触发，其中`name`, `args`, `byRef`, `context` 与 `onBeforeInvoke` 事件一致，参数 `result` 表示调用结果。
+
+当调用发生错误时，`onAfterInvoke` 事件将不会被触发。如果在该事件中抛出异常，则调用结果不会被返回，客户端将收到此事件抛出的异常。
+
+### onSendError 事件
+
+当服务器端调用抛出异常，或者在 `onBeforeInvoke`、`onAfterInvoke` 事件中抛出异常时，该事件被触发。
+
+您可以在该事件中作日志记录。
+
+如果你希望返回客户端的异常与传入的异常参数不同，你可以通过返回或抛出一个新的异常来代替传入的异常，否则返回 `null` 即可。
+
+### onServerError 事件
+
+当服务器端与客户端无法通讯时并抛出异常时，会触发该事件。
+
+您可以在该事件中作日志记录。
+
+该事件中不应抛出任何异常。
+
+### onSendHeader 事件
+
+当服务器返回响应头部时，onSendHeader 事件会被触发。
+
+在该事件中，您可以发送您自己的头信息，例如设置 Cookie，自定义头等等。
+
+该事件中不应抛出任何异常。
 
 ## filter 配置项
 
