@@ -187,3 +187,38 @@ HproseClassManager.register(hprose.example.io.Order.class, "Order");
     <param-value>propertyMode</param-value>
 </init-param>
 ```
+
+## debug 配置项
+
+```xml
+<init-param>
+    <param-name>debug</param-name>
+    <param-value>true</param-value>
+</init-param>
+```
+
+默认情况下，在调用过程中，服务器端发生错误时，只返回有限的错误信息。当打开调试开关后，服务器会将错误堆栈信息全部发送给客户端，这样，在客户端可以得到详细的错误信息。
+
+## crossDomain 配置项
+
+```xml
+<init-param>
+    <param-name>crossDomain</param-name>
+    <param-value>true</param-value>
+</init-param>
+```
+
+Hprose 支持 JavaScript、ActionScript 和 SilverLight 客户端的跨域调用，对于 JavaScript 客户端来说，服务器提供了两种跨域方案，一种是 W3C 标准跨域方案，只要进行上面的设置就可以开启了。
+
+另一种跨域方案同时适用于以上三种客户端，那就是通过设置跨域策略文件的方式。您只需要将 `crossdomain.xml` 文件放在网站发布的根目录上即可。
+
+最后，Hprose 还提供了专门适用于 SilverLight 的跨域方案，那就是通过设置客户端访问策略文件的方式。做法跟 `crossdomain.xml` 类似，只需要将 `clientaccesspolicy.xml` 文件放在网站发布的根目录上即可。
+
+关于 `crossdomain.xml` 和 `clientaccesspolicy.xml` 的更多内容请参阅：
+
+* http://www.adobe.com/devnet/articles/crossdomain_policy_file_spec.html
+* http://www.adobe.com/devnet/flashplayer/articles/fplayer9_security.html
+* http://msdn.microsoft.com/en-us/library/cc197955%28v=VS.95%29.aspx
+* http://msdn.microsoft.com/en-us/library/cc838250%28v=VS.95%29.aspx
+
+
