@@ -23,7 +23,7 @@ WebSocket 服务器支持在 ws、wss 协议上通讯。
 ```xml
 <init-param>
     <param-name>class</param-name>
-    <param-value>类1|类1的祖先类|名称空间1,类2|类2的祖先类|名称空间2,...,类n|类n的祖先类|名称空间3</param-value>
+    <param-value>类1|类1的祖先类|名称空间1,类2|类2的祖先类|名称空间2,...</param-value>
 </init-param>
 ```
 
