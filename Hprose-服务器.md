@@ -208,7 +208,7 @@ HproseClassManager.register(hprose.example.io.Order.class, "Order");
 </init-param>
 ```
 
-Hprose 支持 JavaScript、ActionScript 和 SilverLight 客户端的跨域调用，对于 JavaScript 客户端来说，服务器提供了两种跨域方案，一种是 W3C 标准跨域方案，只要进行上面的设置就可以开启了。
+Hprose 支持 JavaScript、ActionScript 和 SilverLight 客户端的跨域调用，对于 JavaScript 客户端来说，服务器提供了两种跨域方案，一种是 W3C 标准跨域方案（CORS 跨域资源共享），只要进行上面的设置就可以开启了。
 
 另一种跨域方案同时适用于以上三种客户端，那就是通过设置跨域策略文件的方式。您只需要将 `crossdomain.xml` 文件放在网站发布的根目录上即可。
 
@@ -221,4 +221,69 @@ Hprose 支持 JavaScript、ActionScript 和 SilverLight 客户端的跨域调用
 * http://msdn.microsoft.com/en-us/library/cc197955%28v=VS.95%29.aspx
 * http://msdn.microsoft.com/en-us/library/cc838250%28v=VS.95%29.aspx
 
+## origin 配置项
 
+```xml
+<init-param>
+    <param-name>origin</param-name>
+    <param-value>地址1,地址2,地址3...</param-value>
+</init-param>
+```
+
+当开启 `crossDomain` 配置项后，是运行所有位置发出的跨域请求的，如果你需要限制跨域请求的来源，你可以通过配置该选项来实现。多个来源可以用 `,` 分隔。例如：
+
+<init-param>
+    <param-name>origin</param-name>
+    <param-value>http://hprose.org,http://hprose.com</param-value>
+</init-param>
+
+就是只允许：
+
+* http://hprose.org
+* http://hprose.com
+
+这两个来源下的请求。
+
+注意，来源地址和请求页面地址并不一定相同，比如请求页面地址可能是：
+
+    http://hprose.com/test
+
+但是它的来源地址是：
+
+    http://hprose.com
+
+## p3p 配置项
+
+```xml
+<init-param>
+    <param-name>p3p</param-name>
+    <param-value>true</param-value>
+</init-param>
+```
+
+这个配置项决定是否发送 P3P 的 HTTP 头，这个头的作用是让 IE 允许跨域接收的 Cookie。当您的服务需要在浏览器中被跨域调用，并且希望传递 Cookie 时（例如通过 Cookie 来传递 Session ID），您可以考虑将这个开关打开。否则，无需开启此开关。此开关默认是关闭状态。
+
+## get 配置项
+
+```xml
+<init-param>
+    <param-name>get</param-name>
+    <param-value>false</param-value>
+</init-param>
+```
+
+当该配置项设置为 `false` 时，关闭在 HTTP GET 请求时的发布列表显示功能。
+
+发布列表的作用相当于 Web Service 的 WSDL，与 WSDL 不同的是，Hprose 的发布列表仅包含方法名，而不包含方法参数列表，返回结果类型，调用接口描述，数据类型描述等信息。这是因为 Hprose 是支持弱类型动态语言调用的，因此参数个数，参数类型，结果类型在发布期是不确定的，在调用期才会确定。所以，Hprose 与 Web Service 相比无论是服务的发布还是客户端的调用上都更加灵活。
+
+但是有时候，您可能不希望用户直接通过浏览器就可以查看发布列表，这时只要将这个配置项设置为 `false` 就可以了。
+
+## event 配置项
+
+## filter 配置项
+
+## beforeFilter 配置项
+
+## afterFilter 配置项
+
+## invoke 配置项
