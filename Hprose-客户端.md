@@ -743,7 +743,7 @@ public class Exam8 {
 ```
 >
 
-### 更简单的顺序调用
+### 更简单的异步顺序调用
 
 Hprose 2.0 的远程调用的参数本身也可以是 `Promise` 或 `Future` 对象。
 
