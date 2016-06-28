@@ -16,6 +16,7 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 * `Callback`
 * `Action`
 * `Func`
+* `AsyncFunc`
 * `Thenable`
 * `Rejector`
 * `Resolver`
@@ -35,7 +36,7 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 
 * `State`
 
-其中，`Callback` 是一个空接口，它是 `Action` 和 `Func` 的父接口，`Action` 表示一个有参数无返回值的回调函数，`Func` 表示一个有参数有返回值的回调函数。
+其中，`Callback` 是一个空接口，它是 `Action`，`Func` 和 `AsyncFunc` 的父接口，`Action` 表示一个有参数无返回值的回调函数，`Func` 表示一个有参数有返回值的回调函数，`AsyncFunc` 跟 `Func` 类似，但是返回值是 `Promise` 对象。
 
 `Thenable` 接口包含有一个 `then` 方法，`Promise` 类是 `Thenable` 接口的一个实现。
 
@@ -533,7 +534,7 @@ public class Exam7 {
 
 ### then 方法
 
-`then` 方法是 `Promise` 的核心和精髓所在。它有两个参数：`onfulfill`, `onreject`。这两个参数皆为 `Callback` 类型（`Action` 或 `Func` 都是 `Callback` 的子接口）。当它们为 `null` 时，它们将会被忽略。当 `promise` 对象状态为待定（pending）时，这两个回调方法都不会执行，直到 `promise` 对象的状态变为成功（fulfilled）或失败（rejected）。当 `promise` 对象状态为成功（fulfilled）时，`onfulfill` 会被回调，参数值为成功值。当 `promise` 对象状态为失败（rejected）时，`onreject` 会被回调，参数值为失败原因。
+`then` 方法是 `Promise` 的核心和精髓所在。它有两个参数：`onfulfill`, `onreject`。这两个参数皆为 `Callback` 类型（`Action`，`Func` 和 `AsyncFunc` 都是 `Callback` 的子接口）。当它们为 `null` 时，它们将会被忽略。当 `promise` 对象状态为待定（pending）时，这两个回调方法都不会执行，直到 `promise` 对象的状态变为成功（fulfilled）或失败（rejected）。当 `promise` 对象状态为成功（fulfilled）时，`onfulfill` 会被回调，参数值为成功值。当 `promise` 对象状态为失败（rejected）时，`onreject` 会被回调，参数值为失败原因。
 
 `then` 方法的返回值是一个新的 `promise` 对象，它的值由 `onfulfill` 或 `onreject` 的返回值或抛出的异常来决定。如果 `onfulfill` 或 `onreject` 在执行过程中没有抛出异常，那么新的 `promise` 对象的状态为成功（fulfilled），其值为 `onfulfill` 或 `onreject` 的返回值。如果这两个回调中抛出了异常，那么新的 `promise` 对象的状态将被设置为失败（rejected），抛出的异常作为新的 `promise` 对象的失败原因。
 
@@ -545,21 +546,27 @@ public class Exam7 {
 
 ### done 方法
 
-跟 `then` 方法类似，但 `done` 方法没有返回值，不支持链式调用，因此在 `done` 方法的回调函数中，通常不会返回值。如果在 `done` 方法的回调中发生异常，会直接抛出，并且无法被捕获。
+跟 `then` 方法类似，但 `done` 方法没有返回值，不支持链式调用，因此在 `done` 方法的回调函数中，不会有返回值。
+
+如果在 `done` 方法的回调中发生异常，会直接抛出，并且无法被捕获。因此，除了单元测试，其他情况下，不推荐使用该方法。
 
 ### catchError 方法
 
 ```Java
-promise.catchError(final Action<Throwable> onreject);
-promise.catchError<T>(final Func<T, Throwable> onreject);
+public final Promise<?> catchError(Action<Throwable> onreject);
+public final <R> Promise<R> catchError(Func<R, Throwable> onreject);
+public final <R> Promise<R> catchError(AsyncFunc<R, Throwable> onreject);
 ```
 
 该方法是 `then(null, onreject)` 的简化写法。
 
-
 ```Java
-promise.catchError(final Action<Throwable> onreject, final Func<Boolean, Throwable> test);
-promise.catchError<T>(final Func<T, Throwable> onreject, final Func<Boolean, Throwable> test);
+public final Promise<?> catchError(Action<Throwable> onreject, Func<Boolean, Throwable> test);
+public final <R> Promise<R> catchError(Func<R, Throwable> onreject, Func<Boolean, Throwable> test);
+public final <R> Promise<R> catchError(AsyncFunc<R, Throwable> onreject, Func<Boolean, Throwable> test);
+public final Promise<?> catchError(Action<Throwable> onreject, AsyncFunc<Boolean, Throwable> test);
+public final <R> Promise<R> catchError(Func<R, Throwable> onreject, AsyncFunc<Boolean, Throwable> test);
+public final <R> Promise<R> catchError(AsyncFunc<R, Throwable> onreject, AsyncFunc<Boolean, Throwable> test) {
 ```
 
 两个参数的 `catchError` 是一个参数的 `catchError` 的增强版，第一个参数 `onreject` 跟一个参数版本的 `onreject` 参数相同，第二个参数是一个测试函数。例如：
