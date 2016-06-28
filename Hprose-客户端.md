@@ -742,3 +742,37 @@ public class Exam8 {
 10
 ```
 >
+
+### 更简单的顺序调用
+
+Hprose 2.0 的远程调用的参数本身也可以是 `Promise` 或 `Future` 对象。
+
+因此，上面的链式调用还可以直接简化为：
+
+```java
+package hprose.example.client;
+
+import hprose.client.HproseClient;
+import hprose.util.concurrent.Promise;
+
+interface IExam9 {
+    Promise<Integer> sum(int a, int b);
+    Promise<Integer> sum(Promise<Integer> a, int b);
+    Promise<Integer> sum(int a, Promise<Integer> b);
+    Promise<Integer> sum(Promise<Integer> a, Promise<Integer> b);
+}
+
+public class Exam9 {
+    public static void main(String[] args) throws Throwable {
+        HproseClient client = HproseClient.create("http://www.hprose.com/example/");
+        IExam9 exam = client.useService(IExam9.class);
+        exam.sum(exam.sum(exam.sum(1, 2), 3), 4)
+            .then((Integer result) -> System.out.println(result));
+        Thread.sleep(1000);
+    }
+}
+```
+
+这比上面的链式调用更加直观。
+
+注意，在异步调用中，尽量不要使用 `Future` 类型的参数，因为 `Future` 类型的参数在获取值时是同步的，因此可能会造成阻塞。而 `Promise` 类型的参数不会有这个问题。
