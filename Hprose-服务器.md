@@ -1,0 +1,91 @@
+# 概述
+
+Hprose 2.0 for Java 支持多种底层网络协议绑定的服务器，比如：HTTP 服务器，TCP 服务器和 WebSocket 服务器。
+
+HTTP 服务器支持在 HTTP、HTTPS 协议上通讯。
+
+TCP 服务器支持在 TCP 协议上通讯，并且支持全双工和半双工两种模式。
+
+WebSocket 服务器支持在 ws、wss 协议上通讯。
+
+我们下面先从最常用的 HTTP 服务器说起。
+
+# 直接使用 HproseServlet 发布服务
+
+通过 `HproseServlet` 发布服务很简单，直接通过配置方式就可以，如果要发布的类是现成的，您不需要编写一行代码就可以完成发布。
+
+发布的方法可以是静态方法，也可以是实例方法。但必须是 `public` 方法。您还可以同时发布多个类中的方法。
+
+下面我们来看一下 `HproseServlet` 都有哪些可配置项。
+
+## class 配置项
+
+```xml
+<init-param>
+    <param-name>class</param-name>
+    <param-value>类1|类1的祖先类|名称空间,类2|类2的祖先类|名称空间,...,类n|类n的祖先类|名称空间</param-value>
+</init-param>
+```
+
+上面选项中 `param-value` 部分比较复杂，我们来详细介绍一下。
+
+通过 `class` 配置项可以发布的对象，对象会根据配置的类自动创建，可以同时发布多个对象，每个对象的配置通过逗号 `,` 分隔。
+
+发布的多个对象可以是同一个类，也可以是不同类的对象，即上面所写的 `类1` 和 `类2` 可以是相同的类，也可以是不同的类。
+
+每个对象的配置分三个部分，这三个部分通过 `|` 来分隔。
+
+第一部分表示创建对象的类，第二部分表示从创建的类到该祖先类上的方法全部发布，所指定的祖先类之上的父类中的方法不会被发布。
+
+例如：
+
+```Java
+public class BaseService1 {
+   public String foo() { return "foo" }
+}
+
+public class Service1 extends BaseService1 {
+   public String bar() { return "bar" }
+}
+
+public class Service2 extends Service1 {
+    public String foobar() { return "foobar" }
+}
+```
+
+当配置为：
+
+```xml
+<init-param>
+    <param-name>class</param-name>
+    <param-value>Service2</param-value>
+</init-param>
+```
+
+时，只发布 `foobar` 方法。
+
+当配置为：
+
+```xml
+<init-param>
+    <param-name>class</param-name>
+    <param-value>Service2|Service1</param-value>
+</init-param>
+```
+
+时，只发布 `foobar` 和 `bar` 方法。
+
+当配置为：
+
+```xml
+<init-param>
+    <param-name>class</param-name>
+    <param-value>Service2|BaseService1</param-value>
+</init-param>
+```
+
+时，将发布 `foobar`，`bar` 和 `foo` 方法。
+
+之所有这样做，是因为所有的类都是从祖先类 `Object` 继承下来的，如果将继承来的 `public` 方法都发布的话，势必会将从 `Object` 继承来的方法也一起发布，这很可能不是用户所期望的结果。另一个原因，用户定义的类的层次可能比较深，而其定义的基类上的方法可能并不想被一起发布。因此，默认情况下，只发布直接在该类中声明的 `public` 方法，而不会发布继承来的方法。
+
+从上面的几个例子中，我们还会发现，后两部分的配置是可选的。
