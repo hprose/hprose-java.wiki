@@ -23,7 +23,7 @@ WebSocket 服务器支持在 ws、wss 协议上通讯。
 ```xml
 <init-param>
     <param-name>class</param-name>
-    <param-value>类1|类1的祖先类|名称空间,类2|类2的祖先类|名称空间,...,类n|类n的祖先类|名称空间</param-value>
+    <param-value>类1|类1的祖先类|名称空间1,类2|类2的祖先类|名称空间2,...,类n|类n的祖先类|名称空间3</param-value>
 </init-param>
 ```
 
@@ -89,3 +89,23 @@ public class Service2 extends Service1 {
 之所有这样做，是因为所有的类都是从祖先类 `Object` 继承下来的，如果将继承来的 `public` 方法都发布的话，势必会将从 `Object` 继承来的方法也一起发布，这很可能不是用户所期望的结果。另一个原因，用户定义的类的层次可能比较深，而其定义的基类上的方法可能并不想被一起发布。因此，默认情况下，只发布直接在该类中声明的 `public` 方法，而不会发布继承来的方法。
 
 从上面的几个例子中，我们还会发现，后两部分的配置是可选的。
+
+名称空间的用处是可以将同一个服务的不同对象上的同名方法区分开，例如：
+
+```xml
+<init-param>
+    <param-name>class</param-name>
+    <param-value>Service2|BaseService1|service2,Service1||service1</param-value>
+</init-param>
+```
+
+将会发布两个对象上的方法，第一个是 `Service2` 类的实例对象，它上面的 `foobar`，`bar` 和 `foo` 方法都会发布。第二个是 `Service1` 类的实例对象，它上面的 `bar` 方法会被发布。因为加了名称空间，所以实际发布的方法名是：
+
+* `service2_foobar`
+* `service2_bar`
+* `service2_foo`
+* `service1_bar`
+
+这样就把两个 `bar` 方法区分开了，在客户端调用时，同样可以指定名称空间（在客户端部分有介绍），或者直接使用全名调用。
+
+从上面的配置中，我们还可以看到，配置的第二部分可以忽略，但是在有第三部分时， `|` 不能忽略。
