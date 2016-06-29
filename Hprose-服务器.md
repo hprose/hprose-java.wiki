@@ -590,3 +590,52 @@ public void addInstanceMethods(Object obj, HproseResultMode mode, boolean simple
 
 `addInstanceMethods` 用来发布指定对象上的指定类层次上声明的所有 `public` 实例方法。如果您在使用 `addInstanceMethods` 方法时，不指定类层次（`type` 参数），则发布这个对象所在类上声明的所有 `public` 实例方法。这个方法也支持指定名称空间（`aliasPrefix` 参数）。
 
+#### addStaticMethods 方法
+
+```Java
+public void addStaticMethods(Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+public void addStaticMethods(Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
+public void addStaticMethods(Class<?> type, String aliasPrefix, boolean simple);
+public void addStaticMethods(Class<?> type, String aliasPrefix, HproseResultMode mode);
+public void addStaticMethods(Class<?> type, String aliasPrefix);
+
+public void addStaticMethods(Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
+public void addStaticMethods(Class<?> type, HproseResultMode mode, boolean simple);
+public void addStaticMethods(Class<?> type, boolean simple);
+public void addStaticMethods(Class<?> type, HproseResultMode mode);
+public void addStaticMethods(Class<?> type);
+```
+
+`addStaticMethods` 用来发布指定类（`type` 参数）上声明的所有 `public` 静态方法。这个方法也支持指定名称空间（`aliasPrefix` 参数）。
+
+#### addMissingMethod 方法
+
+```Java
+public void addMissingMethod(String methodName, Object obj) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Object obj, HproseResultMode mode) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Object obj, boolean simple) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Object obj, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Object obj, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+
+public void addMissingMethod(String methodName, Class<?> type) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Class<?> type, boolean simple) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+```
+
+这是一个很有意思的方法，它用来发布一个特定的方法，当客户端调用的方法在服务器发布的方法中没有查找到时，将调用这个特定的方法。
+
+使用 `addMissingMethod` 发布的方法可以是实例方法，也可以是静态方法，但是只能发布一个。如果多次调用 `addMissingMethod` 方法，将只有最后一次发布的有效。
+
+用 `addMissingMethod` 发布的方法应为以下形式：
+
+```Java
+public Object missingMethod(String name, Object[] args);
+```
+
+第一个参数表示客户端调用时指定的方法名，方法名在传入该方法时全部是小写的。
+
+第二个参数表示客户端调用时传入的参数列表。例如客户端如果传入两个参数，则 `args` 的数组长度为 2，客户端的第一个参数为 `args` 的第一个元素，第二个参数为 `args` 的第二个元素。如果客户端调用的方法没有参数，则 `args` 为长度为 0 的数组。
+
+现在，您对 `HproseMethods` 的以上方法应该有一定程度的认识了，下面我们再结合 `HproseServlet` 的 `setGlobalMethods` 方法来看一下如何实际应用它们。
