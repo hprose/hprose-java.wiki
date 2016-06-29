@@ -403,3 +403,83 @@ void onSendHeader(HttpContext httpContext);
 # 自己编写 Servlet 发布 Hprose 服务
 
 如果您觉得直接使用 `HproseServlet` 发布服务还不能满足您的要求，您当然也可以自己编写一个 Servlet 来发布 Hprose 服务。这并不是什么难事，因为 Hprose 已经为您提供了很好的基础，您只需要对 `HproseServlet` 做一下扩展，或者直接使用 `HproseHttpService` 来构建自己的Servlet 即可。
+
+## 扩展 HproseServlet
+
+我们先来介绍最简单的方式，那就是以 `HproseServlet` 为基类，通过创建子类的方式来扩展 `HproseServlet`。使用这种方式，您可以更灵活的控制方法的发布。
+
+在前面直接使用 `HproseServlet` 发布服务时，您会发现我们只能以类为单位来发布方法，而不能单独发布类或对象上的某一个或几个方法，另外，如果我们想对某一个方法指定别名，而不是对整个对象或类上所有方法增加名称空间（别名前缀）的话，也是做不到的。
+
+上面这些需求您都可以通过扩展 `HproseServlet` 来实现。
+
+创建 `HproseServlet` 的子类非常容易，`HproseServlet` 提供了多个可以覆盖的方法，其中最重要是：`setGlobalMethods`。
+
+```Java
+protected void setGlobalMethods(HproseMethods methods);
+```
+
+该方法的参数类型是 `HproseMethods` 类型的,下面我们先来对 `HproseMethods` 类型做一下介绍。
+
+### HproseMethods 类
+
+`HproseMethods` 类型用于表示发布方法的集合。它有以下几个方法：
+
+* `addMethod`
+* `addMethods`
+* `addInstanceMethods`
+* `addStaticMethods`
+* `addMissingMethod`
+
+下面我们对这几个方法分别做一下介绍。
+
+#### addMethod 方法
+
+```Java
+public void addMethod(String aliasName, HproseMethod method);
+public void addMethod(Method method, Object obj, String aliasName);
+public void addMethod(Method method, Object obj, String aliasName, HproseResultMode mode);
+public void addMethod(Method method, Object obj, String aliasName, boolean simple);
+public void addMethod(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple);
+public void addMethod(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, boolean simple) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, boolean simple) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public void addMethod(String methodName, Object obj, String aliasName);
+public void addMethod(String methodName, Object obj, String aliasName, HproseResultMode mode);
+public void addMethod(String methodName, Object obj, String aliasName, boolean simple);
+public void addMethod(String methodName, Object obj, String aliasName, HproseResultMode mode, boolean simple);
+public void addMethod(String methodName, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+public void addMethod(String methodName, Class<?> type, String aliasName);
+public void addMethod(String methodName, Class<?> type, String aliasName, HproseResultMode mode);
+public void addMethod(String methodName, Class<?> type, String aliasName, boolean simple);
+public void addMethod(String methodName, Class<?> type, String aliasName, HproseResultMode mode, boolean simple);
+public void addMethod(String methodName, Class<?> type, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+public void addMethod(String methodName, Object obj);
+public void addMethod(String methodName, Object obj, HproseResultMode mode);
+public void addMethod(String methodName, Object obj, boolean simple);
+public void addMethod(String methodName, Object obj, HproseResultMode mode, boolean simple);
+public void addMethod(String methodName, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+public void addMethod(String methodName, Class<?> type);
+public void addMethod(String methodName, Class<?> type, HproseResultMode mode);
+public void addMethod(String methodName, Class<?> type, boolean simple);
+public void addMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple);
+public void addMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
+
+```
