@@ -388,3 +388,14 @@ void onSendHeader(HttpContext httpContext);
 ```
 
 通过该配置可以添加一个或多个调用中间件处理器，关于中间件的更多内容，请参见：[[Hprose 中间件]]一章。
+
+## topic 配置项
+
+```xml
+<init-param>
+    <param-name>topic</param-name>
+    <param-value>topic1|timeout1|heartbeat1,topic2|timeout2|heartbeat2,...</param-value>
+</init-param>
+```
+
+通过该配置项，可以用于发布推送主题。多个主题之间用 `,` 分隔，每个主题的参数之间用 `|` 分隔。`timeout` 和 `heartbeat` 参数都可以省略。
