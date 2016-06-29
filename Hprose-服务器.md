@@ -441,6 +441,12 @@ public void addMethod(Method method, Object obj, String aliasName, HproseResultM
 public void addMethod(Method method, Object obj, String aliasName, boolean simple);
 public void addMethod(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple);
 public void addMethod(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+public void addMethod(HproseMethod method);
+public void addMethod(Method method, Object obj);
+public void addMethod(Method method, Object obj, HproseResultMode mode);
+public void addMethod(Method method, Object obj, boolean simple);
+public void addMethod(Method method, Object obj, HproseResultMode mode, boolean simple);
+public void addMethod(Method method, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
@@ -481,5 +487,24 @@ public void addMethod(String methodName, Class<?> type, HproseResultMode mode);
 public void addMethod(String methodName, Class<?> type, boolean simple);
 public void addMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple);
 public void addMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
-
 ```
+
+`addMethod` 用来控制单个方法的发布，它有许多的重载形式。通过它可以发布任意对象上的任意 `public` 的实例方法，或任意类上的任意 `public` 的静态方法。
+
+参数 `aliasName` 可以为每个方法都指定别名。当您发布的方法具有相同个数参数的重载时，你需要为这些重载方法指定不同的别名。在 Hprose 2.0 中，除了用这种方式以外，还可以在定义方法时，在方法上加上 `@MethodName(别名)` 注解来标注该方法发布时的别名。
+
+参数 `mode` 用来指明方法调用结果的类型。如果返回结果就是普通对象，那么不需要加这个参数，也就是默认值 `HproseResultMode.Normal`。如果返回结果是 Hprose 序列化之后的数据（`byte[]` 类型），那么设置该参数为 `HproseResultMode.Serialized` 可以避免该结果被二次序列化。如果返回结果是一个完整的响应，当这个响应结果不带 Hprose 结束符时，需要将该参数设置为 `HproseResultMode.Raw`，如果这个响应结果带Hprose 结束符，则设置这个参数为 `HproseResultMode.RawWithEndTag`。这个参数主要用于存储转发的 Hprose 代理服务器。通常我们不需要用到这个参数。在 Hprose 2.0 中，除了用这种方式以外，还可以在定义方法时，在方法上加上 `@ResultMode(HproseResultMode 枚举值)` 注解来标注该方法的调用结果类型。
+
+参数 `simple` 表示结果在传输给客户端时，是否使用简单序列化方式。对于简单类型的返回结果，将该参数设置为 `true` 可以加快一点速度。在 Hprose 2.0 中，除了用这种方式以外，还可以在定义方法时，在方法上加上 `@Simple` 注解来标注该方法以简单类型返回结果。
+
+参数 `oneway` 表示在收到调用时，是否立即返回空响应之后再执行调用。通常对于没有返回值的服务方法，而且又不需要保证跟后续调用有同步关系的情况下，可以将该参数设置为 `true`，这将加快客户端的响应速度。在 Hprose 2.0 中，除了用这种方式以外，还可以在定义方法时，在方法上加上 `@Oneway` 注解来标注该方法以简单类型返回结果。
+
+参数 `HproseMethod method` 用来指定 Hprose 包装的服务方法，用户通常不需要使用该重载版本。
+
+参数 `Method method` 用来指定通过反射获取到的服务方法，用户通常也不需要使用该重载版本。
+
+参数 `methodName` 表示服务方法名，`obj` 表示方法所在的对象，`type` 表示方法所在的类。当发布实例方法时指定 `obj` 参数，当发布静态方法时，指定 `type` 参数。
+
+参数 `paramTypes` 表示服务方法的参数类型列表，当指定该参数时，只有服务方法的参数类型跟 `paramTypes` 参数指定的类型一致时才会发布，通过该参数可以将同名重载方法区分发布。
+
+
