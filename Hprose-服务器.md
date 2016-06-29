@@ -558,7 +558,7 @@ public void addMethods(String[] methodNames, Class<?> type, HproseResultMode mod
 public void addMethods(String[] methodNames, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
 ```
 
-`addMethods` 用来同时发布一组服务方法。如果您所发布的方法来自同一个对象，或是同一个类，使用 `addMethods` 方法通常比直接使用 `addMethod` 方法更为方便。因为您不但可以为每个方法都指定别名，还可以为这一组方法指定同一个名称空间（别名前缀）。但实际上我们很少情况会直接使用它。因为有更加简单的 `addInstanceMethods` 和 `addStaticMethods` 方法。
+`addMethods` 用来同时发布一组服务方法。如果您所发布的方法来自同一个对象（`obj` 参数），或是同一个类（`type` 参数），使用 `addMethods` 方法通常比直接使用 `addMethod` 方法更为方便。因为您不但可以为每个方法都指定别名（`aliasNames` 参数），还可以为这一组方法（`methodNames` 参数）指定同一个名称空间（`aliasPrefix` 参数）。但实际上我们很少情况会直接使用它。因为有更加简单的 `addInstanceMethods` 和 `addStaticMethods` 方法。
 
 #### addInstanceMethods 方法
 
@@ -587,3 +587,6 @@ public void addInstanceMethods(Object obj, boolean simple);
 public void addInstanceMethods(Object obj, HproseResultMode mode, boolean simple);
 public void addInstanceMethods(Object obj, HproseResultMode mode, boolean simple, boolean oneway);
 ```
+
+`addInstanceMethods` 用来发布指定对象上的指定类层次上声明的所有 `public` 实例方法。如果您在使用 `addInstanceMethods` 方法时，不指定类层次（`type` 参数），则发布这个对象所在类上声明的所有 `public` 实例方法。这个方法也支持指定名称空间（`aliasPrefix` 参数）。
+
