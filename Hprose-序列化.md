@@ -56,7 +56,7 @@ public class User {
 HproseClassManager.register(User.class, "User");
 ```
 
-在很多语言中，类名是有名称空间（NameSpace）的，例如上面的代码中，就是这样一个类：`hprose.example.io.User`，但也有写没有名称空间的概念，或者名称空间和类之间的分隔符不是用 `.`，而是用 `:` 或者 `\` 等符号。比如假设我们在 PHP 中定义了一个 `My\Model\User` 类，但是并没有执行这个注册，我们又希望能够跟它交互，我们可以这样注册：
+在很多语言中，类名是有名称空间（NameSpace）的，例如上面的代码中，就是这样一个类：`hprose.example.io.User`，但也有些语言没有名称空间的概念，或者名称空间和类之间的分隔符不是用 `.`，而是用 `:` 或者 `\` 等符号。比如假设我们在 PHP 中定义了一个 `My\Model\User` 类，但是并没有执行这个注册，我们又希望能够跟它交互，我们可以这样注册：
 
 ```java
 HproseClassManager.register(User.class, "My_Model_User");
