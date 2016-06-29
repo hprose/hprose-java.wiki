@@ -507,4 +507,45 @@ public void addMethod(String methodName, Class<?> type, HproseResultMode mode, b
 
 参数 `paramTypes` 表示服务方法的参数类型列表，当指定该参数时，只有服务方法的参数类型跟 `paramTypes` 参数指定的类型一致时才会发布，通过该参数可以将同名重载方法区分发布。
 
+#### addMethods 方法
+
+```java
+public void addMethods(String[] methodNames, Object obj, String[] aliasNames);
+public void addMethods(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode);
+public void addMethods(String[] methodNames, Object obj, String[] aliasNames, boolean simple);
+public void addMethods(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode, boolean simple);
+public void addMethods(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode, boolean simple, boolean oneway);
+
+public void addMethods(String[] methodNames, Object obj, String aliasPrefix);
+public void addMethods(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode);
+public void addMethods(String[] methodNames, Object obj, String aliasPrefix, boolean simple);
+public void addMethods(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode, boolean simple);
+public void addMethods(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+
+public void addMethods(String[] methodNames, Object obj);
+public void addMethods(String[] methodNames, Object obj, HproseResultMode mode);
+public void addMethods(String[] methodNames, Object obj, boolean simple);
+public void addMethods(String[] methodNames, Object obj, HproseResultMode mode, boolean simple);
+public void addMethods(String[] methodNames, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+
+public void addMethods(String[] methodNames, Class<?> type, String[] aliasNames);
+public void addMethods(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode);
+public void addMethods(String[] methodNames, Class<?> type, String[] aliasNames, boolean simple);
+public void addMethods(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode, boolean simple);
+public void addMethods(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode, boolean simple, boolean oneway);
+
+public void addMethods(String[] methodNames, Class<?> type, String aliasPrefix);
+public void addMethods(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode);
+public void addMethods(String[] methodNames, Class<?> type, String aliasPrefix, boolean simple);
+public void addMethods(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
+public void addMethods(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+
+public void addMethods(String[] methodNames, Class<?> type);
+public void addMethods(String[] methodNames, Class<?> type, HproseResultMode mode);
+public void addMethods(String[] methodNames, Class<?> type, boolean simple);
+public void addMethods(String[] methodNames, Class<?> type, HproseResultMode mode, boolean simple);
+public void addMethods(String[] methodNames, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
+```
+
+`addMethods` 用来同时发布一组服务方法。如果您所发布的方法来自同一个对象，或是同一个类，使用 `addMethods` 方法通常比直接使用 `addMethod` 方法更为方便。因为您不但可以为每个方法都指定别名，还可以为这一组方法指定同一个名称空间（别名前缀）。但实际上我们很少情况会直接使用它。因为有更加简单的 `addInstanceMethods` 和 `addStaticMethods` 方法。
 
