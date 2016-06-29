@@ -436,52 +436,63 @@ protected void setGlobalMethods(HproseMethods methods);
 
 ```Java
 public void addMethod(String aliasName, HproseMethod method);
+
+public void addMethod(HproseMethod method);
+
 public void addMethod(Method method, Object obj, String aliasName);
 public void addMethod(Method method, Object obj, String aliasName, HproseResultMode mode);
 public void addMethod(Method method, Object obj, String aliasName, boolean simple);
 public void addMethod(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple);
 public void addMethod(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
-public void addMethod(HproseMethod method);
+
 public void addMethod(Method method, Object obj);
 public void addMethod(Method method, Object obj, HproseResultMode mode);
 public void addMethod(Method method, Object obj, boolean simple);
 public void addMethod(Method method, Object obj, HproseResultMode mode, boolean simple);
 public void addMethod(Method method, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, boolean simple) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
 public void addMethod(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes) throws NoSuchMethodException;
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode) throws NoSuchMethodException;
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, boolean simple) throws NoSuchMethodException;
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
 public void addMethod(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+
 public void addMethod(String methodName, Object obj, String aliasName);
 public void addMethod(String methodName, Object obj, String aliasName, HproseResultMode mode);
 public void addMethod(String methodName, Object obj, String aliasName, boolean simple);
 public void addMethod(String methodName, Object obj, String aliasName, HproseResultMode mode, boolean simple);
 public void addMethod(String methodName, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+
 public void addMethod(String methodName, Class<?> type, String aliasName);
 public void addMethod(String methodName, Class<?> type, String aliasName, HproseResultMode mode);
 public void addMethod(String methodName, Class<?> type, String aliasName, boolean simple);
 public void addMethod(String methodName, Class<?> type, String aliasName, HproseResultMode mode, boolean simple);
 public void addMethod(String methodName, Class<?> type, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+
 public void addMethod(String methodName, Object obj);
 public void addMethod(String methodName, Object obj, HproseResultMode mode);
 public void addMethod(String methodName, Object obj, boolean simple);
 public void addMethod(String methodName, Object obj, HproseResultMode mode, boolean simple);
 public void addMethod(String methodName, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+
 public void addMethod(String methodName, Class<?> type);
 public void addMethod(String methodName, Class<?> type, HproseResultMode mode);
 public void addMethod(String methodName, Class<?> type, boolean simple);
