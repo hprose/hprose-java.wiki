@@ -560,3 +560,30 @@ public void addMethods(String[] methodNames, Class<?> type, HproseResultMode mod
 
 `addMethods` 用来同时发布一组服务方法。如果您所发布的方法来自同一个对象，或是同一个类，使用 `addMethods` 方法通常比直接使用 `addMethod` 方法更为方便。因为您不但可以为每个方法都指定别名，还可以为这一组方法指定同一个名称空间（别名前缀）。但实际上我们很少情况会直接使用它。因为有更加简单的 `addInstanceMethods` 和 `addStaticMethods` 方法。
 
+#### addInstanceMethods 方法
+
+```Java
+public void addInstanceMethods(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+public void addInstanceMethods(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
+public void addInstanceMethods(Object obj, Class<?> type, String aliasPrefix, boolean simple);
+public void addInstanceMethods(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode);
+public void addInstanceMethods(Object obj, Class<?> type, String aliasPrefix);
+
+public void addInstanceMethods(Object obj, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
+public void addInstanceMethods(Object obj, Class<?> type, HproseResultMode mode, boolean simple);
+public void addInstanceMethods(Object obj, Class<?> type, boolean simple);
+public void addInstanceMethods(Object obj, Class<?> type, HproseResultMode mode);
+public void addInstanceMethods(Object obj, Class<?> type);
+
+public void addInstanceMethods(Object obj, String aliasPrefix);
+public void addInstanceMethods(Object obj, String aliasPrefix, HproseResultMode mode);
+public void addInstanceMethods(Object obj, String aliasPrefix, boolean simple);
+public void addInstanceMethods(Object obj, String aliasPrefix, HproseResultMode mode, boolean simple);
+public void addInstanceMethods(Object obj, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+
+public void addInstanceMethods(Object obj)
+public void addInstanceMethods(Object obj, HproseResultMode mode);
+public void addInstanceMethods(Object obj, boolean simple);
+public void addInstanceMethods(Object obj, HproseResultMode mode, boolean simple);
+public void addInstanceMethods(Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+```
