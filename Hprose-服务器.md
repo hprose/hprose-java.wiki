@@ -347,8 +347,44 @@ void onSendHeader(HttpContext httpContext);
 
 ## filter 配置项
 
+```xml
+<init-param>
+    <param-name>filter</param-name>
+    <param-value>Filter1,Filter2,...</param-value>
+</init-param>
+```
+
+通过该配置可以添加一个或多个 `Filter`，关于 `Filter` 的更多内容，请参见：[[Hprose 过滤器]]一章。
+
 ## beforeFilter 配置项
+
+```xml
+<init-param>
+    <param-name>beforeFilter</param-name>
+    <param-value>Handler1,Handler1,...</param-value>
+</init-param>
+```
+
+通过该配置可以添加一个或多个在 Filter 执行之前的输入输出中间件处理器，关于中间件的更多内容，请参见：[[Hprose 中间件]]一章。
 
 ## afterFilter 配置项
 
+```xml
+<init-param>
+    <param-name>afterFilter</param-name>
+    <param-value>Handler1,Handler1,...</param-value>
+</init-param>
+```
+
+通过该配置可以添加一个或多个在 Filter 执行之后的输入输出中间件处理器，关于中间件的更多内容，请参见：[[Hprose 中间件]]一章。
+
 ## invoke 配置项
+
+```xml
+<init-param>
+    <param-name>invoke</param-name>
+    <param-value>Handler1,Handler1,...</param-value>
+</init-param>
+```
+
+通过该配置可以添加一个或多个调用中间件处理器，关于中间件的更多内容，请参见：[[Hprose 中间件]]一章。
