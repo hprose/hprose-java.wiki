@@ -639,3 +639,27 @@ public Object missingMethod(String name, Object[] args);
 第二个参数表示客户端调用时传入的参数列表。例如客户端如果传入两个参数，则 `args` 的数组长度为 2，客户端的第一个参数为 `args` 的第一个元素，第二个参数为 `args` 的第二个元素。如果客户端调用的方法没有参数，则 `args` 为长度为 0 的数组。
 
 现在，您对 `HproseMethods` 的以上方法应该有一定程度的认识了，下面我们再结合 `HproseServlet` 的 `setGlobalMethods` 方法来看一下如何实际应用它们。
+
+### setGlobalMethods 方法
+
+`setGlobalMethods` 方法是在 `HproseServlet` 的 `init` 方法最后被调用的，其参数为全局发布方法的集合。当我们需要在全局发布方法时，就可以覆盖这个方法来实现。
+
+例如我们只想要发布一个 `Exam2` 对象上的 `getID` 方法，通过直接配置 `HproseServlet` 并不能得到我们想要的效果，那么通过覆盖`setGlobalMethods`，我们就可以实现这个功能了。
+
+下面看我们自己定义的 Servlet：
+
+```Java
+package hprose.exam.server;
+import hprose.common.HproseMethods;
+import hprose.server.HproseServlet;
+public class MyHproseServlet extends HproseServlet {
+    @Override
+    protected void setGlobalMethods(HproseMethods methods) {
+        Exam2 exam2 = new Exam2();
+        methods.addMethod("getID", exam2);
+    }
+}
+```
+是不是很简单，只需要 9 行代码，就完成我们自己的 `HproseServlet` 了。
+
+接下来我们看看如何使用 `HproseHttpService` 来构建 Servlet。
