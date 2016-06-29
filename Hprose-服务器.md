@@ -399,3 +399,7 @@ void onSendHeader(HttpContext httpContext);
 ```
 
 通过该配置项，可以用于发布推送主题。多个主题之间用 `,` 分隔，每个主题的参数之间用 `|` 分隔。`timeout` 和 `heartbeat` 参数都可以省略。
+
+# 自己编写 Servlet 发布 Hprose 服务
+
+如果您觉得直接使用 `HproseServlet` 发布服务还不能满足您的要求，您当然也可以自己编写一个 Servlet 来发布 Hprose 服务。这并不是什么难事，因为 Hprose 已经为您提供了很好的基础，您只需要对 `HproseServlet` 做一下扩展，或者直接使用 `HproseHttpService` 来构建自己的Servlet 即可。
