@@ -661,4 +661,12 @@ public class MyHproseServlet extends HproseServlet {
 }
 ```
 
-接下来我们看看如何使用 `HproseHttpService` 来构建 Servlet。
+`HproseServlet` 代码并不复杂，它的主要代码几乎全是关于配置的加载，而功能实现部分是在 `HproseHttpService` 类中完成的，因此你也可以直接使用 `HproseHttpService` 来实现自己的 `Servlet`，或者通过它来使用 JSP 发布服务，又或者通过它来实现与 Spring 等框架的集成。
+
+`HproseHttpService` 是 `HproseService` 的一个子类。`HproseService` 还有另外两个子类实现：`HproseTcpServer` 和 `HproseWebSocketService`。
+
+你可能会奇怪，为什么 `HproseHttpService` 和 `HproseWebSocketService` 结尾都是 `Service`，而 `HproseTcpServer` 的结尾是 `Server`。这并不是拼写错误，而是因为 `HproseHttpService` 和 `HproseWebSocketService` 并不能单独启动，它们需要运行环境的支持。而 `HproseTcpServer` 是一个可以单独启动的服务器。
+
+`HproseService` 实现了 Hprose 服务器代码的公共部分。这些子类实现了具体的传输协议部分。所以在介绍 `HproseHttpService` 之前，我们先来看一下，`HproseService` 中都包含了那些属性和方法。
+
+# HproseService 类
