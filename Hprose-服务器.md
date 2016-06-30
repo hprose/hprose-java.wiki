@@ -670,3 +670,6 @@ public class MyHproseServlet extends HproseServlet {
 `HproseService` 实现了 Hprose 服务器代码的公共部分。这些子类实现了具体的传输协议部分。所以在介绍 `HproseHttpService` 之前，我们先来看一下，`HproseService` 中都包含了那些属性和方法。
 
 # HproseService 类
+
+## getCurrentContext 静态方法
+
