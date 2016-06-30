@@ -644,22 +644,21 @@ public Object missingMethod(String name, Object[] args);
 
 `setGlobalMethods` 方法是在 `HproseServlet` 的 `init` 方法最后被调用的，其参数为全局发布方法的集合。当我们需要在全局发布方法时，就可以覆盖这个方法来实现。
 
-例如我们只想要发布一个 `Exam2` 对象上的 `getID` 方法，通过直接配置 `HproseServlet` 并不能得到我们想要的效果，那么通过覆盖`setGlobalMethods`，我们就可以实现这个功能了。
-
-下面看我们自己定义的 Servlet：
+例如：
 
 ```Java
 package hprose.exam.server;
 import hprose.common.HproseMethods;
 import hprose.server.HproseServlet;
 public class MyHproseServlet extends HproseServlet {
+    public String hello(String name) {
+        return "Hello " + name;
+    }
     @Override
     protected void setGlobalMethods(HproseMethods methods) {
-        Exam2 exam2 = new Exam2();
-        methods.addMethod("getID", exam2);
+        methods.addMethod("hello", this);
     }
 }
 ```
-是不是很简单，只需要 9 行代码，就完成我们自己的 `HproseServlet` 了。
 
 接下来我们看看如何使用 `HproseHttpService` 来构建 Servlet。
