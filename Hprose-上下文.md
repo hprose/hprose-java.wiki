@@ -331,3 +331,22 @@ public Socket getSocket();
 
 返回当前调用所使用的 `Socket` 对象。是 `context.getSocketChannel().socket()` 的简化写法。
 
+# WebSocketContext 类
+
+`WebSocketContext` 类的功能是提供了一个存取 WebSocket 服务信息的上下文。
+
+## getSession 方法
+
+```Java
+public Session getSession();
+```
+
+返回 WebSocket 的 `javax.websocket.Session` 对象。
+
+## getConfig 方法
+
+```Java
+public EndpointConfig getConfig();
+```
+
+返回 WebSocket 的 `javax.websocket.EndpointConfig` 对象。
