@@ -170,8 +170,25 @@ public void set(String key, Object value);
 
 设置一个 `Object` 类型的值到 `userData` 中。
 
+# ClientContext 类
 
+`ClientContext` 类的功能是提供了一个存取客户端信息的上下文。
 
+## getClient 方法
+
+```Java
+public HproseClient getClient();
+```
+
+返回客户端对象本身。
+
+## getSettings 方法
+
+```Java
+public InvokeSettings getSettings();
+```
+
+返回客户端当前调用的设置。
 
 # ServiceContext 类
 
@@ -249,3 +266,30 @@ public void setByref(boolean byref);
 
 设置当前调用是否是引用参数传递调用。该方法在 Hprose 服务内部被调用，用户无需调用。
 
+# HttpContext 类
+
+`HttpContext` 类的功能是提供了一个存取 HTTP 服务信息的上下文。
+
+## getRequest 方法
+
+```Java
+public HttpServletRequest getRequest();
+```
+
+返回 HttpServlet 的 `request` 对象。
+
+## getResponse 方法
+
+```Java
+public HttpServletResponse getResponse();
+```
+
+返回 HttpServlet 的 `response` 对象。通常用这个对象来输出一些用户自己定制的头信息，但是不要用它输出内容，否则会影响正常内容的返回。
+
+## getResponse 方法
+
+```Java
+public HttpServletResponse getResponse();
+```
+
+返回 HttpServlet 的 `response` 对象。通常用这个对象来输出一些用户自己定制的头信息，但是不要用它输出内容，否则会影响正常内容的返回。
