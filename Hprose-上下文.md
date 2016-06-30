@@ -286,10 +286,27 @@ public HttpServletResponse getResponse();
 
 返回 HttpServlet 的 `response` 对象。通常用这个对象来输出一些用户自己定制的头信息，但是不要用它输出内容，否则会影响正常内容的返回。
 
-## getResponse 方法
+## getSession 方法
 
 ```Java
-public HttpServletResponse getResponse();
+public HttpSession getSession();
+public HttpSession getSession(boolean create);
 ```
 
-返回 HttpServlet 的 `response` 对象。通常用这个对象来输出一些用户自己定制的头信息，但是不要用它输出内容，否则会影响正常内容的返回。
+返回 HttpServlet 的 `session` 对象。
+
+## getConfig 方法
+
+```Java
+public ServletConfig getConfig();
+```
+
+返回 Servlet 的配置。
+
+## getApplication 方法
+
+```Java
+public ServletContext getApplication();
+```
+
+返回 Servlet 的上下文对象。
