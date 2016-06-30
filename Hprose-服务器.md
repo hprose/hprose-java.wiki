@@ -690,3 +690,45 @@ public static WebSocketContext getCurrentContext();  // HproseWebSocketService
 通过该方法获取到的是一个本地线程变量，因此你可以安全的存取它。
 
 关于 Hprose 上下文对象的更多介绍，请查阅 [[Hprose 上下文]] 一章。
+
+## globalMethods 属性
+
+```Java
+public HproseMethods getGlobalMethods();
+public void setGlobalMethods(HproseMethods methods);
+```
+
+该属性用来设置或获取全局服务方法集合。用户一般不需要自己来设置。不能在服务启动之后再设置该属性，否则会产生不可预测的结果。
+
+## mode 属性
+
+```Java
+public final HproseMode getMode();
+public final void setMode(HproseMode mode);
+```
+
+该属性用来设置或获取服务器序列化模式。默认值为 `HproseMode.MemberMode` 通常不需要修改。
+
+## debugEnabled 属性
+
+```Java
+public final boolean isDebugEnabled();
+public final void setDebugEnabled(boolean enabled);
+```
+
+该属性用来设置或获取服务器是否是工作在调试模式下，在调试模式下，当服务器端发生异常时，将会将详细的错误堆栈信息返回给客户端，否则，只返回错误信息。默认值为 `false`。
+
+## errorDelay 属性
+
+```Java
+public int getErrorDelay();
+public void setErrorDelay(int errorDelay);
+```
+
+该属性表示在调用执行时，如果发生异常，将延时一段时间后再返回给客户端。
+
+在关闭该功能的情况下，如果某个服务因为编写错误抛出异常，客户端又反复重试该调用，可能会导致服务器不能正常处理其它业务请求而造成的假死机现象。使用该功能，可以避免这种问题发生。
+
+如果你不需要该功能，设置为 `0` 就可以关闭它。
+
+该属性默认值为 `10000`，单位是毫秒。
