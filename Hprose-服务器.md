@@ -691,6 +691,17 @@ public static WebSocketContext getCurrentContext();  // HproseWebSocketService
 
 关于 Hprose 上下文对象的更多介绍，请查阅 [[Hprose 上下文]] 一章。
 
+## timeout 属性
+
+```Java
+public int getTimeout();
+public void setTimeout(int timeout);
+```
+
+该属性设置推送空闲超时的。该属性默认值为 120000，单位是毫秒（ms），即 2 分钟。
+
+当服务器发布了推送主题后（后面会专门介绍推送），客户端会跟服务器端保持一个长连接，如果达到超时时间，仍然没有任何消息推送给客户端，则返回 `null`，此时，如果客户端仍然在线的话，则会立即再次发送获取推送主题的请求。服务器端通过这个方式可以获知客户端是否还在线。
+
 ## globalMethods 属性
 
 ```Java
@@ -921,4 +932,22 @@ public final void add(Class<?> type, HproseResultMode mode, boolean simple, bool
 ```
 
 `add` 有许多的重载形式。它其实是 `HproseMethods` 上的 `addMethod`, `addMethods`, `addIntanceMethods`, `addStaticMethods` 四个方法的简写，参数跟这四个的参数完全一致，只是不再区分方法名。对于记不住该用哪个方法名的用户，直接使用 `add` 是个不错的方式。
+
+#### addMissingMethod 方法
+
+```Java
+public void addMissingMethod(String methodName, Object obj) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Object obj, HproseResultMode mode) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Object obj, boolean simple) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Object obj, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Object obj, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+
+public void addMissingMethod(String methodName, Class<?> type) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Class<?> type, boolean simple) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+```
+
+跟 `HproseMethods` 上的 `addMissingMethod` 功能一样。
 
