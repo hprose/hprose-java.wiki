@@ -673,3 +673,103 @@ public class MyHproseServlet extends HproseServlet {
 
 ## getCurrentContext 静态方法
 
+```Java
+public static ServiceContext getCurrentContext();
+```
+
+该方法返回当前执行环境的上下文对象。
+
+对于 `HproseService` 的三个子类，还分别有三个重载版本：
+
+```Java
+public static HttpContext getCurrentContext();       // HproseHttpService
+public static TcpContext getCurrentContext();        // HproseTcpServer
+public static WebSocketContext getCurrentContext();  // HproseWebSocketService
+```
+
+通过该方法获取到的是一个本地线程变量，因此你可以安全的存取它。
+
+`ServiceContext` 继承自 `HproseContext`，同时又是 `HttpContext`、`TcpContext` 和 `WebSocketContext` 的父类。我们现在来看一下这几个类上都有哪些方法。
+
+### HproseContext 类
+
+#### getUserData 方法
+
+```Java
+public Map<String, Object> getUserData();
+```
+
+获取用户在 `HproseContext` 上设置的数据。用户在改方法返回值上也可以添加新的键值对，这些键值对会随着 `HproseContext` 对象的传递而传递下去。
+
+#### getByte 方法
+
+```Java
+public byte getByte(String key);
+```
+
+获取一个 `byte` 类型的值。当该值未设置时，返回 0.
+
+#### getShort 方法
+
+```Java
+public short getShort(String key);
+```
+
+获取一个 `short` 类型的值。当该值未设置时，返回 0.
+
+#### getInt 方法
+
+```Java
+public int getInt(String key);
+```
+
+获取一个 `int` 类型的值。当该值未设置时，返回 0.
+
+#### getLong 方法
+
+```Java
+public long getLong(String key);
+```
+
+获取一个 `long` 类型的值。当该值未设置时，返回 0L.
+
+#### getFloat 方法
+
+```Java
+public float getFloat(String key);
+```
+
+获取一个 `float` 类型的值。当该值未设置时，返回 0.0f.
+
+#### getDouble 方法
+
+```Java
+public double getDouble(String key);
+```
+
+获取一个 `double` 类型的值。当该值未设置时，返回 0.0d.
+
+#### getBoolean 方法
+
+```Java
+public boolean getBoolean(String key);
+```
+
+获取一个 `boolean` 类型的值。当该值未设置时，返回 false.
+
+#### getString 方法
+
+```Java
+public String getString(String key);
+```
+
+获取一个 `String` 类型的值。当该值未设置时，返回 "".
+
+#### get 方法
+
+```Java
+public Object get(String key);
+```
+
+获取一个对象。当该值未设置时，返回 null.
+
