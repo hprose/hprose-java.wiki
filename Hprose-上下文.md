@@ -310,3 +310,24 @@ public ServletContext getApplication();
 ```
 
 返回 Servlet 的上下文对象。
+
+# TcpContext 类
+
+`HttpContext` 类的功能是提供了一个存取 TCP 服务信息的上下文。
+
+## getSocketChannel 方法
+
+```Java
+public SocketChannel getSocketChannel();
+```
+
+返回当前调用所使用的 `SocketChannel` 对象。
+
+## getSocket 方法
+
+```Java
+public Socket getSocket();
+```
+
+返回当前调用所使用的 `Socket` 对象。是 `context.getSocketChannel().socket()` 的简化写法。
+
