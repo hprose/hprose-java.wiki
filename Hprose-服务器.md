@@ -966,3 +966,11 @@ public void setP3pEnabled(boolean enabled);
 
 功能与 `HproseServlet` 的 [[p3p 配置项|Hprose 服务器#p3p 配置项]] 相同。
 
+## getEnabled 属性
+
+```Java
+public boolean isGetEnabled();
+public void setGetEnabled(boolean enabled);
+```
+
+功能与 `HproseServlet` 的 [[get 配置项|Hprose 服务器#get 配置项]] 相同。
