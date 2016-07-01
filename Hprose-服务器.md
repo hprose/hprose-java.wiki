@@ -1000,3 +1000,12 @@ public void removeAccessControlAllowOrigin(String origin);
 
 删除一个允许跨域调用的地址来源。该方法一次只能删除一个。
 
+## handle 方法
+
+```Java
+public void handle(HttpContext httpContext);
+public void handle(HttpContext httpContext, HproseHttpMethods methods);
+```
+
+该方法用于处理客户端的请求。`httpContext` 参数是当前请求的上下文对象，对于每个请求需要独立创建一个新的 `HttpContext` 对象。`methods` 是非全局发布的方法。
+
