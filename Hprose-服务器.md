@@ -956,3 +956,13 @@ public void setCrossDomainEnabled(boolean enabled);
 ```
 
 功能与 `HproseServlet` 的 [[crossDomain 配置项|Hprose 服务器#crossdomain 配置项]] 相同。
+
+## p3pEnabled 属性
+
+```Java
+public boolean isP3pEnabled();
+public void setP3pEnabled(boolean enabled);
+```
+
+功能与 `HproseServlet` 的 [[p3p 配置项|Hprose 服务器#p3p 配置项]] 相同。
+
