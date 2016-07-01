@@ -974,3 +974,29 @@ public void setGetEnabled(boolean enabled);
 ```
 
 功能与 `HproseServlet` 的 [[get 配置项|Hprose 服务器#get 配置项]] 相同。
+
+## asyncTimeout 属性
+
+```Java
+public int getAsyncTimeout();
+public void setAsyncTimeout(int asyncTimeout);
+```
+
+当 Servlet 容器支持并且配置为异步执行模式时，该选项表示异步任务的执行超时时间，当超时之后，直接返回：`HttpServletResponse.SC_REQUEST_TIMEOUT` 错误给客户端。默认值为 300000，单位毫秒。
+
+## addAccessControlAllowOrigin 方法
+
+```Java
+public void addAccessControlAllowOrigin(String origin);
+```
+
+添加一个允许跨域调用的地址来源。该方法一次只能添加一个。
+
+## removeAccessControlAllowOrigin 方法
+
+```Java
+public void removeAccessControlAllowOrigin(String origin);
+```
+
+删除一个允许跨域调用的地址来源。该方法一次只能删除一个。
+
