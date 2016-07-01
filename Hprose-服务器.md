@@ -939,3 +939,20 @@ public void addMissingMethod(String methodName, Class<?> type, HproseResultMode 
 ```
 
 跟 `HproseMethods` 上的 `addMissingMethod` 功能一样。
+
+关于推送的 API 我们在[[推送服务]]一章里单独介绍，关于中间件的 API 我们在 [[Hprose 中间件]]一章里单独介绍。这里暂且略过。
+
+下面我来介绍 `HproseService` 的几个子类。
+
+# HproseHttpService 类
+
+`HproseHttpService` 是 Hprose 服务在 HTTP 协议上的具体实现，不过这个实现仍然依赖 Java 的 Servlet 体系。
+
+## crossDomainEnabled 属性
+
+```Java
+public boolean isCrossDomainEnabled();
+public void setCrossDomainEnabled(boolean enabled);
+```
+
+功能与 `HproseServlet` 的 [[#|crossdomain 配置项]] 相同。
