@@ -955,4 +955,4 @@ public boolean isCrossDomainEnabled();
 public void setCrossDomainEnabled(boolean enabled);
 ```
 
-功能与 `HproseServlet` 的 [[#|crossdomain 配置项]] 相同。
+功能与 `HproseServlet` 的 [[crossDomain 配置项|Hprose 服务器#crossdomain 配置项]] 相同。
