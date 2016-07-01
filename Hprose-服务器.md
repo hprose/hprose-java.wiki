@@ -1011,6 +1011,8 @@ public void handle(HttpContext httpContext, HproseHttpMethods methods);
 
 # HproseTcpServer 类
 
+`HproseTcpServer` 是 Hprose 服务在 TCP 协议上的具体实现，它是一个可以独立启动的服务器。
+
 ## host 属性
 
 ```Java
@@ -1106,3 +1108,79 @@ public void stop();
 ```
 
 关闭服务。
+
+# HproseWebSocketService 类
+
+`HproseWebSocketService` 是 Hprose 服务在 WebSocket 协议上的具体实现，不过这个实现仍然依赖 Java 的 Servlet 体系。
+
+## setConfig 方法
+
+```Java
+public void setConfig(EndpointConfig config);
+```
+
+用来设置 Endpoint 配置。
+
+## handle 方法
+
+```Java
+public void handle(ByteBuffer buf, Session session) throws IOException;
+```
+
+用来处理 WebSocket 请求。
+
+## handleError 方法
+
+```Java
+public void handleError(Session session, Throwable error);
+```
+
+用来处理 WebSocket 错误。
+
+下面是一个 WebSocket 服务的一个例子：
+
+
+**服务定义文件**
+```Java
+package hprose.hello.server;
+
+public class Hello {
+    public String sayHello(String name) {
+        return "Hello " + name + "!";
+    }
+}
+```
+
+**Hprose WebSocket 服务器**
+```Java
+package hprose.hello.server;
+
+import hprose.server.HproseWebSocketService;
+import java.nio.ByteBuffer;
+import javax.websocket.EndpointConfig;
+import javax.websocket.OnError;
+import javax.websocket.OnMessage;
+import javax.websocket.OnOpen;
+import javax.websocket.Session;
+import javax.websocket.server.ServerEndpoint;
+
+@ServerEndpoint("/wshello")
+public class WebSocketServer {
+    private HproseWebSocketService service = new HproseWebSocketService();
+    public WebSocketServer() {
+        service.add(new Hello());
+    }
+    @OnOpen
+    public void onOpen(Session session, EndpointConfig config) {
+        service.setConfig(config);
+    }
+    @OnMessage
+    public void onMessage(ByteBuffer buf, Session session) throws Throwable {
+        service.handle(buf, session);
+    }
+    @OnError
+    public void onError(Session session, Throwable error) {
+        service.handleError(session, error);
+    }
+}
+```
