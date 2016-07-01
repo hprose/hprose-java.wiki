@@ -1009,3 +1009,100 @@ public void handle(HttpContext httpContext, HproseHttpMethods methods);
 
 该方法用于处理客户端的请求。`httpContext` 参数是当前请求的上下文对象，对于每个请求需要独立创建一个新的 `HttpContext` 对象。`methods` 是非全局发布的方法。
 
+# HproseTcpServer 类
+
+## host 属性
+
+```Java
+public String getHost();
+public void setHost(String value);
+```
+
+获取或设置服务主机名。
+
+## host 属性
+
+```Java
+public String getHost();
+public void setHost(String value);
+```
+
+获取或设置服务主机名。即域名或 IP 地址。
+
+## port 属性
+
+```Java
+public int getPort();
+public void setPort(int value);
+```
+
+获取或设置服务端口号。
+
+## reactorThreads 属性
+
+```Java
+public int getReactorThreads();
+public void setReactorThreads(int reactorThreads);
+```
+
+获取或设置 reactor 线程数，默认为 2。用户可以根据自己的机器配置来设置该值。
+
+## threadPoolEnabled 属性
+
+```Java
+public boolean isThreadPoolEnabled();
+public void setThreadPoolEnabled(boolean value);
+```
+
+该属性表示是否使用线程池来执行服务方法，默认是直接在 reactor 线程中执行服务方法的，如果服务方法本身比较耗时（通常是这样的），你应该将本属性设置为 `true`。直接使用本属性开启的线程池是 `CachedThreadPool`，如果你需要使用其它类型的线程池，或者自定义的线程池，可以使用下面这个属性。
+
+## threadPool 属性
+
+```Java
+public ExecutorService getThreadPool();
+public void setThreadPool(ExecutorService value);
+```
+
+用来获取或设置服务方法执行线程池。
+
+## readTimeout 属性
+
+```Java
+public int getReadTimeout();
+public void setReadTimeout(int readTimeout);
+```
+
+用来设置读取超时时间，默认值 30000，单位为毫秒。如果读取操作超过这个时间，会主动断开跟客户端的连接。
+
+## writeTimeout 属性
+
+```Java
+public int getWriteTimeout();
+public void setWriteTimeout(int writeTimeout);
+```
+
+用来设置写入超时时间，默认值 30000，单位为毫秒。如果写入操作超过这个时间，会主动断开跟客户端的连接。
+
+## started 属性
+
+```Java
+public boolean isStarted();
+```
+
+只读属性，表示服务是否已经启动。
+
+## start 方法
+
+```Java
+public void start() throws IOException;
+```
+
+启动服务。该方法在启动服务后并不会阻塞当前线程，而是会继续向下执行。
+
+## stop 方法
+
+```Java
+public void stop();
+```
+
+关闭服务。
