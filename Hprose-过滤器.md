@@ -453,7 +453,7 @@ public class Server {
         return obj;
     }
     public static void main(String[] args) throws URISyntaxException, IOException {
-        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8083");
+        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8084");
         server.add("echo", Server.class);
         server.addFilter(new StatFilter());
         server.addFilter(new SizeFilter("Non compressed"));
@@ -485,7 +485,7 @@ interface IEcho {
 }
 public class Client {
     public static void main(String[] args) throws URISyntaxException, IOException {
-        HproseClient client = HproseClient.create("tcp://127.0.0.1:8083");
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8084");
         client.addFilter(new StatFilter());
         client.addFilter(new SizeFilter("Non compressed"));
         client.addFilter(new CompressFilter());
@@ -567,4 +567,3 @@ START
 看这个结果似乎序列化反序列化用时较长，实际上，如果你不关闭服务器的情况下，如果再运行一遍客户端，你会发现第二阶段用时会大大减少，大概有 10 倍的提升，主要原因是第一次运行时，需要加载很多类和进行初始化造成的。实际序列化和反序列化的用时总和比压缩时间要短很多。
 
 Hprose 过滤器的功能很强大，除了上面这些用法之外，你还可以使用它进行协议转换，比如把 Hprose 服务转换成 JSONRPC 服务等，但是因为 Java 中没有内置 JSON 解析工具，这里就不举例了。另外，结合服务器事件来实现更为复杂的功能。不过这里也不再继续举例说明了。
-
