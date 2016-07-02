@@ -409,4 +409,4 @@ public class MyFilterHandler implements FilterHandler {
 
 `next` 的返回值 `response` 是返回的响应数据。
 
-对于客户端来说，它是输入数据。对于服务器端来说，它是输出数据。它可以是 `ByteBuffer` 类型的数据，也可以是 `Promise<ByteBuffer>` 类型, 但是该 `Promise<ByteBuffer>` 对象不可以为失败状态，否则该请求永远不会返回响应。
+对于客户端来说，它是输入数据。对于服务器端来说，它是输出数据。它可以是 `ByteBuffer` 类型的数据，也可以是 `Promise<ByteBuffer>` 类型。
