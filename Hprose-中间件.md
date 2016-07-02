@@ -144,7 +144,7 @@ public class MyInvokeHandler implements InvokeHandler {
 
 **LogHandler.java**
 ```Java
-package hprose.example.middleware.log;
+package hprose.example.invokehandler.log;
 
 import hprose.common.HproseContext;
 import hprose.common.InvokeHandler;
@@ -173,7 +173,7 @@ public class LogHandler implements InvokeHandler {
 
 **Server.java**
 ```Java
-package hprose.example.middleware.log;
+package hprose.example.invokehandler.log;
 
 import hprose.server.HproseTcpServer;
 import java.io.IOException;
@@ -198,7 +198,7 @@ public class Server {
 
 **Client.java**
 ```Java
-package hprose.example.middleware.log;
+package hprose.example.invokehandler.log;
 
 import hprose.client.HproseClient;
 import hprose.common.MethodName;
@@ -266,7 +266,7 @@ Hello World!
 
 **CacheHandler.java**
 ```Java
-package hprose.example.middleware.cache;
+package hprose.example.invokehandler.cache;
 
 import hprose.common.HproseContext;
 import hprose.common.InvokeHandler;
@@ -300,12 +300,12 @@ public class CacheHandler implements InvokeHandler {
 
 **Client.java**
 ```Java
-package hprose.example.middleware.cache;
+package hprose.example.invokehandler.cache;
 
 import hprose.client.HproseClient;
 import hprose.common.InvokeSettings;
 import hprose.common.MethodName;
-import hprose.example.middleware.log.LogHandler;
+import hprose.example.invokehandler.log.LogHandler;
 import hprose.util.concurrent.Promise;
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -407,4 +407,8 @@ public class MyFilterHandler implements FilterHandler {
 
 `next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
 
-`next` 的返回值 `response` 是返回的响应数据。对于客户端来说，它是输入数据。对于服务器端来说，它是输出数据。它可以是 `ByteBuffer` 类型的数据，也可以是 `Promise<ByteBuffer>` 类型。
+`next` 的返回值 `response` 是返回的响应数据。对于客户端来说，它是输入数据。对于服务器端来说，它是输出数据。它可以是 `ByteBuffer` 类型的数据，也可以是 `Promise<ByteBuffer>` 类型，但不能是其它类型。
+
+## 跟踪调试
+
+下面我们来看一下 Hprose 过滤器中的跟踪调试的例子在这里如何实现。
