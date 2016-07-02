@@ -105,3 +105,153 @@ Hprose 中间件的顺序执行是按照添加的前后顺序执行的，假设�
 +------------------------------------------------------------------+
 ```
 
+# 调用中间件
+
+调用中间件需要实现 InvokeHandler 接口：
+
+```Java
+public interface InvokeHandler {
+    Object handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) throws Throwable;
+}
+```
+
+调用中间件的形式为：
+
+```Java
+public class MyInvokeHandler implements InvokeHandler {
+    public Object handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) throws Throwable {
+        ...
+        Object result = next.handle(name, args, context);
+        ...
+        return result;
+    }
+}
+```
+
+`name` 是调用的远程函数/方法名。
+
+`args` 是调用参数。
+
+`context` 是调用上下文对象。
+
+`next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
+
+在调用 `next` 之前的操作在调用发生前执行，在调用 `next` 之后的操作在调用发生后执行，如果你不想修改返回结果，你应该将 `next` 的返回值作为该中间件的返回值返回。
+
+## 跟踪测试
+
+我们来看一个例子：
+
+**LogHandler.java**
+```Java
+package hprose.example.middleware.log;
+
+import hprose.common.HproseContext;
+import hprose.common.InvokeHandler;
+import hprose.common.NextInvokeHandler;
+import hprose.util.concurrent.Promise;
+import java.util.Arrays;
+
+public class LogHandler implements InvokeHandler {
+    private void printAfterInvoke(String name, Object[] args, Object result) {
+        System.out.println("after invoke: " + name + ", " + Arrays.deepToString(args) + ", " + result);
+    }
+    @Override
+    public Object handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) throws Throwable {
+        System.out.println("before invoke: " + name + ", " + Arrays.deepToString(args));
+        Object result = next.handle(name, args, context);
+        if (Promise.isPromise(result)) {
+            ((Promise<Object>)result).then((Object value) -> printAfterInvoke(name, args, value));
+        }
+        else {
+            printAfterInvoke(name, args, result);
+        }
+        return result;
+    }
+}
+```
+
+**Server.java**
+```Java
+package hprose.example.middleware.log;
+
+import hprose.server.HproseTcpServer;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+public class Server {
+    public static String hello(String name) {
+        return "Hello " + name + "!";
+    }
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8085");
+        server.add("hello", Server.class);
+        server.use(new LogHandler());
+        server.start();
+        System.out.println("START");
+        System.in.read();
+        server.stop();
+        System.out.println("STOP");
+    }
+}
+```
+
+**Client.java**
+```Java
+package hprose.example.middleware.log;
+
+import hprose.client.HproseClient;
+import hprose.common.MethodName;
+import hprose.util.concurrent.Promise;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+interface IHello {
+    String hello(String name);
+    @MethodName("hello")
+    Promise<String> asyncHello(String name);
+    @MethodName("hello")
+    Promise<String> asyncHello(Promise<String> name);
+}
+
+public class Client {
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8085");
+        client.use(new LogHandler());
+        IHello h = client.useService(IHello.class);
+        h.asyncHello("Async World").then((String result) -> System.out.println(result));
+        h.asyncHello(Promise.value("Async World")).then((String result) -> System.out.println(result));
+        System.out.println(h.hello("World"));
+    }
+}
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+START
+before invoke: hello, [Async World]
+before invoke: hello, [Async World]
+after invoke: hello, [Async World], Hello Async World!
+after invoke: hello, [Async World], Hello Async World!
+before invoke: hello, [World]
+after invoke: hello, [World], Hello World!
+```
+>
+
+**客户端输出**
+>
+```
+before invoke: hello, [Async World]
+before invoke: hello, [Async World]
+before invoke: hello, [World]
+after invoke: hello, [Async World], Hello Async World!
+after invoke: hello, [Async World], Hello Async World!
+Hello Async World!
+Hello Async World!
+after invoke: hello, [World], Hello World!
+Hello World!
+```
+>
