@@ -261,3 +261,113 @@ Hello World!
 ## 缓存调用
 
 我们再来看一个实现缓存调用的例子，在这个例子中我们也使用了上面的日志中间件，用来观察我们的缓存是否真的有效。
+
+**CacheHandler.java**
+```Java
+package hprose.example.middleware.cache;
+
+import hprose.common.HproseContext;
+import hprose.common.InvokeHandler;
+import hprose.common.NextInvokeHandler;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class CacheHandler implements InvokeHandler {
+    private final Map<String, Map<String, Object>> cache = new ConcurrentHashMap<>();
+    @Override
+    public Object handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) throws Throwable {
+        if (context.getBoolean("cache")) {
+            String key = Arrays.deepToString(args);
+            if (cache.containsKey(name)) {
+                if (cache.get(name).containsKey(key)) {
+                    return cache.get(name).get(key);
+                }
+            }
+            else {
+                cache.put(name, new ConcurrentHashMap<>());
+            }
+            Object result = next.handle(name, args, context);
+            cache.get(name).put(key, result);
+            return result;
+        }
+        return next.handle(name, args, context);
+    }
+}
+```
+
+**Client.java**
+```Java
+package hprose.example.middleware.cache;
+
+import hprose.client.HproseClient;
+import hprose.common.InvokeSettings;
+import hprose.common.MethodName;
+import hprose.example.middleware.log.LogHandler;
+import hprose.util.concurrent.Promise;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.util.HashMap;
+import java.util.Map;
+
+interface IHello {
+    String hello(String name);
+    @MethodName("hello")
+    Promise<String> asyncHello(String name, InvokeSettings settings);
+    @MethodName("hello")
+    Promise<String> asyncHello(Promise<String> name, InvokeSettings settings);
+}
+
+public class Client {
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8085");
+        client.use(new CacheHandler()).use(new LogHandler());
+        IHello h = client.useService(IHello.class);
+        Map<String, Object> userData = new HashMap<>();
+        userData.put("cache", true);
+        InvokeSettings settings = new InvokeSettings();
+        settings.setUserData(userData);
+        h.asyncHello("Cached Async World", settings).then((String result) -> System.out.println(result));
+        h.asyncHello(Promise.value("Cached Async World"), settings).then((String result) -> System.out.println(result));
+        System.out.println(h.hello("World"));
+        System.out.println(h.hello("World"));
+    }
+}
+```
+
+我们的服务器仍然使用上面例子中的服务器。在确保服务器已启动的情况下，我们运行客户端，可以看到它们分别输出以下结果：
+
+**服务器输出**
+>
+```
+START
+before invoke: hello, [World]
+before invoke: hello, [Cached Async World]
+after invoke: hello, [Cached Async World], Hello Cached Async World!
+after invoke: hello, [World], Hello World!
+before invoke: hello, [World]
+after invoke: hello, [World], Hello World!
+```
+>
+
+**客户端输出**
+>
+```
+before invoke: hello, [Cached Async World]
+before invoke: hello, [World]
+after invoke: hello, [Cached Async World], Hello Cached Async World!
+Hello Cached Async World!
+after invoke: hello, [World], Hello World!
+Hello World!
+before invoke: hello, [World]
+Hello Cached Async World!
+after invoke: hello, [World], Hello World!
+Hello World!
+```
+>
+
+我们看到输出结果中 `"Cached Async World"` 的日志只被打印了一次，而 `"World"` 的日志被打印了两次。这说明 `"Cached Async World"` 确实被缓存了。
+
+在这个例子中，我们还用到了使用 `InvokeSettings` 的 `userData` 设置 `context` 的 `userData` 属性，通过 `userData` 配合 Hprose 中间件，我们就可以实现自定义选项功能了。
+
+另外，我们在这个例子中可以看到，`use` 方法可以链式调用。
