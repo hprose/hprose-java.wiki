@@ -375,3 +375,38 @@ Hello World!
 在这个例子中，我们还用到了使用 `InvokeSettings` 的 `userData` 设置 `context` 的 `userData` 属性，通过 `userData` 配合 Hprose 中间件，我们就可以实现自定义选项功能了。
 
 另外，我们在这个例子中可以看到，`use` 方法可以链式调用。
+
+# 输入输出中间件
+
+输入输出中间件可以完全代替 `HproseFilter`。使用输入输出中间件还是使用 Hprose 过滤器完全看开发者喜好。
+
+调用中间件需要实现 FilterHandler 接口：
+
+```Java
+public interface FilterHandler {
+    Object handle(ByteBuffer request, HproseContext context, NextFilterHandler next) throws Throwable;
+}
+```
+
+调用中间件的形式为：
+
+```Java
+public class MyFilterHandler implements FilterHandler {
+    public Object handle(ByteBuffer request, HproseContext context, NextFilterHandler next) throws Throwable {
+        ...
+        Object response = next.handle(request, context);
+        ...
+        return response;
+    }
+}
+```
+
+`request` 是原始请求数据，对于客户端来说它是输出数据，对于服务器端来说，它是输入数据。
+
+`context` 是调用上下文对象。
+
+`next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
+
+`next` 的返回值 `response` 是返回的响应数据。
+
+对于客户端来说，它是输入数据。对于服务器端来说，它是输出数据。它可以是 `ByteBuffer` 类型的数据，也可以是 `Promise<ByteBuffer>` 类型, 但是该 `Promise<ByteBuffer>` 对象不可以为失败状态，否则该请求永远不会返回响应。
