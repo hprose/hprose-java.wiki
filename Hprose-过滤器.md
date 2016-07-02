@@ -318,3 +318,119 @@ START
 100000
 ```
 >
+
+在这个例子中，我们直接使用了 Java 内置的压缩算法库。读者可以根据自己的需求替换为其它压缩算法。
+
+加密跟这个类似，这里就不再单独举加密的例子了。
+
+# 运行时间统计
+
+有时候，我们希望能够对调用执行时间做一个统计，对于客户端来说，也就是客户端调用发出前，到客户端收到调用结果的时间统计。对于服务器来说，就是收到客户端调用请求到要发出调用结果的这一段时间的统计。这个功能，通过过滤器也可以实现。
+
+**StatFilter.Java**
+```Java
+package hprose.example.filter.stat;
+
+import hprose.common.HproseContext;
+import hprose.common.HproseFilter;
+import java.nio.ByteBuffer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class StatFilter implements HproseFilter {
+    private static final Logger logger = Logger.getLogger(StatFilter.class.getName());
+    private void stat(HproseContext context) {
+        long now = System.currentTimeMillis();
+        long starttime = context.getLong("starttime");
+        if (starttime == 0) {
+            context.setLong("starttime", now);
+        }
+        else {
+            logger.log(Level.INFO, "It takes {0} ms.", now - starttime);
+        }
+    }
+    @Override
+    public ByteBuffer inputFilter(ByteBuffer data, HproseContext context) {
+        stat(context);
+        return data;
+    }
+    @Override
+    public ByteBuffer outputFilter(ByteBuffer data, HproseContext context) {
+        stat(context);
+        return data;
+    }
+}
+```
+
+**Server.java**
+```Java
+package hprose.example.filter.stat;
+
+import hprose.server.HproseTcpServer;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+public class Server {
+    public static Object echo(Object obj) {
+        return obj;
+    }
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8083");
+        server.add("echo", Server.class);
+        server.addFilter(new StatFilter());
+        server.start();
+        System.out.println("START");
+        System.in.read();
+        server.stop();
+        System.out.println("STOP");
+    }
+}
+```
+
+**Client.java**
+```Java
+package hprose.example.filter.stat;
+
+import hprose.client.HproseClient;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+interface IEcho {
+    int[] echo(int[] obj);
+}
+public class Client {
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8083");
+        client.addFilter(new StatFilter());
+        IEcho h = client.useService(IEcho.class);
+        int n = 100000;
+        int[] value = new int[n];
+        for (int i = 0; i < n; ++i) {
+            value[i] = i;
+        }
+        System.out.println(h.echo(value).length);
+    }
+}
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+START
+七月 02, 2016 2:08:34 下午 hprose.example.filter.stat.StatFilter stat
+信息: It takes 118 ms.
+```
+>
+
+**客户端输出**
+>
+```
+七月 02, 2016 2:08:34 下午 hprose.example.filter.stat.StatFilter stat
+信息: It takes 203 ms.
+100000
+```
+>
+
+在上面这个例子中我们还可以看到如何利用 `HproseContext` 来进行上下文信息的传递。
