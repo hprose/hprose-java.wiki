@@ -157,3 +157,164 @@ Hello World!
 
 上面的例子，我们只使用了一个过滤器。在本例中，我们展示多个过滤器组合使用的效果。
 
+**CompressFilter.java**
+```Java
+package hprose.example.filter.compress;
+
+import hprose.common.HproseContext;
+import hprose.common.HproseFilter;
+import hprose.io.ByteBufferStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
+
+public class CompressFilter implements HproseFilter {
+    private static final Logger logger = Logger.getLogger(CompressFilter.class.getName());
+    @Override
+    public ByteBuffer inputFilter(ByteBuffer data, HproseContext context) {
+        ByteBufferStream is = new ByteBufferStream(data);
+        ByteBufferStream os = new ByteBufferStream();
+        try {
+            GZIPInputStream gis = new GZIPInputStream(is.getInputStream());
+            os.readFrom(gis);
+        }
+        catch (IOException ex) {
+            logger.log(Level.SEVERE, null, ex);
+        }
+        return os.buffer;
+    }
+    @Override
+    public ByteBuffer outputFilter(ByteBuffer data, HproseContext context) {
+        ByteBufferStream is = new ByteBufferStream(data);
+        ByteBufferStream os = new ByteBufferStream();
+        try {
+            GZIPOutputStream gos = new GZIPOutputStream(os.getOutputStream());
+            is.writeTo(gos);
+            gos.finish();
+        }
+        catch (IOException ex) {
+            logger.log(Level.SEVERE, null, ex);
+        }
+        return os.buffer;
+    }
+}
+```
+
+**SizeFilter.java**
+```Java
+package hprose.example.filter.compress;
+
+import hprose.common.HproseContext;
+import hprose.common.HproseFilter;
+import java.nio.ByteBuffer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class SizeFilter implements HproseFilter {
+    private static final Logger logger = Logger.getLogger(SizeFilter.class.getName());
+    private String message = "";
+    public SizeFilter(String message) {
+        this.message = message;
+    }
+    @Override
+    public ByteBuffer inputFilter(ByteBuffer data, HproseContext context) {
+        logger.log(Level.INFO, message + " input size: {0}", data.remaining());
+        return data;
+    }
+    @Override
+    public ByteBuffer outputFilter(ByteBuffer data, HproseContext context) {
+        logger.log(Level.INFO, message + " output size: {0}", data.remaining());
+        return data;
+    }
+}
+```
+
+**Server.java**
+```Java
+package hprose.example.filter.compress;
+
+import hprose.server.HproseTcpServer;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+public class Server {
+    public static Object echo(Object obj) {
+        return obj;
+    }
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8083");
+        server.add("echo", Server.class);
+        server.addFilter(new SizeFilter("Non compressed"));
+        server.addFilter(new CompressFilter());
+        server.addFilter(new SizeFilter("Compressed"));
+        server.start();
+        System.out.println("START");
+        System.in.read();
+        server.stop();
+        System.out.println("STOP");
+    }
+}
+```
+
+**Client.java**
+```Java
+package hprose.example.filter.compress;
+
+import hprose.client.HproseClient;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+interface IEcho {
+    int[] echo(int[] obj);
+}
+public class Client {
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8083");
+        client.addFilter(new SizeFilter("Non compressed"));
+        client.addFilter(new CompressFilter());
+        client.addFilter(new SizeFilter("Compressed"));
+        IEcho h = client.useService(IEcho.class);
+        int n = 100000;
+        int[] value = new int[n];
+        for (int i = 0; i < n; ++i) {
+            value[i] = i;
+        }
+        System.out.println(h.echo(value).length);
+    }
+}
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+START
+七月 02, 2016 1:30:06 下午 hprose.example.filter.compress.SizeFilter inputFilter
+信息: Compressed input size: 213,178
+七月 02, 2016 1:30:06 下午 hprose.example.filter.compress.SizeFilter inputFilter
+信息: Non compressed input size: 688,893
+七月 02, 2016 1:30:06 下午 hprose.example.filter.compress.SizeFilter outputFilter
+信息: Non compressed output size: 688,881
+七月 02, 2016 1:30:06 下午 hprose.example.filter.compress.SizeFilter outputFilter
+信息: Compressed output size: 213,154
+```
+>
+
+**客户端输出**
+>
+```
+七月 02, 2016 1:30:05 下午 hprose.example.filter.compress.SizeFilter outputFilter
+信息: Non compressed output size: 688,893
+七月 02, 2016 1:30:05 下午 hprose.example.filter.compress.SizeFilter outputFilter
+信息: Compressed output size: 213,178
+七月 02, 2016 1:30:06 下午 hprose.example.filter.compress.SizeFilter inputFilter
+信息: Compressed input size: 213,154
+七月 02, 2016 1:30:06 下午 hprose.example.filter.compress.SizeFilter inputFilter
+信息: Non compressed input size: 688,881
+100000
+```
+>
