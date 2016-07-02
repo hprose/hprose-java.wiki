@@ -59,7 +59,7 @@ context 参数是调用的上下文对象，我们在服务器和客户端的介
 
 **LogFilter.java**
 ```Java
-package hprose.eample.filter.log;
+package hprose.example.filter.log;
 
 import hprose.common.HproseContext;
 import hprose.common.HproseFilter;
@@ -85,7 +85,7 @@ public class LogFilter implements HproseFilter {
 
 **Server.java**
 ```Java
-package hprose.eample.filter.log;
+package hprose.example.filter.log;
 
 import hprose.server.HproseTcpServer;
 import java.io.IOException;
@@ -110,7 +110,7 @@ public class Server {
 
 **Client.java**
 ```Java
-package hprose.eample.filter.log;
+package hprose.example.filter.log;
 
 import hprose.client.HproseClient;
 import java.io.IOException;
@@ -135,9 +135,9 @@ public class Client {
 >
 ```
 START
-七月 02, 2016 11:32:19 上午 hprose.eample.filter.log.LogFilter inputFilter
+七月 02, 2016 11:32:19 上午 hprose.example.filter.log.LogFilter inputFilter
 信息: Cs5"hello"a1{s5"World"}z
-七月 02, 2016 11:32:19 上午 hprose.eample.filter.log.LogFilter outputFilter
+七月 02, 2016 11:32:19 上午 hprose.example.filter.log.LogFilter outputFilter
 信息: Rs12"Hello World!"z
 ```
 >
@@ -145,10 +145,15 @@ START
 **客户端输出**
 >
 ```
-七月 02, 2016 11:32:19 上午 hprose.eample.filter.log.LogFilter outputFilter
+七月 02, 2016 11:32:19 上午 hprose.example.filter.log.LogFilter outputFilter
 信息: Cs5"hello"a1{s5"World"}z
-七月 02, 2016 11:32:19 上午 hprose.eample.filter.log.LogFilter inputFilter
+七月 02, 2016 11:32:19 上午 hprose.example.filter.log.LogFilter inputFilter
 信息: Rs12"Hello World!"z
 Hello World!
 ```
 >
+
+# 压缩传输
+
+上面的例子，我们只使用了一个过滤器。在本例中，我们展示多个过滤器组合使用的效果。
+
