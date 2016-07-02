@@ -412,3 +412,122 @@ public class MyFilterHandler implements FilterHandler {
 ## 跟踪调试
 
 下面我们来看一下 Hprose 过滤器中的跟踪调试的例子在这里如何实现。
+
+**LogHandler.java**
+```Java
+package hprose.example.filterhandler.log;
+
+import hprose.common.FilterHandler;
+import hprose.common.HproseContext;
+import hprose.common.NextFilterHandler;
+import hprose.util.StrUtil;
+import hprose.util.concurrent.Promise;
+import java.nio.ByteBuffer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class LogHandler implements FilterHandler {
+    private static final Logger logger = Logger.getLogger(LogHandler.class.getName());
+    @Override
+    public Object handle(ByteBuffer request, HproseContext context, NextFilterHandler next) throws Throwable {
+        logger.log(Level.INFO, StrUtil.toString(request));
+        Object response = next.handle(request, context);
+        if (Promise.isPromise(response)) {
+            ((Promise<ByteBuffer>)response).then(
+                (ByteBuffer data) -> logger.log(Level.INFO, StrUtil.toString(data))
+            );
+        }
+        else {
+            logger.log(Level.INFO, StrUtil.toString((ByteBuffer)response));
+        }
+        return response;
+    }
+}
+```
+
+**Server.java**
+```Java
+package hprose.example.filterhandler.log;
+
+import hprose.server.HproseTcpServer;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+public class Server {
+    public static String hello(String name) {
+        return "Hello " + name + "!";
+    }
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8086");
+        server.add("hello", Server.class);
+        server.beforeFilter.use(new LogHandler());
+        server.start();
+        System.out.println("START");
+        System.in.read();
+        server.stop();
+        System.out.println("STOP");
+    }
+}
+```
+
+**Client.java**
+```Java
+package hprose.example.filterhandler.log;
+
+import hprose.client.HproseClient;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+interface IHello {
+    String hello(String name);
+}
+public class Client {
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8086");
+        client.beforeFilter.use(new LogHandler());
+        IHello h = client.useService(IHello.class);
+        System.out.println(h.hello("World"));
+    }
+}
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+START
+七月 02, 2016 11:53:15 下午 hprose.example.filterhandler.log.LogHandler handle
+信息: Cs5"hello"a1{s5"World"}z
+七月 02, 2016 11:53:15 下午 hprose.example.filterhandler.log.LogHandler lambda$handle$0
+信息: Rs12"Hello World!"z
+```
+>
+
+**客户端输出**
+>
+```
+七月 02, 2016 11:53:15 下午 hprose.example.filterhandler.log.LogHandler handle
+信息: Cs5"hello"a1{s5"World"}z
+七月 02, 2016 11:53:15 下午 hprose.example.filterhandler.log.LogHandler handle
+信息: Rs12"Hello World!"z
+Hello World!
+```
+>
+
+这个结果跟使用 Hprose 过滤器的例子的结果一样。
+
+但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose 过滤器来要多一些。主要原因是在 Hprose 中间件中，对于响应值要判断是否是 `Promise` 对象，并要针对不同的情况做不同的处理。而 Hprose 过滤器则不需要。
+
+另外，因为这个例子中，我们没有使用过滤器功能，因此使用 `beforeFilter.use` 方法或者 `afterFilter.use` 方法添加中间件处理器效果都是一样的。
+
+但如果我们使用了过滤器的话，那么 `beforeFilter.use` 添加的中间件处理器的 `request` 数据是未经过过滤器处理的。过滤器的处理操作在 `next` 的最后一环中执行。`next` 返回的响应 `response` 是经过过滤器处理的。
+
+如果某个通过 `beforeFilter.use` 添加的中间件处理器跳过了 `next` 而直接返回了结果的话，则返回的 `response` 也是未经过过滤器处理的。而且如果某个 `beforeFilter.use` 添加的中间件处理器跳过了 `next`，不但过滤器不会执行，而且在它之后使用 `beforeFilter.use` 所添加的中间件处理器也不会执行，`afterFilter.use` 方法所添加的所有中间件处理器也都不会执行。
+
+而 `afterFilter.use` 添加的处理器所收到的 `request` 都是经过过滤器处理以后的，但它当中使用 `next` 方法返回的  `response` 是未经过过滤器处理的。
+
+下面，我们在来看一个结合了压缩过滤器和输入输出缓存中间件的例子。
+
+## 压缩、缓存、计时
+
