@@ -52,3 +52,103 @@ context 参数是调用的上下文对象，我们在服务器和客户端的介
                   | +-------+                 +-------+      +-------+ |
                   +----------------------------------------------------+
 ```
+
+# 跟踪调试
+
+有时候我们在调试过程中，可能会需要查看输入输出数据。用抓包工具抓取数据当然是一个办法，但是使用 过滤器可以更方便更直接的显示出输入输出数据。
+
+**LogFilter.java**
+```Java
+package hprose.eample.filter.log;
+
+import hprose.common.HproseContext;
+import hprose.common.HproseFilter;
+import hprose.util.StrUtil;
+import java.nio.ByteBuffer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class LogFilter implements HproseFilter {
+    private static final Logger logger = Logger.getLogger(LogFilter.class.getName());
+    @Override
+    public ByteBuffer inputFilter(ByteBuffer data, HproseContext context) {
+        logger.log(Level.INFO, StrUtil.toString(data));
+        return data;
+    }
+    @Override
+    public ByteBuffer outputFilter(ByteBuffer data, HproseContext context) {
+        logger.log(Level.INFO, StrUtil.toString(data));
+        return data;
+    }
+}
+```
+
+**Server.java**
+```Java
+package hprose.eample.filter.log;
+
+import hprose.server.HproseTcpServer;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+public class Server {
+    public static String hello(String name) {
+        return "Hello " + name + "!";
+    }
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8082");
+        server.add("hello", Server.class);
+        server.addFilter(new LogFilter());
+        server.start();
+        System.out.println("START");
+        System.in.read();
+        server.stop();
+        System.out.println("STOP");
+    }
+}
+```
+
+**Client.java**
+```Java
+package hprose.eample.filter.log;
+
+import hprose.client.HproseClient;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+interface IHello {
+    String hello(String name);
+}
+public class Client {
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8082");
+        client.addFilter(new LogFilter());
+        IHello h = client.useService(IHello.class);
+        System.out.println(h.hello("World"));
+    }
+}
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+START
+七月 02, 2016 11:32:19 上午 hprose.eample.filter.log.LogFilter inputFilter
+信息: Cs5"hello"a1{s5"World"}z
+七月 02, 2016 11:32:19 上午 hprose.eample.filter.log.LogFilter outputFilter
+信息: Rs12"Hello World!"z
+```
+>
+
+**客户端输出**
+>
+```
+七月 02, 2016 11:32:19 上午 hprose.eample.filter.log.LogFilter outputFilter
+信息: Cs5"hello"a1{s5"World"}z
+七月 02, 2016 11:32:19 上午 hprose.eample.filter.log.LogFilter inputFilter
+信息: Rs12"Hello World!"z
+Hello World!
+```
+>
