@@ -255,3 +255,6 @@ after invoke: hello, [World], Hello World!
 Hello World!
 ```
 >
+
+我们会注意到在 `LogHandler` 里面，我们对 `result` 做了一个判断，对 `Promise` 类型的结果我们做了特殊处理，但是对参数我们并没有做特殊处理，但是结果我们发现，参数值 `args` 在 `LogHandler` 的 `handle` 并不包含 `Promise` 的值，原因是 Hprose 内部已经对参数值处理过了。这样对于中间件编写就方便了很多，只需要对异步结果做特殊处理就可以了。
+
