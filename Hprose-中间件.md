@@ -219,8 +219,10 @@ public class Client {
         HproseClient client = HproseClient.create("tcp://127.0.0.1:8085");
         client.use(new LogHandler());
         IHello h = client.useService(IHello.class);
-        h.asyncHello("Async World").then((String result) -> System.out.println(result));
-        h.asyncHello(Promise.value("Async World")).then((String result) -> System.out.println(result));
+        h.asyncHello("Async World")
+         .then((String result) -> System.out.println(result));
+        h.asyncHello(Promise.value("Async World"))
+         .then((String result) -> System.out.println(result));
         System.out.println(h.hello("World"));
     }
 }
@@ -327,8 +329,10 @@ public class Client {
         userData.put("cache", true);
         InvokeSettings settings = new InvokeSettings();
         settings.setUserData(userData);
-        h.asyncHello("Cached Async World", settings).then((String result) -> System.out.println(result));
-        h.asyncHello(Promise.value("Cached Async World"), settings).then((String result) -> System.out.println(result));
+        h.asyncHello("Cached Async World", settings)
+         .then((String result) -> System.out.println(result));
+        h.asyncHello(Promise.value("Cached Async World"), settings)
+         .then((String result) -> System.out.println(result));
         System.out.println(h.hello("World"));
         System.out.println(h.hello("World"));
     }
