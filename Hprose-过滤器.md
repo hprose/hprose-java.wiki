@@ -434,3 +434,134 @@ START
 >
 
 在上面这个例子中我们还可以看到如何利用 `HproseContext` 来进行上下文信息的传递。
+
+最后让我们把这个这个运行时间统计的例子跟上面的压缩例子结合一下，可以看到更详细的时间统计。
+
+**Server.java**
+```Java
+package hprose.example.filter;
+
+import hprose.example.filter.compress.CompressFilter;
+import hprose.example.filter.compress.SizeFilter;
+import hprose.example.filter.stat.StatFilter;
+import hprose.server.HproseTcpServer;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+public class Server {
+    public static Object echo(Object obj) {
+        return obj;
+    }
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8083");
+        server.add("echo", Server.class);
+        server.addFilter(new StatFilter());
+        server.addFilter(new SizeFilter("Non compressed"));
+        server.addFilter(new CompressFilter());
+        server.addFilter(new SizeFilter("Compressed"));
+        server.addFilter(new StatFilter());
+        server.start();
+        System.out.println("START");
+        System.in.read();
+        server.stop();
+        System.out.println("STOP");
+    }
+}
+```
+
+**Client.java**
+```Java
+package hprose.example.filter;
+
+import hprose.client.HproseClient;
+import hprose.example.filter.compress.CompressFilter;
+import hprose.example.filter.compress.SizeFilter;
+import hprose.example.filter.stat.StatFilter;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+interface IEcho {
+    int[] echo(int[] obj);
+}
+public class Client {
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8083");
+        client.addFilter(new StatFilter());
+        client.addFilter(new SizeFilter("Non compressed"));
+        client.addFilter(new CompressFilter());
+        client.addFilter(new SizeFilter("Compressed"));
+        client.addFilter(new StatFilter());
+        IEcho h = client.useService(IEcho.class);
+        int n = 100000;
+        int[] value = new int[n];
+        for (int i = 0; i < n; ++i) {
+            value[i] = i;
+        }
+        System.out.println(h.echo(value).length);
+    }
+}
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+START
+七月 02, 2016 2:27:39 下午 hprose.example.filter.compress.SizeFilter inputFilter
+信息: Compressed input size: 213,178
+七月 02, 2016 2:27:39 下午 hprose.example.filter.compress.SizeFilter inputFilter
+信息: Non compressed input size: 688,893
+七月 02, 2016 2:27:39 下午 hprose.example.filter.stat.StatFilter stat
+信息: It takes 26 ms.
+七月 02, 2016 2:27:39 下午 hprose.example.filter.stat.StatFilter stat
+信息: It takes 119 ms.
+七月 02, 2016 2:27:39 下午 hprose.example.filter.compress.SizeFilter outputFilter
+信息: Non compressed output size: 688,881
+七月 02, 2016 2:27:39 下午 hprose.example.filter.compress.SizeFilter outputFilter
+信息: Compressed output size: 213,154
+七月 02, 2016 2:27:39 下午 hprose.example.filter.stat.StatFilter stat
+信息: It takes 144 ms.
+```
+>
+
+**客户端输出**
+>
+```
+七月 02, 2016 2:27:39 下午 hprose.example.filter.compress.SizeFilter outputFilter
+信息: Non compressed output size: 688,893
+七月 02, 2016 2:27:39 下午 hprose.example.filter.compress.SizeFilter outputFilter
+信息: Compressed output size: 213,178
+七月 02, 2016 2:27:39 下午 hprose.example.filter.stat.StatFilter stat
+信息: It takes 42 ms.
+七月 02, 2016 2:27:39 下午 hprose.example.filter.stat.StatFilter stat
+信息: It takes 251 ms.
+七月 02, 2016 2:27:39 下午 hprose.example.filter.compress.SizeFilter inputFilter
+信息: Compressed input size: 213,154
+七月 02, 2016 2:27:39 下午 hprose.example.filter.compress.SizeFilter inputFilter
+信息: Non compressed input size: 688,881
+七月 02, 2016 2:27:39 下午 hprose.example.filter.stat.StatFilter stat
+信息: It takes 255 ms.
+100000
+```
+>
+
+在这里，我们可以看到客户端和服务器端分别输出了三段用时。
+
+服务器端输出：
+
+第一个 26 ms 是解压缩输入数据的时间。
+
+第二个 119 ms 是第一个阶段用时 + 反序列化 + 调用 + 序列化的总时间。
+
+第三个 144 ms 是前两个阶段用时 + 压缩输出数据的时间。
+
+客户端输出：
+
+第一个 42 ms 是压缩输出数据的时间。
+
+第二个 251 ms 是第一个阶段用时 + 从客户端调用发出到服务器端返回数据的总时间。
+
+第三个 255 ms 是前两个阶段用时 + 解压缩输入数据的时间。
+
+看这个结果似乎序列化反序列化用时较长，实际上，如果你不关闭服务器的情况下，如果再运行一遍客户端，你会发现第二阶段用时会大大减少，大概有 10 倍的提升，主要原因是第一次运行时，需要加载很多类和进行初始化造成的。实际序列化和反序列化的用时总和比压缩时间要短很多。
