@@ -517,3 +517,169 @@ Hello World!
 
 ## 压缩、缓存、计时
 
+压缩我们使用过滤器一章的过滤器 [[CompressFilter.java|Hprose 过滤器#压缩传输]]，这里就不在列代码了。
+
+**SizeHandler.java**
+```Java
+package hprose.example.filterhandler.size;
+
+import hprose.common.FilterHandler;
+import hprose.common.HproseContext;
+import hprose.common.NextFilterHandler;
+import hprose.util.concurrent.Promise;
+import java.nio.ByteBuffer;
+
+public class SizeHandler implements FilterHandler {
+    private final String message;
+    public SizeHandler(String message) {
+        this.message = message;
+    }
+    @Override
+    public Promise<ByteBuffer> handle(ByteBuffer request, HproseContext context, NextFilterHandler next) {
+        System.out.println(message + " request size: " + request.remaining());
+        Promise<ByteBuffer> response = next.handle(request, context);
+        response.then((ByteBuffer data) -> {
+            System.out.println(message + " response size: " + data.remaining());
+        });
+        return response;
+    }
+}
+```
+
+**StatHandler.java**
+```Java
+package hprose.example.filterhandler.stat;
+
+import hprose.common.FilterHandler;
+import hprose.common.HproseContext;
+import hprose.common.NextFilterHandler;
+import hprose.util.concurrent.Promise;
+import java.nio.ByteBuffer;
+
+public class StatHandler implements FilterHandler {
+    private final String message;
+    public StatHandler(String message) {
+        this.message = message;
+    }
+    @Override
+    public Promise<ByteBuffer> handle(ByteBuffer request, HproseContext context, NextFilterHandler next) {
+        long start = System.currentTimeMillis();
+        Promise<ByteBuffer> response = next.handle(request, context);
+        response.whenComplete(() -> {
+           long end = System.currentTimeMillis();
+           System.out.println(message + ": It takes " + (end - start) + " ms.");
+        });
+        return response;
+    }
+}
+```
+
+**Server.java**
+```Java
+package hprose.example.filterhandler;
+
+import hprose.example.filter.compress.CompressFilter;
+import hprose.example.filterhandler.size.SizeHandler;
+import hprose.example.filterhandler.stat.StatHandler;
+import hprose.server.HproseTcpServer;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+public class Server {
+    public static Object echo(Object obj) {
+        return obj;
+    }
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseTcpServer server = new HproseTcpServer("tcp://0.0.0.0:8087");
+        server.add("echo", Server.class);
+        server.beforeFilter.use(new StatHandler("BeforeFilter"))
+                           .use(new SizeHandler("Compresssed"));
+        server.addFilter(new CompressFilter());
+        server.afterFilter.use(new StatHandler("AfterFilter"))
+                          .use(new SizeHandler("Non Compresssed"));
+        server.start();
+        System.out.println("START");
+        System.in.read();
+        server.stop();
+        System.out.println("STOP");
+    }
+}
+```
+
+**Client.java**
+```Java
+package hprose.example.filterhandler;
+
+import hprose.client.HproseClient;
+import hprose.common.InvokeSettings;
+import hprose.example.filter.compress.CompressFilter;
+import hprose.example.filterhandler.size.SizeHandler;
+import hprose.example.filterhandler.stat.StatHandler;
+import hprose.example.invokehandler.cache.CacheHandler;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.util.HashMap;
+import java.util.Map;
+
+interface IEcho {
+    int[] echo(int[] obj, InvokeSettings settings);
+}
+
+public class Client {
+    public static void main(String[] args) throws URISyntaxException, IOException {
+        HproseClient client = HproseClient.create("tcp://127.0.0.1:8087");
+        client.use(new CacheHandler());
+        client.beforeFilter.use(new StatHandler("BeforeFilter"))
+                           .use(new SizeHandler("Non compresssed"));
+        client.addFilter(new CompressFilter());
+        client.afterFilter.use(new StatHandler("AfterFilter"))
+                          .use(new SizeHandler("Compresssed"));
+
+        IEcho h = client.useService(IEcho.class);
+        int n = 100000;
+        int[] value = new int[n];
+        for (int i = 0; i < n; ++i) {
+            value[i] = i;
+        }
+        Map<String, Object> userData = new HashMap<>();
+        userData.put("cache", true);
+        InvokeSettings settings = new InvokeSettings();
+        settings.setUserData(userData);
+        System.out.println(h.echo(value, settings).length);
+        System.out.println(h.echo(value, settings).length);
+    }
+}
+```
+
+分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+START
+Compresssed request size: 213178
+Non Compresssed request size: 688893
+Non Compresssed response size: 688881
+AfterFilter: It takes 107 ms.
+Compresssed response size: 213154
+BeforeFilter: It takes 142 ms.
+```
+>
+
+**客户端输出**
+>
+```
+Non compresssed request size: 688893
+Compresssed request size: 213178
+Compresssed response size: 213154
+AfterFilter: It takes 211 ms.
+Non compresssed response size: 688881
+BeforeFilter: It takes 239 ms.
+100000
+100000
+```
+>
+
+我们可以看到两次的执行结果都出来了，但是中间件的输出内容只有一次。原因就是第二次执行时，`cachehandler` 将缓存的结果直接返回了。因此后面所有的步骤就都略过了。
+
+通过这个例子，我们可以看出，将 Hprose 中间件和 Hprose 过滤器结合，可以实现非常强大的扩展功能。如果你有什么特殊的需求，直接使用 Hprose 无法实现的话，就考虑一下是否可以添加几个 Hprose 中间件和 Hprose 过滤器吧。
