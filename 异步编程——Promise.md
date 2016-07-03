@@ -17,6 +17,8 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 * `Action`
 * `Func`
 * `AsyncFunc`
+* `Call`
+* `AsyncCall`
 * `Thenable`
 * `Rejector`
 * `Resolver`
@@ -37,6 +39,8 @@ Hprose for Java 的 `Promise` 实现在 `hprose.util.concurrent` 包中，该包
 * `State`
 
 其中，`Callback` 是一个空接口，它是 `Action`，`Func` 和 `AsyncFunc` 的父接口，`Action` 表示一个有参数无返回值的回调函数，`Func` 表示一个有参数有返回值的回调函数，`AsyncFunc` 跟 `Func` 类似，但是返回值是 `Promise` 对象。
+
+`Call` 跟 `java.util.concurrent.Callable` 类似，只是抛出异常声明为 `Throwable`。`AsynCall` 跟 `Call` 类似，但是返回值是 `Promise` 对象。
 
 `Thenable` 接口包含有一个 `then` 方法，`Promise` 类是 `Thenable` 接口的一个实现。
 
@@ -87,12 +91,12 @@ package hprose.example.promise;
 
 import hprose.util.concurrent.Action;
 import hprose.util.concurrent.Promise;
-import java.util.concurrent.Callable;
+import hprose.util.concurrent.Call;
 
 public class Exam1 {
     public static void main(String[] args) {
-        Promise<String> promise = new Promise<String>(new Callable<String>() {
-            public String call() throws Exception {
+        Promise<String> promise = new Promise<String>(new Call<String>() {
+            public String call() throws Throwable {
                 return "hprose";
             }
         });
@@ -135,12 +139,12 @@ package hprose.example.promise;
 
 import hprose.util.concurrent.Action;
 import hprose.util.concurrent.Promise;
-import java.util.concurrent.Callable;
+import hprose.util.concurrent.Call;
 
 public class Exam2 {
     public static void main(String[] args) {
-        Promise<?> promise = new Promise(new Callable() {
-            public Object call() throws Exception {
+        Promise<?> promise = new Promise(new Call() {
+            public Object call() throws Throwable {
                 throw new Exception("hprose");
             }
         });
@@ -355,13 +359,13 @@ package hprose.example.promise;
 
 import hprose.util.concurrent.Action;
 import hprose.util.concurrent.Promise;
-import java.util.concurrent.Callable;
+import hprose.util.concurrent.Call;
 
 public class Exam6 {
     public static void async() {
         System.out.println("before Promise constructor");
-        Promise<String> promise = new Promise<String>(new Callable<String>() {
-            public String call() throws Exception {
+        Promise<String> promise = new Promise<String>(new Call<String>() {
+            public String call() throws Throwable {
                 Thread.sleep(100);
                 System.out.println("running Promise constructor");
                 return "promise from Promise constructor";
@@ -376,8 +380,8 @@ public class Exam6 {
     }
     public static void sync() {
         System.out.println("before Promise.sync");
-        Promise<String> promise = Promise.sync(new Callable<String>() {
-            public String call() throws Exception {
+        Promise<String> promise = Promise.sync(new Call<String>() {
+            public String call() throws Throwable {
                 Thread.sleep(100);
                 System.out.println("running Promise.sync");
                 return "promise from Promise.sync";
@@ -464,7 +468,7 @@ Promise.delayed(long duration, final Object value)
 
 方法。
 
-`delayed` 方法的第一个参数 `duration` 是一个延时时长，第二个参数 `timeunit` 是延时单位，如果省略默认为毫秒。最后一个参数 `value` 既可以是一个 `Callable` 的回调，也可以是一个其它类型的值（包括 `promise` 对象）。当 `value` 不是函数时，在延时之后，直接将 `value` 设置为 `promise` 对象的值。
+`delayed` 方法的第一个参数 `duration` 是一个延时时长，第二个参数 `timeunit` 是延时单位，如果省略默认为毫秒。最后一个参数 `value` 既可以是一个 `Call` 或 `AsyncCall` 的回调，也可以是一个其它类型的值（包括 `promise` 对象）。当 `value` 不是函数时，在延时之后，直接将 `value` 设置为 `promise` 对象的值。
 
 例如（为了代码简洁，后面代码一律采用 Java8 的形式）：
 
