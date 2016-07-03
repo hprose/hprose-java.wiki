@@ -111,7 +111,7 @@ Hprose 中间件的顺序执行是按照添加的前后顺序执行的，假设�
 
 ```Java
 public interface InvokeHandler {
-    Object handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) throws Throwable;
+    Promise<Object> handle(String name, Object[] args, HproseContext context, NextInvokeHandler next);
 }
 ```
 
@@ -119,9 +119,9 @@ public interface InvokeHandler {
 
 ```Java
 public class MyInvokeHandler implements InvokeHandler {
-    public Object handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) throws Throwable {
+    public Promise<Object> handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) {
         ...
-        Object result = next.handle(name, args, context);
+        Promise<Object> result = next.handle(name, args, context);
         ...
         return result;
     }
@@ -156,16 +156,12 @@ public class LogHandler implements InvokeHandler {
     private void printAfterInvoke(String name, Object[] args, Object result) {
         System.out.println("after invoke: " + name + ", " + Arrays.deepToString(args) + ", " + result);
     }
+
     @Override
-    public Object handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) throws Throwable {
+    public Promise<Object> handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) {
         System.out.println("before invoke: " + name + ", " + Arrays.deepToString(args));
-        Object result = next.handle(name, args, context);
-        if (Promise.isPromise(result)) {
-            ((Promise<Object>)result).then((Object value) -> printAfterInvoke(name, args, value));
-        }
-        else {
-            printAfterInvoke(name, args, result);
-        }
+        Promise<Object> result = next.handle(name, args, context);
+        result.then((Object value) -> printAfterInvoke(name, args, value));
         return result;
     }
 }
@@ -258,7 +254,7 @@ Hello World!
 ```
 >
 
-我们会注意到在 `LogHandler` 里面，我们对 `result` 做了一个判断，对 `Promise` 类型的结果我们做了特殊处理，但是对参数我们并没有做特殊处理，但是结果我们发现，参数值 `args` 在 `LogHandler` 的 `handle` 并不包含 `Promise` 的值，原因是 Hprose 客户端内部已经对参数值处理过了。这样对于中间件编写就方便了很多，只需要对异步结果做特殊处理就可以了。
+我们会注意到在 `LogHandler` 里面，`result` 是一个 `Promise` 类型对象，但参数值 `args` 在 `LogHandler` 的 `handle` 并不包含 `Promise` 的值，原因是 Hprose 内部已经对参数值处理过了。这样对于中间件编写就方便了很多，只需要处理异步结果就可以了。
 
 ## 缓存调用
 
@@ -271,14 +267,15 @@ package hprose.example.invokehandler.cache;
 import hprose.common.HproseContext;
 import hprose.common.InvokeHandler;
 import hprose.common.NextInvokeHandler;
+import hprose.util.concurrent.Promise;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class CacheHandler implements InvokeHandler {
-    private final Map<String, Map<String, Object>> cache = new ConcurrentHashMap<>();
+    private final Map<String, Map<String, Promise<Object>>> cache = new ConcurrentHashMap<>();
     @Override
-    public Object handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) throws Throwable {
+    public Promise<Object> handle(String name, Object[] args, HproseContext context, NextInvokeHandler next) {
         if (context.getBoolean("cache")) {
             String key = Arrays.deepToString(args);
             if (cache.containsKey(name)) {
@@ -289,7 +286,7 @@ public class CacheHandler implements InvokeHandler {
             else {
                 cache.put(name, new ConcurrentHashMap<>());
             }
-            Object result = next.handle(name, args, context);
+            Promise<Object> result = next.handle(name, args, context);
             cache.get(name).put(key, result);
             return result;
         }
@@ -384,7 +381,7 @@ Hello World!
 
 ```Java
 public interface FilterHandler {
-    Object handle(ByteBuffer request, HproseContext context, NextFilterHandler next) throws Throwable;
+    Promise<ByteBuffer> handle(ByteBuffer request, HproseContext context, NextFilterHandler next);
 }
 ```
 
@@ -392,9 +389,9 @@ public interface FilterHandler {
 
 ```Java
 public class MyFilterHandler implements FilterHandler {
-    public Object handle(ByteBuffer request, HproseContext context, NextFilterHandler next) throws Throwable {
+    public Promise<ByteBuffer> handle(ByteBuffer request, HproseContext context, NextFilterHandler next) {
         ...
-        Object response = next.handle(request, context);
+        Promise<ByteBuffer> response = next.handle(request, context);
         ...
         return response;
     }
@@ -407,7 +404,7 @@ public class MyFilterHandler implements FilterHandler {
 
 `next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
 
-`next` 的返回值 `response` 是返回的响应数据。对于客户端来说，它是输入数据。对于服务器端来说，它是输出数据。它可以是 `ByteBuffer` 类型的数据，也可以是 `Promise<ByteBuffer>` 类型，但不能是其它类型。
+`next` 的返回值 `response` 是返回的响应数据。对于客户端来说，它是输入数据。对于服务器端来说，它是输出数据。
 
 ## 跟踪调试
 
@@ -429,17 +426,10 @@ import java.util.logging.Logger;
 public class LogHandler implements FilterHandler {
     private static final Logger logger = Logger.getLogger(LogHandler.class.getName());
     @Override
-    public Object handle(ByteBuffer request, HproseContext context, NextFilterHandler next) throws Throwable {
+    public Promise<ByteBuffer> handle(ByteBuffer request, HproseContext context, NextFilterHandler next) {
         logger.log(Level.INFO, StrUtil.toString(request));
-        Object response = next.handle(request, context);
-        if (Promise.isPromise(response)) {
-            ((Promise<ByteBuffer>)response).then(
-                (ByteBuffer data) -> logger.log(Level.INFO, StrUtil.toString(data))
-            );
-        }
-        else {
-            logger.log(Level.INFO, StrUtil.toString((ByteBuffer)response));
-        }
+        Promise<ByteBuffer> response = next.handle(request, context);
+        response.then((ByteBuffer data) -> logger.log(Level.INFO, StrUtil.toString(data)));
         return response;
     }
 }
@@ -517,7 +507,7 @@ Hello World!
 
 这个结果跟使用 Hprose 过滤器的例子的结果一样。
 
-但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose 过滤器来要多一些。主要原因是在 Hprose 中间件中，对于响应值要判断是否是 `Promise` 对象，并要针对不同的情况做不同的处理。而 Hprose 过滤器则不需要。
+但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose 过滤器来要多一些。主要原因是在 Hprose 中间件中，`next` 的返回值为 `Promise` 对象，需要异步处理，而 Hprose 过滤器只需要同步处理就可以了。
 
 另外，因为这个例子中，我们没有使用过滤器功能，因此使用 `beforeFilter.use` 方法或者 `afterFilter.use` 方法添加中间件处理器效果都是一样的。
 
