@@ -86,8 +86,8 @@ public final void setFailswitch(boolean failswitch);
 ## idempotent 属性
 
 ```Java
-public final boolean isIdempontent();
-public final void setIdempontent(boolean idempontent);
+public final boolean isIdempotent();
+public final void setIdempotent(boolean idempotent);
 ```
 该属性默认值为 `false`。
 
