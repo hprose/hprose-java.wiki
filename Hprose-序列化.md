@@ -977,7 +977,7 @@ public final Double readDoubleObject() throws IOException
 ## readEnum 方法
 
 ```Java
-public final <T> T readEnum(Class<T> type) throws IOException;
+public final <T extends Enum<T>> T readEnum(Class<T> type) throws IOException;
 ```
 
 从当前数据流中反序列化一个枚举类型结果并返回。
