@@ -1339,67 +1339,6 @@ public final byte[][] readBytesArray() throws IOException;
 
 如果反序列化过程中发生错误，则会抛出异常。
 
-## readOtherTypeArray 方法
-
-```Java
-public final <T> T[] readOtherTypeArray(Class<T> componentClass, Type componentType) throws IOException;
-```
-
-从当前数据流中反序列化一个 `T[]` 类型结果并返回。
-
-如果反序列化过程中发生错误，则会抛出异常。
-
-## readAtomicReference 方法
-
-```Java
-public final AtomicReference<?> readAtomicReference(Type type) throws IOException;
-```
-
-从当前数据流中反序列化一个 `AtomicReference` 类型结果并返回。
-
-如果反序列化过程中发生错误，则会抛出异常。
-
-## readAtomicReferenceArray 方法
-
-```Java
-public final <T> AtomicReferenceArray<T> readAtomicReferenceArray(Class<T> componentClass, Type componentType) throws IOException;
-```
-
-从当前数据流中反序列化一个 `AtomicReferenceArray<T>` 类型结果并返回。
-
-如果反序列化过程中发生错误，则会抛出异常。
-
-## readCollection 方法
-
-```Java
-public final Collection readCollection(Class<?> cls, Type type) throws IOException;
-```
-
-从当前数据流中反序列化一个 `Collection` 类型结果并返回。
-
-如果反序列化过程中发生错误，则会抛出异常。
-
-## readMap 方法
-
-```Java
-public final Map readMap(Class<?> cls, Type type) throws IOException;
-public final <K, V> Map<K, V> readMap(Class<?> cls, Class<K> keyClass, Class<V> valueClass, Type keyType, Type valueType) throws IOException;
-```
-
-从当前数据流中反序列化一个 `Map` 类型结果并返回。
-
-如果反序列化过程中发生错误，则会抛出异常。
-
-## readObject 方法
-
-```Java
-public final Object readObject(Class<?> type) throws IOException;
-```
-
-从当前数据流中反序列化一个 `Object` 类型结果并返回。
-
-如果反序列化过程中发生错误，则会抛出异常。
-
 # HproseFormatter 类
 
 该类是个静态类，只有两个方法，序列化和反序列化。
