@@ -313,7 +313,7 @@ public ServletContext getApplication();
 
 # TcpContext 类
 
-`HttpContext` 类的功能是提供了一个存取 TCP 服务信息的上下文。
+`TcpContext` 类的功能是提供了一个存取 TCP 服务信息的上下文。
 
 ## getSocketChannel 方法
 
