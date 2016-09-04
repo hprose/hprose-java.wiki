@@ -931,7 +931,7 @@ public final HproseService add(Class<?> type, HproseResultMode mode, boolean sim
 
 `add` 有许多的重载形式。它其实是 `HproseMethods` 上的 `addMethod`, `addMethods`, `addIntanceMethods`, `addStaticMethods` 四个方法的简写，参数跟这四个的参数完全一致，只是不再区分方法名。对于记不住该用哪个方法名的用户，直接使用 `add` 是个不错的方式。
 
-#### addMissingMethod 方法
+## addMissingMethod 方法
 
 ```Java
 public HproseService addMissingMethod(String methodName, Object obj) throws NoSuchMethodException;
@@ -949,7 +949,7 @@ public HproseService addMissingMethod(String methodName, Class<?> type, HproseRe
 
 跟 `HproseMethods` 上的 `addMissingMethod` 功能一样。
 
-#### remove 方法
+## remove 方法
 
 ```Java
 public HproseService remove(String alias);
