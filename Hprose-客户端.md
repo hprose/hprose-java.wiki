@@ -23,15 +23,15 @@ public HproseHttpClient();
 public HproseHttpClient(String uri);
 public HproseHttpClient(HproseMode mode);
 public HproseHttpClient(String uri, HproseMode mode);
-public HproseHttpClient(String[] uris);
-public HproseHttpClient(String[] uris, HproseMode mode);
+public HproseHttpClient(String[] uriList);
+public HproseHttpClient(String[] uriList, HproseMode mode);
 ```
 
 `HproseTcpClient` 构造器参数跟上面的 `HproseHttpClient` 参数相同，这里就不在单独列出了。
 
 使用无参构造器创建的客户端，在进行调用前，需要先调用 `useService` 方法初始化服务器地址。
 
-`uri` 和 `uris` 参数是服务器的地址，可以填写一个，也可以填写一组。当填写一组服务器时，客户端会从这些地址当中随机选择一个作为服务地址。因此需要保证这些地址发布的都是完全相同的服务。另外需要注意，当使用 `HproseHttpClient` 构造器时，地址必须为 `http://` 或 `https://` 开头的地址。而当使用 `HproseTcpClient` 构造器时，地址必须为 `tcp://`, `tcp4://` 或 `tcp6://` 开头的地址。
+`uri` 和 `uriList` 参数是服务器的地址，可以填写一个，也可以填写一组。当填写一组服务器时，客户端会从这些地址当中随机选择一个作为服务地址。因此需要保证这些地址发布的都是完全相同的服务。另外需要注意，当使用 `HproseHttpClient` 构造器时，地址必须为 `http://` 或 `https://` 开头的地址。而当使用 `HproseTcpClient` 构造器时，地址必须为 `tcp://`, `tcp4://` 或 `tcp6://` 开头的地址。
 
 `mode` 参数表示在数据传输时，对于对象序列化采用何种方式，默认是采用 `MemberMode` 进行序列化，通常不需要修改该设置。
 
@@ -40,7 +40,7 @@ public HproseHttpClient(String[] uris, HproseMode mode);
 ```Java
 public static HproseClient create(String uri) throws IOException, URISyntaxException;
 public static HproseClient create(String uri, HproseMode mode) throws IOException, URISyntaxException;
-public static HproseClient create(String[] uris, HproseMode mode) throws IOException, URISyntaxException;
+public static HproseClient create(String[] uriList, HproseMode mode) throws IOException, URISyntaxException;
 ```
 
 工厂方法可以直接在 `HproseClient` 类上调用，它会根据服务器地址来确定创建什么类型的客户端。如果你需要针对具体传输协议进行一些相关设置，可以将返回值类型转换为 `HproseHttpClient` 或 `HproseTcpClient` 进行操作。
@@ -48,6 +48,16 @@ public static HproseClient create(String[] uris, HproseMode mode) throws IOExcep
 当指定一组服务器地址时，需要保证它们的底层传输协议是相同的，服务也是完全相同的。
 
 # 客户端属性
+
+## uriList 属性
+
+```Java
+public List<String> getUriList();
+public void setUriList(List<String> uriList);
+public void setUriList(String[] uriList);
+```
+
+获取或设置服务器列表。
 
 ## id 属性
 
@@ -82,6 +92,16 @@ public final void setFailswitch(boolean failswitch);
 该属性表示当前客户端在因网络原因调用失败时是否自动切换服务地址。当客户端服务地址仅设置一个时，不管该属性值为何，都不会切换地址。
 
 你也可以针对某个调用进行单独设置。
+
+## failround 属性
+
+```Java
+public final int getFailround();
+```
+
+该属性初始值为 `0`。
+
+当调用中发生服务地址切换时，如果服务列表中所有的服务地址都切换过一遍之后，该属性值会加 `1`。你可以根据该属性来决定是否更新服务列表。更新服务列表可以使用 `setUriList` 方法。
 
 ## idempotent 属性
 
@@ -177,13 +197,13 @@ public final boolean removeFilter(HproseFilter filter);
 
 ```Java
 public final void useService(String uri);
-public final void useService(String[] uris);
+public final void useService(String[] uriList);
 public final <T> T useService(Class<T> type);
 public final <T> T useService(Class<T> type, String ns);
 public final <T> T useService(String uri, Class<T> type);
 public final <T> T useService(String uri, Class<T> type, String ns);
-public final <T> T useService(String[] uris, Class<T> type);
-public final <T> T useService(String[] uris, Class<T> type, String ns);
+public final <T> T useService(String[] uriList, Class<T> type);
+public final <T> T useService(String[] uriList, Class<T> type, String ns);
 ```
 
 该方法有两个用处：
@@ -191,7 +211,7 @@ public final <T> T useService(String[] uris, Class<T> type, String ns);
 1. 设置服务器地址
 2. 获取远程服务代理对象
 
-当参数中包含有服务地址 `uri` 或 `uris` 时，会设置服务器地址。
+当参数中包含有服务地址 `uri` 或 `uriList` 时，会设置服务器地址。
 
 当参数中包含有远程服务代理接口类型时，会返回远程服务代理对象。另外，当获取远程服务代理对象时，还可以同时设置该对象的名称空间（`ns` 参数），当设置了该参数时，每次发起远程调用，都会自动在调用时，添加 `ns` + "_" 这样的前缀。例如：
 
