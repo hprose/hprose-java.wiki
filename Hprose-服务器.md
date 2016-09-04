@@ -638,6 +638,15 @@ public Object missingMethod(String name, Object[] args);
 
 第二个参数表示客户端调用时传入的参数列表。例如客户端如果传入两个参数，则 `args` 的数组长度为 2，客户端的第一个参数为 `args` 的第一个元素，第二个参数为 `args` 的第二个元素。如果客户端调用的方法没有参数，则 `args` 为长度为 0 的数组。
 
+
+#### remove 方法
+
+```Java
+public void remove(String alias);
+```
+
+该方法与 add 功能相反。使用该方法可以移除已经发布的函数，方法或者推送主题。该方法的参数为发布的远程方法的别名。
+ 
 现在，您对 `HproseMethods` 的以上方法应该有一定程度的认识了，下面我们再结合 `HproseServlet` 的 `setGlobalMethods` 方法来看一下如何实际应用它们。
 
 ### setGlobalMethods 方法
@@ -787,137 +796,137 @@ public final boolean removeFilter(HproseFilter filter);
 ## add 方法
 
 ```java
-public final void add(Method method, Object obj, String aliasName);
-public final void add(Method method, Object obj, String aliasName, HproseResultMode mode);
-public final void add(Method method, Object obj, String aliasName, boolean simple);
-public final void add(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple);
-public final void add(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(Method method, Object obj, String aliasName);
+public final HproseService add(Method method, Object obj, String aliasName, HproseResultMode mode);
+public final HproseService add(Method method, Object obj, String aliasName, boolean simple);
+public final HproseService add(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple);
+public final HproseService add(Method method, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(Method method, Object obj);
-public final void add(Method method, Object obj, HproseResultMode mode);
-public final void add(Method method, Object obj, boolean simple);
-public final void add(Method method, Object obj, HproseResultMode mode, boolean simple);
-public final void add(Method method, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(Method method, Object obj);
+public final HproseService add(Method method, Object obj, HproseResultMode mode);
+public final HproseService add(Method method, Object obj, boolean simple);
+public final HproseService add(Method method, Object obj, HproseResultMode mode, boolean simple);
+public final HproseService add(Method method, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
 
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, boolean simple) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, String aliasName, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
 
-public final void add(String methodName, Object obj, Class<?>[] paramTypes) throws NoSuchMethodException;
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode) throws NoSuchMethodException;
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, boolean simple) throws NoSuchMethodException;
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
-public final void add(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, boolean simple) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public final HproseService add(String methodName, Object obj, Class<?>[] paramTypes, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
 
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes) throws NoSuchMethodException;
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode) throws NoSuchMethodException;
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, boolean simple) throws NoSuchMethodException;
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
-public final void add(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, boolean simple) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public final HproseService add(String methodName, Class<?> type, Class<?>[] paramTypes, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
 
-public final void add(String methodName, Object obj, String aliasName);
-public final void add(String methodName, Object obj, String aliasName, HproseResultMode mode);
-public final void add(String methodName, Object obj, String aliasName, boolean simple);
-public final void add(String methodName, Object obj, String aliasName, HproseResultMode mode, boolean simple);
-public final void add(String methodName, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String methodName, Object obj, String aliasName);
+public final HproseService add(String methodName, Object obj, String aliasName, HproseResultMode mode);
+public final HproseService add(String methodName, Object obj, String aliasName, boolean simple);
+public final HproseService add(String methodName, Object obj, String aliasName, HproseResultMode mode, boolean simple);
+public final HproseService add(String methodName, Object obj, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String methodName, Class<?> type, String aliasName);
-public final void add(String methodName, Class<?> type, String aliasName, HproseResultMode mode);
-public final void add(String methodName, Class<?> type, String aliasName, boolean simple);
-public final void add(String methodName, Class<?> type, String aliasName, HproseResultMode mode, boolean simple);
-public final void add(String methodName, Class<?> type, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String methodName, Class<?> type, String aliasName);
+public final HproseService add(String methodName, Class<?> type, String aliasName, HproseResultMode mode);
+public final HproseService add(String methodName, Class<?> type, String aliasName, boolean simple);
+public final HproseService add(String methodName, Class<?> type, String aliasName, HproseResultMode mode, boolean simple);
+public final HproseService add(String methodName, Class<?> type, String aliasName, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String methodName, Object obj);
-public final void add(String methodName, Object obj, HproseResultMode mode);
-public final void add(String methodName, Object obj, boolean simple);
-public final void add(String methodName, Object obj, HproseResultMode mode, boolean simple);
-public final void add(String methodName, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String methodName, Object obj);
+public final HproseService add(String methodName, Object obj, HproseResultMode mode);
+public final HproseService add(String methodName, Object obj, boolean simple);
+public final HproseService add(String methodName, Object obj, HproseResultMode mode, boolean simple);
+public final HproseService add(String methodName, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String methodName, Class<?> type);
-public final void add(String methodName, Class<?> type, HproseResultMode mode);
-public final void add(String methodName, Class<?> type, boolean simple);
-public final void add(String methodName, Class<?> type, HproseResultMode mode, boolean simple);
-public final void add(String methodName, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String methodName, Class<?> type);
+public final HproseService add(String methodName, Class<?> type, HproseResultMode mode);
+public final HproseService add(String methodName, Class<?> type, boolean simple);
+public final HproseService add(String methodName, Class<?> type, HproseResultMode mode, boolean simple);
+public final HproseService add(String methodName, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String[] methodNames, Object obj, String[] aliasNames);
-public final void add(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode);
-public final void add(String[] methodNames, Object obj, String[] aliasNames, boolean simple);
-public final void add(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode, boolean simple);
-public final void add(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String[] methodNames, Object obj, String[] aliasNames);
+public final HproseService add(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode);
+public final HproseService add(String[] methodNames, Object obj, String[] aliasNames, boolean simple);
+public final HproseService add(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode, boolean simple);
+public final HproseService add(String[] methodNames, Object obj, String[] aliasNames, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String[] methodNames, Object obj, String aliasPrefix);
-public final void add(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode);
-public final void add(String[] methodNames, Object obj, String aliasPrefix, boolean simple);
-public final void add(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode, boolean simple);
-public final void add(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String[] methodNames, Object obj, String aliasPrefix);
+public final HproseService add(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode);
+public final HproseService add(String[] methodNames, Object obj, String aliasPrefix, boolean simple);
+public final HproseService add(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode, boolean simple);
+public final HproseService add(String[] methodNames, Object obj, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String[] methodNames, Object obj);
-public final void add(String[] methodNames, Object obj, HproseResultMode mode);
-public final void add(String[] methodNames, Object obj, boolean simple);
-public final void add(String[] methodNames, Object obj, HproseResultMode mode, boolean simple);
-public final void add(String[] methodNames, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String[] methodNames, Object obj);
+public final HproseService add(String[] methodNames, Object obj, HproseResultMode mode);
+public final HproseService add(String[] methodNames, Object obj, boolean simple);
+public final HproseService add(String[] methodNames, Object obj, HproseResultMode mode, boolean simple);
+public final HproseService add(String[] methodNames, Object obj, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String[] methodNames, Class<?> type, String[] aliasNames);
-public final void add(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode);
-public final void add(String[] methodNames, Class<?> type, String[] aliasNames, boolean simple);
-public final void add(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode, boolean simple);
-public final void add(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String[] methodNames, Class<?> type, String[] aliasNames);
+public final HproseService add(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode);
+public final HproseService add(String[] methodNames, Class<?> type, String[] aliasNames, boolean simple);
+public final HproseService add(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode, boolean simple);
+public final HproseService add(String[] methodNames, Class<?> type, String[] aliasNames, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String[] methodNames, Class<?> type, String aliasPrefix);
-public final void add(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode);
-public final void add(String[] methodNames, Class<?> type, String aliasPrefix, boolean simple);
-public final void add(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
-public final void add(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String[] methodNames, Class<?> type, String aliasPrefix);
+public final HproseService add(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode);
+public final HproseService add(String[] methodNames, Class<?> type, String aliasPrefix, boolean simple);
+public final HproseService add(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
+public final HproseService add(String[] methodNames, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(String[] methodNames, Class<?> type);
-public final void add(String[] methodNames, Class<?> type, HproseResultMode mode);
-public final void add(String[] methodNames, Class<?> type, boolean simple);
-public final void add(String[] methodNames, Class<?> type, HproseResultMode mode, boolean simple);
-public final void add(String[] methodNames, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(String[] methodNames, Class<?> type);
+public final HproseService add(String[] methodNames, Class<?> type, HproseResultMode mode);
+public final HproseService add(String[] methodNames, Class<?> type, boolean simple);
+public final HproseService add(String[] methodNames, Class<?> type, HproseResultMode mode, boolean simple);
+public final HproseService add(String[] methodNames, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(Object obj, Class<?> type, String aliasPrefix);
-public final void add(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode);
-public final void add(Object obj, Class<?> type, String aliasPrefix, boolean simple);
-public final void add(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
-public final void add(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(Object obj, Class<?> type, String aliasPrefix);
+public final HproseService add(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode);
+public final HproseService add(Object obj, Class<?> type, String aliasPrefix, boolean simple);
+public final HproseService add(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
+public final HproseService add(Object obj, Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(Object obj, Class<?> type);
-public final void add(Object obj, Class<?> type, HproseResultMode mode);
-public final void add(Object obj, Class<?> type, boolean simple);
-public final void add(Object obj, Class<?> type, HproseResultMode mode, boolean simple);
-public final void add(Object obj, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(Object obj, Class<?> type);
+public final HproseService add(Object obj, Class<?> type, HproseResultMode mode);
+public final HproseService add(Object obj, Class<?> type, boolean simple);
+public final HproseService add(Object obj, Class<?> type, HproseResultMode mode, boolean simple);
+public final HproseService add(Object obj, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(Object obj, String aliasPrefix);
-public final void add(Object obj, String aliasPrefix, HproseResultMode mode);
-public final void add(Object obj, String aliasPrefix, boolean simple);
-public final void add(Object obj, String aliasPrefix, HproseResultMode mode, boolean simple);
-public final void add(Object obj, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(Object obj, String aliasPrefix);
+public final HproseService add(Object obj, String aliasPrefix, HproseResultMode mode);
+public final HproseService add(Object obj, String aliasPrefix, boolean simple);
+public final HproseService add(Object obj, String aliasPrefix, HproseResultMode mode, boolean simple);
+public final HproseService add(Object obj, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(Object obj);
-public final void add(Object obj, HproseResultMode mode);
-public final void add(Object obj, boolean simple);
-public final void add(Object obj, HproseResultMode mode, boolean simple);
-public final void add(Object obj, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(Object obj);
+public final HproseService add(Object obj, HproseResultMode mode);
+public final HproseService add(Object obj, boolean simple);
+public final HproseService add(Object obj, HproseResultMode mode, boolean simple);
+public final HproseService add(Object obj, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(Class<?> type, String aliasPrefix);
-public final void add(Class<?> type, String aliasPrefix, HproseResultMode mode);
-public final void add(Class<?> type, String aliasPrefix, boolean simple);
-public final void add(Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
-public final void add(Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(Class<?> type, String aliasPrefix);
+public final HproseService add(Class<?> type, String aliasPrefix, HproseResultMode mode);
+public final HproseService add(Class<?> type, String aliasPrefix, boolean simple);
+public final HproseService add(Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple);
+public final HproseService add(Class<?> type, String aliasPrefix, HproseResultMode mode, boolean simple, boolean oneway);
 
-public final void add(Class<?> type);
-public final void add(Class<?> type, HproseResultMode mode);
-public final void add(Class<?> type, boolean simple);
-public final void add(Class<?> type, HproseResultMode mode, boolean simple);
-public final void add(Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
+public final HproseService add(Class<?> type);
+public final HproseService add(Class<?> type, HproseResultMode mode);
+public final HproseService add(Class<?> type, boolean simple);
+public final HproseService add(Class<?> type, HproseResultMode mode, boolean simple);
+public final HproseService add(Class<?> type, HproseResultMode mode, boolean simple, boolean oneway);
 ```
 
 `add` 有许多的重载形式。它其实是 `HproseMethods` 上的 `addMethod`, `addMethods`, `addIntanceMethods`, `addStaticMethods` 四个方法的简写，参数跟这四个的参数完全一致，只是不再区分方法名。对于记不住该用哪个方法名的用户，直接使用 `add` 是个不错的方式。
@@ -925,20 +934,28 @@ public final void add(Class<?> type, HproseResultMode mode, boolean simple, bool
 #### addMissingMethod 方法
 
 ```Java
-public void addMissingMethod(String methodName, Object obj) throws NoSuchMethodException;
-public void addMissingMethod(String methodName, Object obj, HproseResultMode mode) throws NoSuchMethodException;
-public void addMissingMethod(String methodName, Object obj, boolean simple) throws NoSuchMethodException;
-public void addMissingMethod(String methodName, Object obj, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
-public void addMissingMethod(String methodName, Object obj, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Object obj) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Object obj, HproseResultMode mode) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Object obj, boolean simple) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Object obj, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Object obj, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
 
-public void addMissingMethod(String methodName, Class<?> type) throws NoSuchMethodException;
-public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode) throws NoSuchMethodException;
-public void addMissingMethod(String methodName, Class<?> type, boolean simple) throws NoSuchMethodException;
-public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
-public void addMissingMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Class<?> type) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Class<?> type, HproseResultMode mode) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Class<?> type, boolean simple) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple) throws NoSuchMethodException;
+public HproseService addMissingMethod(String methodName, Class<?> type, HproseResultMode mode, boolean simple, boolean oneway) throws NoSuchMethodException;
 ```
 
 跟 `HproseMethods` 上的 `addMissingMethod` 功能一样。
+
+#### remove 方法
+
+```Java
+public HproseService remove(String alias);
+```
+
+该方法与 `add` 功能相反。使用该方法可以移除已经发布的函数，方法或者推送主题。该方法的参数为发布的远程方法的别名。
 
 关于推送的 API 我们在[[推送服务]]一章里单独介绍，关于中间件的 API 我们在 [[Hprose 中间件]]一章里单独介绍。这里暂且略过。
 
