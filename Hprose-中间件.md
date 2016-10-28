@@ -373,7 +373,7 @@ Hello World!
 
 输入输出中间件可以完全代替 `HproseFilter`。使用输入输出中间件还是使用 Hprose 过滤器完全看开发者喜好。
 
-调用中间件需要实现 FilterHandler 接口：
+输入输出中间件需要实现 FilterHandler 接口：
 
 ```Java
 public interface FilterHandler {
