@@ -381,7 +381,7 @@ public interface FilterHandler {
 }
 ```
 
-调用中间件的形式为：
+输入输出中间件的形式为：
 
 ```Java
 public class MyFilterHandler implements FilterHandler {
@@ -404,7 +404,7 @@ public class MyFilterHandler implements FilterHandler {
 
 ## 跟踪调试
 
-下面我们来看一下 Hprose 过滤器中的跟踪调试的例子在这里如何实现。
+下面我们来看一下 [[Hprose 过滤器]]中的跟踪调试的例子在这里如何实现。
 
 **LogHandler.java**
 ```Java
